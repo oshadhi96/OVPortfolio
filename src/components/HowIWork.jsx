@@ -1,4 +1,10 @@
-import { motion, useScroll, useSpring } from "motion/react";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "motion/react";
 import { useRef, memo, useMemo } from "react";
 import { UserSearch, Target, MessageSquareMore, Sparkles } from "lucide-react";
 
@@ -53,6 +59,18 @@ const SCROLL_CONFIG = {
   offset: ["start center", "end center"],
 };
 
+// Header travels from dim to full contrast as it rises into view, and back
+// down again on the way out — so the change reads on both scroll directions.
+const HEADER_SCROLL_CONFIG = {
+  offset: ["start end", "center center"],
+};
+// Both ends clear AA contrast on #020617 so a stalled ramp can never leave
+// the header unreadable.
+const DIM_HEADING = "rgb(100, 116, 139)"; // slate-500, AA-large
+const LIT_HEADING = "rgb(255, 255, 255)";
+const DIM_BODY = "rgb(148, 163, 184)"; // slate-400
+const LIT_BODY = "rgb(208, 215, 225)";
+
 const SPRING_CONFIG = {
   stiffness: 100,
   damping: 30,
@@ -61,6 +79,8 @@ const SPRING_CONFIG = {
 
 export function HowIWork() {
   const containerRef = useRef(null);
+  const headerRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -68,6 +88,22 @@ export function HowIWork() {
   });
 
   const scaleY = useSpring(scrollYProgress, SPRING_CONFIG);
+
+  const { scrollYProgress: headerProgress } = useScroll({
+    target: headerRef,
+    offset: HEADER_SCROLL_CONFIG.offset,
+  });
+  const headerSmooth = useSpring(headerProgress, SPRING_CONFIG);
+  const headingColor = useTransform(
+    headerSmooth,
+    [0, 0.6],
+    [DIM_HEADING, LIT_HEADING],
+  );
+  const bodyColor = useTransform(
+    headerSmooth,
+    [0.15, 0.75],
+    [DIM_BODY, LIT_BODY],
+  );
 
   return (
     <section
@@ -80,6 +116,7 @@ export function HowIWork() {
       <div className="container mx-auto max-w-8xl px-4 md:px-6 relative z-10">
         {/* Section Header */}
         <motion.div
+          ref={headerRef}
           {...HEADER_ANIMATION}
           className="text-center max-w-2xl mx-auto mb-16 md:mb-32"
         >
@@ -91,16 +128,21 @@ export function HowIWork() {
           </div>
 
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif italic text-white mb-6 tracking-tight">
-            How I bridge{" "}
+            <motion.span style={reduceMotion ? undefined : { color: headingColor }}>
+              How I bridge
+            </motion.span>{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400">
               chaos & clarity
             </span>
           </h2>
 
-          <p className="text-[rgb(208,215,225)] text-base md:text-lg font-light leading-relaxed max-w-sm md:max-w-none mx-auto">
+          <motion.p
+            style={reduceMotion ? undefined : { color: bodyColor }}
+            className="text-[rgb(208,215,225)] text-base md:text-lg font-light leading-relaxed max-w-sm md:max-w-none mx-auto"
+          >
             A non-linear process built on empathy, data, and clear
             communication.
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* --- The Timeline Layout --- */}
