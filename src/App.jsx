@@ -6,7 +6,6 @@ import { Footer } from "./components/Footer";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { AuthProvider } from "./contexts/AuthContext";
-import { CustomCursor } from "./components/CustomCursor";
 import { PageTransition } from "./components/PageTransition";
 
 // Pages
@@ -45,7 +44,6 @@ export default function App() {
       <AnalyticsTracker />
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       <ScrollToTop />
-      <CustomCursor />
       <div className="min-h-screen bg-[#020617] text-slate-50 font-sans selection:bg-violet-500/30 selection:text-violet-200 [overflow-x:clip] relative">
         {/* Global Background Effects */}
         <div className="fixed inset-0 z-0 pointer-events-none">

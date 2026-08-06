@@ -367,25 +367,3 @@
   }
 }
 
-/* Custom Cursor Styles */
-/*
-  Pure CSS approach — no JS needed — so it takes effect on the very first
-  paint, eliminating any flash of the default cursor on load or refresh.
-  @media (pointer: fine) targets mouse/trackpad only; touch devices are
-  automatically excluded so their native cursor is never hidden.
-*/
-@media (pointer: fine) {
-  html,
-  html *,
-  html *::before,
-  html *::after {
-    cursor: none !important;
-  }
-
-  /* Restore text cursor for editable fields */
-  html input,
-  html textarea,
-  html [contenteditable="true"] {
-    cursor: text !important;
-  }
-}
