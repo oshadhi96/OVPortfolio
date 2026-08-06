@@ -2,35 +2,39 @@ import { memo, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Github, Linkedin, Mail, Instagram } from "lucide-react";
 
-// Medium icon
+// Medium icon — the three-ellipse wordmark
 const Medium = ({ className }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
+    fill="currentColor"
     className={className}
+    aria-hidden="true"
   >
-    <path d="M12 17a5 5 0 0 0 5-5c0-2.76-2.24-5-5-5s-5 2.24-5 5a5 5 0 0 0 5 5zm0 0v2m5-7h2m-14 0h2" />
+    <ellipse cx="6.77" cy="12" rx="6.77" ry="6.82" />
+    <ellipse cx="17.58" cy="12" rx="3.39" ry="6.42" />
+    <ellipse cx="22.81" cy="12" rx="1.19" ry="5.75" />
   </svg>
 );
 
-// Behance icon
+// Behance icon — the "Bē" wordmark
 const Behance = ({ className }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
+    fill="currentColor"
     className={className}
+    aria-hidden="true"
   >
-    <path d="M18.5 5.5h-5M8.5 13.5h3.5c1.5 0 2-1 2-2.5s-1-2.5-2.5-2.5H8.5v5zm0-5v-3h3c1.5 0 2.5 1 2.5 2.5S13 8 11.5 8h-3z" />
+    <path
+      fillRule="evenodd"
+      d="M0 5.2H6.3C8.6 5.2 10 6.4 10 8.5c0 1.3-.6 2.2-1.7 2.7 1.6.5 2.6 1.7 2.6 3.5 0 2.6-1.8 4.1-4.5 4.1H0Zm3 2.5v2.4h2.9c.9 0 1.5-.4 1.5-1.2S6.9 7.7 6 7.7Zm0 5.9v2.8h3.2c1 0 1.7-.4 1.7-1.4s-.6-1.4-1.7-1.4Z"
+    />
+    <path d="M14.2 5.6h8.6v1.9h-8.6z" />
+    <path
+      fillRule="evenodd"
+      d="M18.5 8.6c-3.2 0-5.6 2.3-5.6 5.3 0 3.1 2.3 5.3 5.7 5.3 2.4 0 4.2-1.1 4.9-3H21c-.4.7-1.3 1.1-2.3 1.1-1.6 0-2.7-.9-2.9-2.4h8c.1-.4.1-.7.1-1 0-3-2.3-5.3-5.4-5.3Zm-2.6 4.3h5.2c-.3-1.4-1.3-2.3-2.6-2.3s-2.3.9-2.6 2.3Z"
+    />
   </svg>
 );
 
