@@ -1,8 +1,6 @@
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  Briefcase,
-  Heart,
   Camera,
   Mic,
   MapPin,
@@ -61,69 +59,6 @@ const InfiniteLoopSlider = ({ children, duration, reverse = false }) => {
 };
 
 export function AboutPage() {
-  const valueProps = [
-    {
-      title: "User-First Thinking",
-      description:
-        "I advocate user-first thinking in cross-functional teams, ensuring we solve real problems with empathy and data-driven insights.",
-      icon: Heart,
-    },
-    {
-      title: "Design Workshops & Alignment",
-      description:
-        "I facilitate design workshops to drive alignment and innovation, bringing stakeholders together to create shared understanding.",
-      icon: Users,
-    },
-    {
-      title: "Scalable Design & Coaching",
-      description:
-        "I build scalable designs and coach teams on design maturity, creating systems that help organizations grow efficiently.",
-      icon: Briefcase,
-    },
-    {
-      title: "Data & Storytelling",
-      description:
-        "I bring data, usability testing, and storytelling into every decision, making complex insights accessible and actionable.",
-      icon: Compass,
-    },
-  ];
-
-  const timeline = [
-    {
-      year: "Present",
-      role: "Graduate Digital Product Design Certificate",
-      company: "RMIT (Part-time)",
-      description:
-        "Deepening expertise in advanced product design methodologies and strategic design thinking.",
-    },
-    {
-      year: "2022 — 2026",
-      role: "Senior UX Designer",
-      company: "IFS",
-      description:
-        "IFS Cloud Project Mgmt, IFS Cloud Sustainability Mgmt,  ifs.ai Developer Portal, IFS HCM",
-    },
-    {
-      year: "2021",
-      role: "Independent UX Contractor",
-      company: "HiAcuity",
-      description: "AI-based B2B recruitment solution",
-    },
-    {
-      year: "2019 — 2021",
-      role: "UI UX Designer",
-      company: "Rootcode",
-      description:
-        "Startup design agency designing solutions for international clients for small to large scale companies.",
-    },
-    {
-      year: "2017 — 2018",
-      role: "Industrial Trainee",
-      company: "Virtusa",
-      description: "Top Tier-1 and Tier-2 Banks in UK, Europe and ASEAN",
-    },
-  ];
-
   return (
     <article className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-teal-500/30 pb-32">
       {/* 1. HERO & BIO */}
@@ -296,42 +231,6 @@ export function AboutPage() {
       <CareerHighlights />
 
       <main className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 space-y-32 pt-20 relative">
-        {/* 2. HOW I ADD VALUE */}
-        <section className="relative hidden md:block">
-          <div className="flex items-center gap-3 mb-12">
-            <span className="h-px w-8 bg-teal-500/50"></span>
-            <span className="text-teal-400 uppercase tracking-widest text-sm font-bold not-italic">
-              How I add value
-            </span>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {valueProps.map((prop, idx) => {
-              const Icon = prop.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="bg-slate-900/50 p-8 rounded-2xl border border-white/5 hover:border-teal-500/30 transition-colors group"
-                >
-                  <div className="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6 group-hover:scale-110 transition-transform">
-                    <Icon className="w-6 h-6" />
-                  </div>
-
-                  <h3 className="text-xl font-bold text-white mb-3 italic">
-                    {prop.title}
-                  </h3>
-                  <p className="text-slate-400 leading-relaxed">
-                    {prop.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </section>
-
         {/* 3. WHAT DRIVES ME */}
         <section className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
@@ -441,34 +340,6 @@ export function AboutPage() {
                 maturity across teams.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* 4. TIMELINE */}
-        <section className="max-w-3xl mx-auto hidden md:block">
-          <h2 className="text-3xl font-serif text-white mb-12 text-center italic">
-            Journey so far
-          </h2>
-
-          <div className="relative space-y-12 pl-8 border-l border-white/10">
-            {timeline.map((item, idx) => (
-              <div key={idx} className="relative">
-                <div className="absolute -left-[37px] top-2 w-4 h-4 rounded-full bg-[#020617] border-2 border-teal-500" />
-
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-2">
-                  <h3 className="text-xl font-bold text-white">{item.role}</h3>
-                  <span className="text-sm font-mono text-teal-400">
-                    {item.year}
-                  </span>
-                </div>
-                <div className="text-lg text-slate-200 mb-2">
-                  {item.company}
-                </div>
-                <p className="text-slate-400 leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
 
