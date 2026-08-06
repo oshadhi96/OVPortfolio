@@ -6,7 +6,7 @@ import React, {
   useEffect,
   useRef,
 } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Badge } from "./ui/badge";
 import { ArrowUpRight, Clock, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -88,7 +88,7 @@ function trackExternalLinkClick(cardTitle, cardUrl) {
 
 const THEMES = {
   purple: {
-    bg: "bg-slate-950/80 backdrop-blur-md",
+    bg: "bg-slate-950",
     border: "border-violet-500/20",
     title: "text-white group-hover:text-violet-200",
     body: "text-slate-400",
@@ -104,7 +104,7 @@ const THEMES = {
     mobileOverlay: "from-slate-950 via-slate-950/90",
   },
   blue: {
-    bg: "bg-slate-950/80 backdrop-blur-md",
+    bg: "bg-slate-950",
     border: "border-blue-500/20",
     title: "text-white group-hover:text-blue-200",
     body: "text-slate-400",
@@ -120,7 +120,7 @@ const THEMES = {
     mobileOverlay: "from-slate-950 via-slate-950/90",
   },
   emerald: {
-    bg: "bg-slate-950/80 backdrop-blur-md",
+    bg: "bg-slate-950",
     border: "border-emerald-500/20",
     title: "text-white group-hover:text-emerald-200",
     body: "text-slate-400",
@@ -136,7 +136,7 @@ const THEMES = {
     mobileOverlay: "from-slate-950 via-slate-950/90",
   },
   rose: {
-    bg: "bg-slate-950/80 backdrop-blur-md",
+    bg: "bg-slate-950",
     border: "border-rose-500/20",
     title: "text-white group-hover:text-rose-200",
     body: "text-slate-400",
@@ -222,6 +222,34 @@ const HEADER_ANIMATION = {
 
 const CARD_TRANSITION_BASE = { duration: 0.5 };
 
+// The sticky stack is a desktop-only choreography. On mobile the cards are a
+// plain vertical list, so they get a lighter, faster reveal with no stagger —
+// each card resolves as it enters, rather than waiting on the ones before it.
+const MD_QUERY = "(min-width: 768px)";
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window === "undefined" ? true : window.matchMedia(MD_QUERY).matches,
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia(MD_QUERY);
+    const onChange = (event) => setIsDesktop(event.matches);
+    mql.addEventListener("change", onChange);
+    setIsDesktop(mql.matches);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return isDesktop;
+}
+
+// Only box-shadow and border-color should transition on hover. `transition-all`
+// on a sticky, stacked card forces the compositor to re-evaluate every
+// property on each scroll frame, which is what made the stack stutter.
+const CARD_HOVER_TRANSITION = {
+  transition: "box-shadow 500ms ease, border-color 500ms ease",
+};
+
 const getGuestOverviewPath = (projectId) => {
   if (projectId === "expert-republic")
     return "/work/expert-republic-guest-overview";
@@ -265,7 +293,7 @@ export function WorkPreview() {
           </Link>
         </motion.div>
 
-        <div className="flex flex-col gap-0 md:gap-0 pb-12 md:pb-24 relative -mt-32 sm:pt-0 md:mt-0">
+        <div className="flex flex-col gap-8 md:gap-0 pb-12 md:pb-24 relative mt-0 md:mt-0">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -276,11 +304,11 @@ export function WorkPreview() {
           ))}
         </div>
 
-        <div className="mt-32 text-center md:hidden relative z-20">
+        <div className="mt-4 text-center md:hidden relative z-20">
           <Link
             to="/work"
             onClick={() => trackCardClick("View All Projects", "/work")}
-            className="flex w-full mt-32 justify-center items-center gap-2 px-6 py-4 rounded-full bg-slate-800 border border-slate-700 text-white font-medium hover:bg-slate-700 transition-colors"
+            className="flex w-full justify-center items-center gap-2 px-6 py-4 rounded-full bg-slate-800 border border-slate-700 text-white font-medium hover:bg-slate-700 transition-colors"
           >
             <span>View All Projects</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -310,10 +338,39 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
     [projectId],
   );
 
-  const cardTransition = useMemo(
-    () => ({ ...CARD_TRANSITION_BASE, delay: index * 0.1 }),
-    [index],
-  );
+  const isDesktop = useIsDesktop();
+  const reduceMotion = useReducedMotion();
+
+  const cardMotion = useMemo(() => {
+    if (reduceMotion) {
+      return {
+        initial: { opacity: 1, y: 0 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true },
+        transition: { duration: 0 },
+      };
+    }
+
+    if (isDesktop) {
+      return {
+        initial: { opacity: 0, y: 48 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: "-10%" },
+        transition: {
+          ...CARD_TRANSITION_BASE,
+          delay: index * 0.08,
+          ease: [0.22, 1, 0.36, 1],
+        },
+      };
+    }
+
+    return {
+      initial: { opacity: 0, y: 16 },
+      whileInView: { opacity: 1, y: 0 },
+      viewport: { once: true, margin: "0px 0px -12% 0px" },
+      transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+    };
+  }, [isDesktop, reduceMotion, index]);
 
   const handleCardClick = useCallback(
     (e) => {
@@ -368,11 +425,9 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
       >
         <motion.div
           key={project.id}
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10%" }}
-          transition={cardTransition}
-          className={`group flex flex-col md:grid md:grid-cols-2 ${theme.bg} border ${theme.border} rounded-3xl overflow-x-hidden hover:shadow-2xl hover:shadow-violet-900/10 transition-all duration-500 shadow-xl`}
+          {...cardMotion}
+          style={CARD_HOVER_TRANSITION}
+          className={`group flex flex-col md:grid md:grid-cols-2 ${theme.bg} border ${theme.border} rounded-3xl overflow-x-hidden hover:shadow-2xl hover:shadow-violet-900/10 shadow-xl`}
           data-project-card
         >
           {/* Card Content - Left Side */}

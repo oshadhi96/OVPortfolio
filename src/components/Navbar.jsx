@@ -147,13 +147,13 @@ export function Navbar() {
               <Button
                 asChild
                 size="sm"
-                className="rounded-full bg-white text-slate-900 hover:bg-violet-50 hover:text-violet-900 font-medium px-4 h-8 text-xs focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                className="rounded-full bg-white text-slate-900 hover:bg-violet-50 hover:text-violet-900 font-medium px-5 h-11 text-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
               >
                 <Link to="/contact">Contact</Link>
               </Button>
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-violet-500 rounded-full"
+                className="p-3 text-slate-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-violet-500 rounded-full"
                 aria-expanded={isOpen}
                 aria-controls="mobile-menu"
                 aria-label={isOpen ? "Close menu" : "Open menu"}
