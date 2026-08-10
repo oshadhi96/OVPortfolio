@@ -14,11 +14,12 @@ import { PasswordModal } from "./PasswordModal";
 import { useAuth } from "../contexts/AuthContext";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import ReactGA from "react-ga4";
-import sustainabilityImage from "figma:asset/524616a1f7f63515c08aff99d15a6fa2ddfd4d1e.png";
-import swedishFitnessOverview from "figma:asset/4b51bd1606c56d09a50e4a0d2b3123a5ff5e3e9f.png";
-import expertRepublicImage from "figma:asset/4fd14448f0df2328217b29896eacaabceff1559a.png";
+import swedishFitnessOverview from "../assets/work-brp-systems.webp";
+import expertRepublicImage from "../assets/work-expert-republic.webp";
 import aiVideo from "../assets/AIvideo.mp4";
 import sustainability from "../assets/Sustainability.mp4";
+import aiVideoPoster from "../assets/ai-portal-poster.webp";
+import sustainabilityPoster from "../assets/sustainability-poster.webp";
 
 // ─── GA4 Helpers ──────────────────────────────────────────────────────────────
 
@@ -165,6 +166,7 @@ const projects = [
     tags: ["Enterprise UX", "AI", "B2B"],
     readTime: "2 min read",
     video: aiVideo,
+    poster: aiVideoPoster,
     link: "/work/ifs-ai",
     isLocked: true,
     theme: "purple",
@@ -192,6 +194,7 @@ const projects = [
     tags: ["Enterprise UX", "Sustainability", "Leadership", "B2B", "SaaS"],
     readTime: "3 min read",
     video: sustainability,
+    poster: sustainabilityPoster,
     link: "/work/ifs-sustainability",
     isLocked: true,
     theme: "emerald",
@@ -222,26 +225,122 @@ const HEADER_ANIMATION = {
 
 const CARD_TRANSITION_BASE = { duration: 0.5 };
 
-// The sticky stack is a desktop-only choreography. On mobile the cards are a
-// plain vertical list, so they get a lighter, faster reveal with no stagger —
-// each card resolves as it enters, rather than waiting on the ones before it.
+// Two separate breakpoints, because they answer different questions.
+//
+// MD (768px) — is this screen wide enough for the two-column card layout and
+// worth spending video bytes on? Tablets qualify.
+//
+// LG (1024px) — should the cards stack? The sticky stack needs a tall viewport
+// and a pointer to read well. On phones and tablets it fights the user's own
+// scrolling, so those sizes get a plain vertical list instead.
 const MD_QUERY = "(min-width: 768px)";
+const LG_QUERY = "(min-width: 1024px)";
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window === "undefined" ? true : window.matchMedia(MD_QUERY).matches,
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() =>
+    typeof window === "undefined" ? true : window.matchMedia(query).matches,
   );
 
   useEffect(() => {
-    const mql = window.matchMedia(MD_QUERY);
-    const onChange = (event) => setIsDesktop(event.matches);
+    const mql = window.matchMedia(query);
+    const onChange = (event) => setMatches(event.matches);
     mql.addEventListener("change", onChange);
-    setIsDesktop(mql.matches);
+    setMatches(mql.matches);
     return () => mql.removeEventListener("change", onChange);
-  }, []);
+  }, [query]);
 
-  return isDesktop;
+  return matches;
 }
+
+const useIsDesktop = () => useMediaQuery(MD_QUERY);
+
+// `lg:sticky` and `lg:top-[…]` do not exist in this project's precompiled
+// stylesheet, so the stack is applied as an inline style rather than a class
+// that would silently no-op.
+const useIsStacked = () => useMediaQuery(LG_QUERY);
+
+// The preview videos are decorative product montages. Attaching `src` up front
+// makes every visitor download them before they have scrolled anywhere near the
+// card, which dominated the page weight. Instead the poster renders immediately
+// and the video is only attached once the card is close to the viewport — and
+// never on small screens or under a data-saver / reduced-motion preference,
+// where the poster alone is the better experience.
+const VIDEO_ROOT_MARGIN = "200px";
+
+function prefersLightweightMedia() {
+  if (typeof navigator === "undefined") return false;
+  const connection =
+    navigator.connection ||
+    navigator.mozConnection ||
+    navigator.webkitConnection;
+  if (!connection) return false;
+  if (connection.saveData) return true;
+  return /(^|-)2g$/.test(connection.effectiveType || "");
+}
+
+const LazyVideo = memo(function LazyVideo({ src, poster, alt, className }) {
+  const containerRef = useRef(null);
+  const isDesktop = useIsDesktop();
+  const reduceMotion = useReducedMotion();
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  const videoAllowed = isDesktop && !reduceMotion;
+
+  useEffect(() => {
+    if (!videoAllowed || shouldLoad) return;
+    if (prefersLightweightMedia()) return;
+
+    const el = containerRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: VIDEO_ROOT_MARGIN },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [videoAllowed, shouldLoad]);
+
+  return (
+    <div ref={containerRef} className="w-full h-full">
+      {shouldLoad ? (
+        <video
+          src={src}
+          poster={poster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          // The element is only mounted once the card is in view, so that
+          // mount *is* the gate. `preload="none"` here would fight autoplay —
+          // Safari honours it and refuses to start.
+          preload="auto"
+          aria-label={alt}
+          className={className}
+        />
+      ) : (
+        <img
+          src={poster}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className={className}
+        />
+      )}
+    </div>
+  );
+});
 
 // Only box-shadow and border-color should transition on hover. `transition-all`
 // on a sticky, stacked card forces the compositor to re-evaluate every
@@ -262,6 +361,7 @@ const getGuestOverviewPath = (projectId) => {
 
 export function WorkPreview() {
   const sectionRef = useTrackSectionView("selected_work_section_viewed");
+  const isStacked = useIsStacked();
 
   return (
     <section ref={sectionRef} id="work" className="py-12 md:py-24 relative">
@@ -293,7 +393,13 @@ export function WorkPreview() {
           </Link>
         </motion.div>
 
-        <div className="flex flex-col gap-8 md:gap-0 pb-12 md:pb-24 relative mt-0 md:mt-0">
+        {/* Stacked cards overlap deliberately, so the gap collapses to 0 only
+            at that size. Everywhere else they are a normal list and need real
+            separation between them. */}
+        <div
+          className="flex flex-col pb-12 md:pb-24 relative"
+          style={{ gap: isStacked ? 0 : "2rem" }}
+        >
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
@@ -308,7 +414,7 @@ export function WorkPreview() {
           <Link
             to="/work"
             onClick={() => trackCardClick("View All Projects", "/work")}
-            className="flex w-full justify-center items-center gap-2 px-6 py-4 rounded-full bg-slate-800 border border-slate-700 text-white font-medium hover:bg-slate-700 transition-colors"
+            className="secondary-cta flex w-full justify-center items-center gap-2"
           >
             <span>View All Projects</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -338,7 +444,7 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
     [projectId],
   );
 
-  const isDesktop = useIsDesktop();
+  const isStacked = useIsStacked();
   const reduceMotion = useReducedMotion();
 
   const cardMotion = useMemo(() => {
@@ -351,7 +457,10 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
       };
     }
 
-    if (isDesktop) {
+    // Only the stacked layout gets the staggered, longer-travel entrance —
+    // it reads as one choreographed deck. A plain list wants each card to
+    // resolve on its own as it arrives.
+    if (isStacked) {
       return {
         initial: { opacity: 0, y: 48 },
         whileInView: { opacity: 1, y: 0 },
@@ -370,7 +479,7 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
       viewport: { once: true, margin: "0px 0px -12% 0px" },
       transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
     };
-  }, [isDesktop, reduceMotion, index]);
+  }, [isStacked, reduceMotion, index]);
 
   const handleCardClick = useCallback(
     (e) => {
@@ -420,8 +529,12 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
       />
 
       <div
-        className="relative md:sticky top-0 md:top-[var(--sticky-top)]"
-        style={{ "--sticky-top": `${stickyTop}px`, zIndex: 10 + index }}
+        className="relative"
+        style={
+          isStacked
+            ? { position: "sticky", top: stickyTop, zIndex: 10 + index }
+            : { zIndex: 10 + index }
+        }
       >
         <motion.div
           key={project.id}
@@ -488,18 +601,18 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
           <div className="relative h-64 md:h-full min-h-[300px] order-1 md:order-2 p-4 md:p-10">
             <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-sm">
               {project.video ? (
-                <video
+                <LazyVideo
                   src={project.video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                  poster={project.poster}
+                  alt={project.title}
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               ) : (
                 <ImageWithFallback
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               )}

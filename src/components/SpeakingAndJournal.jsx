@@ -8,9 +8,9 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "./ui/badge";
-import xrHackathonImage from "figma:asset/d28d7f6b3a41fbad64bc3d49916d40007ca9ec78.png";
-import ifsGuildExpoImage from "figma:asset/5888b52f30c3730e13613f99adb36bee71e17cfd.png";
-import maximizingRoiImage from "figma:asset/f8afede70941bb9fec2a7c6540e2af2c686ea384.png";
+import xrHackathonImage from "../assets/journal-xr-hackathon.webp";
+import ifsGuildExpoImage from "../assets/journal-ifs-guild-expo.webp";
+import maximizingRoiImage from "../assets/journal-maximizing-roi.webp";
 
 const items = [
   {
@@ -121,6 +121,8 @@ export function SpeakingAndJournal() {
                   <img
                     src={item.image}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute top-4 left-4 z-20">
@@ -182,7 +184,7 @@ export function SpeakingAndJournal() {
         <div className="mt-8 text-center md:hidden">
           <Link
             to="/journal"
-            className="flex w-full justify-center items-center gap-2 px-6 py-4 rounded-full bg-slate-800 border border-slate-700 text-white font-medium hover:bg-slate-700 transition-colors"
+            className="secondary-cta flex w-full justify-center items-center gap-2"
           >
             <span>View speaking and journal</span>
             <ArrowRight className="w-4 h-4" />

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { ArrowRight, Zap, Heart, MessageCircle } from "lucide-react";
-import imgProfile from "figma:asset/1890d7cb6410d0099d2a0774f1b11e270f3ac316.png";
+import imgProfile from "../assets/hero-portrait.webp";
 import { motion } from "motion/react";
 
 const floatingAnimation = {
@@ -185,13 +185,17 @@ export function Hero() {
                 <img
                   src={imgProfile}
                   alt="Portrait of Oshadhi"
+                  width={667}
+                  height={1000}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md rounded-xl p-3 shadow-lg">
                   <p className="text-xs font-bold text-slate-900">
                     Oshadhi Vanodhya
                   </p>
-                  <p className="text-[10px] text-slate-600">
+                  <p className="text-xs text-slate-600">
                     Australia / Europe / APAC
                   </p>
                 </div>
@@ -208,8 +212,10 @@ export function Hero() {
             >
               <div className="w-full h-full rounded-[1.5rem] overflow-hidden bg-slate-100 relative group">
                 <img
-                  src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1000&auto=format&fit=crop"
+                  src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=640&auto=format&fit=crop"
                   alt="Work workshop"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

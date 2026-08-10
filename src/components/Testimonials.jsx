@@ -7,8 +7,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 // If you get an error, move images to src/assets and import like:
 // import adiImage from "../assets/adi.png";
 // import michaelImage from "../assets/michael.png";
-import adiImage from "figma:asset/8fa0ea6907f49e5ba443dc4837bbaa6a5d8f1aa3.png";
-import michaelImage from "figma:asset/5c6ea3751323e2dd448f7f8bda5d6136273a3090.png";
+import adiImage from "../assets/adi-avatar.webp";
+import michaelImage from "../assets/michael-avatar.webp";
 
 // Bundled locally so they get content-hashed and cannot expire, unlike the
 // hotlinked LinkedIn URLs below.
@@ -178,6 +178,10 @@ function AvatarPhoto({ src, alt }) {
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
+      width={96}
+      height={96}
       onError={() => setFailed(true)}
       className="aspect-square h-full w-full object-cover"
     />
@@ -241,7 +245,7 @@ function TestimonialCard({
             type="button"
             onClick={onExpand}
             aria-haspopup="dialog"
-            className="mt-4 text-sm font-medium text-violet-300 hover:text-white underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-sm"
+            className="mt-4 inline-block py-1.5 text-sm font-medium text-violet-300 hover:text-white underline transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-sm"
           >
             Read more
           </button>

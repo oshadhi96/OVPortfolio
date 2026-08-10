@@ -1,39 +1,112 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { AnalyticsTracker } from "./AnalyticsTracker";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { LoadingScreen } from "./components/LoadingScreen";
+import { FullscreenLoader } from "./components/FullscreenLoader";
+import { trackRouteImport, useRouteLoading } from "./lib/routeLoading";
 import { AuthProvider } from "./contexts/AuthContext";
 import { PageTransition } from "./components/PageTransition";
 
-// Pages
+// The landing page is the entry point for almost every visitor, so it stays in
+// the main bundle — code-splitting it would only add a round trip. Every other
+// route is loaded on demand: previously all 20 pages (including twelve
+// image-heavy case studies) shipped in a single chunk that every mobile visitor
+// had to download and parse before the home page could render.
 import { Home } from "./components/Home";
-import { AboutPage } from "./components/AboutPage";
-import { SpeakingJournalPage } from "./components/SpeakingJournalPage";
-import { ResourcesPage } from "./components/ResourcesPage";
-import { DownloadResume } from "./components/DownloadResume";
-import { ContactPage } from "./components/ContactPage";
-import { WorkPage } from "./components/WorkPage";
-import { AccessLogsPage } from "./components/AccessLogsPage";
+
+const named = (loader, name) =>
+  lazy(() => trackRouteImport(loader).then((m) => ({ default: m[name] })));
+
+// Pages
+const AboutPage = named(() => import("./components/AboutPage"), "AboutPage");
+const SpeakingJournalPage = named(
+  () => import("./components/SpeakingJournalPage"),
+  "SpeakingJournalPage",
+);
+const ResourcesPage = named(
+  () => import("./components/ResourcesPage"),
+  "ResourcesPage",
+);
+const DownloadResume = named(
+  () => import("./components/DownloadResume"),
+  "DownloadResume",
+);
+const ContactPage = named(
+  () => import("./components/ContactPage"),
+  "ContactPage",
+);
+const WorkPage = named(() => import("./components/WorkPage"), "WorkPage");
+const AccessLogsPage = named(
+  () => import("./components/AccessLogsPage"),
+  "AccessLogsPage",
+);
 
 // Case Studies
-import { IfsAiCaseStudy } from "./components/case-studies/IfsAiCaseStudy";
-import { IfsSustainabilityCaseStudy } from "./components/case-studies/IfsSustainabilityCaseStudy";
-import { BleepMedCaseStudy } from "./components/case-studies/BleepMedCaseStudy";
-import { ExpertRepublicCaseStudy } from "./components/case-studies/ExpertRepublicCaseStudy";
-import { ExpertRepublicGuestOverview } from "./components/case-studies/ExpertRepublicGuestOverview";
-import { AutoMlCaseStudy } from "./components/case-studies/AutoMlCaseStudy";
-import { LeadershipCaseStudy } from "./components/case-studies/LeadershipCaseStudy";
-import { AiWaysOfWorkingCaseStudy } from "./components/case-studies/AiWaysOfWorkingCaseStudy";
-import { BrpSystemsCaseStudy } from "./components/case-studies/BrpSystemsCaseStudy";
-import { SwedishFitnessGuestOverview } from "./components/case-studies/SwedishFitnessGuestOverview";
-import { IfsSustainabilityGuestOverview } from "./components/case-studies/IfsSustainabilityGuestOverview";
-import { IfsAiGuestOverview } from "./components/case-studies/IfsAiGuestOverview";
+const IfsAiCaseStudy = named(
+  () => import("./components/case-studies/IfsAiCaseStudy"),
+  "IfsAiCaseStudy",
+);
+const IfsSustainabilityCaseStudy = named(
+  () => import("./components/case-studies/IfsSustainabilityCaseStudy"),
+  "IfsSustainabilityCaseStudy",
+);
+const BleepMedCaseStudy = named(
+  () => import("./components/case-studies/BleepMedCaseStudy"),
+  "BleepMedCaseStudy",
+);
+const ExpertRepublicCaseStudy = named(
+  () => import("./components/case-studies/ExpertRepublicCaseStudy"),
+  "ExpertRepublicCaseStudy",
+);
+const ExpertRepublicGuestOverview = named(
+  () => import("./components/case-studies/ExpertRepublicGuestOverview"),
+  "ExpertRepublicGuestOverview",
+);
+const AutoMlCaseStudy = named(
+  () => import("./components/case-studies/AutoMlCaseStudy"),
+  "AutoMlCaseStudy",
+);
+const LeadershipCaseStudy = named(
+  () => import("./components/case-studies/LeadershipCaseStudy"),
+  "LeadershipCaseStudy",
+);
+const AiWaysOfWorkingCaseStudy = named(
+  () => import("./components/case-studies/AiWaysOfWorkingCaseStudy"),
+  "AiWaysOfWorkingCaseStudy",
+);
+const BrpSystemsCaseStudy = named(
+  () => import("./components/case-studies/BrpSystemsCaseStudy"),
+  "BrpSystemsCaseStudy",
+);
+const SwedishFitnessGuestOverview = named(
+  () => import("./components/case-studies/SwedishFitnessGuestOverview"),
+  "SwedishFitnessGuestOverview",
+);
+const IfsSustainabilityGuestOverview = named(
+  () => import("./components/case-studies/IfsSustainabilityGuestOverview"),
+  "IfsSustainabilityGuestOverview",
+);
+const IfsAiGuestOverview = named(
+  () => import("./components/case-studies/IfsAiGuestOverview"),
+  "IfsAiGuestOverview",
+);
+
+// Shown while a route's chunk is being fetched — "View All Projects",
+// "Invite me to Speak" and every other cross-page link land here. The delay
+// means an already-cached route navigates with no spinner at all, while a
+// genuine fetch shows the same loader as the initial splash.
+const ROUTE_LOADER_DELAY_MS = 150;
+
+function RouteFallback() {
+  return <FullscreenLoader delay={ROUTE_LOADER_DELAY_MS} />;
+}
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const isRouteLoading = useRouteLoading();
 
   useEffect(() => {
     // You can handle side-effects on mount if needed
@@ -43,6 +116,11 @@ export default function App() {
     <AuthProvider>
       <AnalyticsTracker />
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      {/* Shown while a route's chunk is in flight. The splash covers the
+          first load, so this only needs to cover navigations after it. */}
+      {!isLoading && isRouteLoading && (
+        <FullscreenLoader delay={ROUTE_LOADER_DELAY_MS} />
+      )}
       <ScrollToTop />
       <div className="min-h-screen bg-[#020617] text-slate-50 font-sans selection:bg-violet-500/30 selection:text-violet-200 [overflow-x:clip] relative">
         {/* Global Background Effects */}
@@ -55,7 +133,8 @@ export default function App() {
         <div className="relative z-20 mt-0 pt-0">
           <Navbar />
           <PageTransition>
-            <Routes>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
               {/* Main Pages */}
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<AboutPage />} />
@@ -106,7 +185,8 @@ export default function App() {
                 path="/work/brp-systems"
                 element={<BrpSystemsCaseStudy />}
               />
-            </Routes>
+              </Routes>
+            </Suspense>
           </PageTransition>
           <Footer />
         </div>
