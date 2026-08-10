@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Lock, X, Eye, EyeOff } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+
+// Ignore a trailing slash so "/work/ifs-ai-guest-overview/" and
+// "/work/ifs-ai-guest-overview" are treated as the same page.
+const normalizePath = (path) =>
+  String(path || "").replace(/\/+$/, "") || "/";
 
 export function PasswordModal({
   isOpen,
@@ -12,6 +17,7 @@ export function PasswordModal({
   guestOverviewPath,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -52,19 +58,31 @@ export function PasswordModal({
     }
   };
 
-  const handleViewAsGuest = () => {
+  // The modal is also rendered *on* the guest overview pages themselves, so the
+  // target route can be the one we are already viewing. Navigating there is a
+  // no-op that leaves the modal stranded open, so dismiss it instead.
+  const isCurrentPage = (path) =>
+    !!path && normalizePath(path) === normalizePath(location.pathname);
+
+  const goToGuestOverview = (path) => {
     setPassword("");
     setError("");
 
-    // If a guest overview path is provided, navigate to it
-    if (guestOverviewPath) {
-      navigate(guestOverviewPath);
+    if (path) {
+      if (isCurrentPage(path)) {
+        onClose?.();
+        return;
+      }
+      navigate(path);
       return;
     }
 
-    // Otherwise use the original callback
+    // No route to go to — fall back to the caller's handler.
     if (onViewAsGuest) onViewAsGuest();
+    else onClose?.();
   };
+
+  const handleViewAsGuest = () => goToGuestOverview(guestOverviewPath);
 
   return (
     <AnimatePresence>
@@ -201,11 +219,13 @@ export function PasswordModal({
                       const title = String(projectTitle || "");
 
                       if (title.includes("Sustainability")) {
-                        navigate("/work/ifs-sustainability-guest-overview");
+                        goToGuestOverview(
+                          "/work/ifs-sustainability-guest-overview",
+                        );
                         return;
                       }
                       if (title.includes("IFS.ai")) {
-                        navigate("/work/ifs-ai-guest-overview");
+                        goToGuestOverview("/work/ifs-ai-guest-overview");
                         return;
                       }
 
