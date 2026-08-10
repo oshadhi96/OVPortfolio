@@ -197,7 +197,7 @@ ${data?.message || ""}`;
               </p>
               <a
                 href="mailto:oshadhi.ux@gmail.com"
-                className="text-teal-400 hover:text-teal-300 font-medium break-all"
+                className="inline-block py-1.5 text-teal-400 hover:text-teal-300 font-medium break-all"
               >
                 oshadhi.ux@gmail.com
               </a>

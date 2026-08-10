@@ -135,14 +135,14 @@ export const Footer = memo(() => {
                   {link.name === "Home" && location.pathname === "/" ? (
                     <button
                       onClick={handleSmoothScroll}
-                      className="text-slate-400 hover:text-violet-400 transition-colors"
+                      className="inline-block py-1.5 text-slate-400 hover:text-violet-400 transition-colors"
                     >
                       {link.name}
                     </button>
                   ) : (
                     <Link
                       to={link.href}
-                      className="text-slate-400 hover:text-violet-400 transition-colors"
+                      className="inline-block py-1.5 text-slate-400 hover:text-violet-400 transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -193,7 +193,7 @@ export const Footer = memo(() => {
             </span>
             <a
               href="#"
-              className="hover:text-violet-400 transition-colors text-[rgb(156,169,186)]"
+              className="inline-block py-1.5 hover:text-violet-400 transition-colors text-[rgb(156,169,186)]"
             >
               Privacy Policy
             </a>
