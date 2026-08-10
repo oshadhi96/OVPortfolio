@@ -10093,6 +10093,77 @@
     }
   }
 
+  /* Teal counterpart to .shiny-cta: same spinning ring, but the interior stays
+     the page background so it reads as a secondary action next to the solid
+     primary CTA.
+
+     The requested version drove this by animating the registered custom
+     property --gradient-angle inside the conic-gradient. That is the exact
+     pattern removed from .shiny-cta earlier, because re-resolving a
+     conic-gradient every frame repaints on the main thread and made this
+     button lag. Same look, built the same compositor-friendly way: one static
+     gradient on a pseudo-element that only gets rotated. */
+  .secondary-cta {
+    color: #fff;
+    background: none;
+    border: 0;
+    border-radius: 9999px;
+    padding: 1rem 2rem;
+    font-weight: 500;
+    transition: box-shadow 0.3s;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px #1a1818;
+  }
+
+  .secondary-cta::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -2;
+    top: 50%;
+    left: 50%;
+    width: 220%;
+    aspect-ratio: 1;
+    background: conic-gradient(
+      transparent 0%,
+      #0d9488 5%,
+      #2dd4bf 15%,
+      #0d9488 30%,
+      transparent 40%,
+      transparent 100%
+    );
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: 2.5s linear infinite shiny-cta-spin;
+    will-change: transform;
+  }
+
+  /* 3px ring, matching the requested border width. */
+  .secondary-cta::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle at 50% 0, #2dd4bf1f, #0000 70%),
+      linear-gradient(#020617, #020617);
+  }
+
+  .secondary-cta:hover {
+    box-shadow:
+      inset 0 0 0 1px #1a1818,
+      0 0 20px -6px #2dd4bf;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .secondary-cta::before {
+      animation: none;
+    }
+  }
+
   .avatar-glow {
     position: relative;
   }

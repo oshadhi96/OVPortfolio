@@ -287,53 +287,6 @@ export function SpeakingJournalPage() {
     <div className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-teal-500/30">
       {/* Hero */}
       <section className="pt-[178px] pb-20 px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl">
-        <style>{`
-          @property --gradient-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-          @property --gradient-angle-offset { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-          @property --gradient-percent { syntax: "<percentage>"; initial-value: 20%; inherits: false; }
-          @property --gradient-shine { syntax: "<color>"; initial-value: #2dd4bf; inherits: false; }
-
-          .shiny-cta {
-            --gradient-angle: 0deg;
-            --gradient-angle-offset: 0deg;
-            --gradient-percent: 20%;
-            --gradient-shine: #2dd4bf;
-            position: relative;
-            overflow: hidden;
-            border-radius: 9999px;
-            padding: 1rem 2rem;
-            font-weight: 500;
-            color: #ffffff;
-            background: linear-gradient(#020617, #020617) padding-box,
-              conic-gradient(
-                from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-                transparent 0%,
-                #0d9488 5%,
-                var(--gradient-shine) 15%,
-                #0d9488 30%,
-                transparent 40%,
-                transparent 100%
-              ) border-box;
-            border: 3px solid transparent;
-            box-shadow: inset 0 0 0 1px #1a1818;
-            transition: box-shadow 0.3s;
-            animation: border-spin 2.5s linear infinite;
-          }
-          @keyframes border-spin { to { --gradient-angle: 360deg; } }
-
-          .shiny-cta::before {
-            content: '';
-            pointer-events: none;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.15), transparent 70%);
-          }
-        `}</style>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -383,7 +336,7 @@ export function SpeakingJournalPage() {
 
           <button
             onClick={() => navigate("/contact")}
-            className="shiny-cta inline-flex items-center gap-2 group"
+            className="secondary-cta inline-flex items-center gap-2 group"
           >
             <span>Invite me to Speak</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
