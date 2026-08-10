@@ -77,7 +77,9 @@ export function AboutPage() {
             <div className="space-y-6 text-lg md:text-xl text-slate-400 leading-relaxed">
               <p>
                 I'm a{" "}
-                <strong className="text-white">Senior Product Designer</strong>{" "}
+                <strong className="text-white">
+                  Lead Product Design Consultant
+                </strong>{" "}
                 passionate about shaping intuitive, high-impact digital
                 experiences.
               </p>

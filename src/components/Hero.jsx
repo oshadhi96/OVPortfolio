@@ -127,7 +127,7 @@ export function Hero() {
                 transition={transitionDelay01}
                 className="text-5xl md:text-6xl lg:text-7xl font-serif italic tracking-tight text-white leading-[1.1] text-glow relative"
               >
-                Turning complexity into clear, adoption-ready experiences
+                Turning complexity into clear, seamless product experiences
                 <br className="hidden md:block" />
               </motion.h1>
 
@@ -137,7 +137,8 @@ export function Hero() {
                 transition={transitionDelay02}
                 className="text-md md:text-xl text-slate-300/90 max-w-[600px] leading-relaxed font-light"
               >
-                Senior Product Designer (7+ years) designing AI-forward features
+                Lead Product Design Consultant (7+ years) designing AI-forward
+                features
                 for consumer and enterprise products used by 3.5M+ end users
               </motion.p>
             </div>
