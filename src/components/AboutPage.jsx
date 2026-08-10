@@ -1,4 +1,13 @@
+import { lazy } from "react";
 import { motion } from "motion/react";
+import { DeferredSection } from "./DeferredSection";
+
+// The skills graph pulls in the whole recharts library — by far the largest
+// thing on this page. Kept out of the About chunk so navigating here does not
+// stall on parsing a charting library, and loaded as the section approaches.
+const SkillsGraph = lazy(() =>
+  import("./SkillsGraph").then((m) => ({ default: m.SkillsGraph })),
+);
 import {
   ArrowRight,
   Camera,
@@ -18,7 +27,6 @@ import {
 
 import { cn } from "./ui/utils";
 import { SkillsSection } from "./SkillsSection";
-import { SkillsGraph } from "./SkillsGraph";
 import { CareerHighlights } from "./CareerHighlights";
 
 // Vite-friendly images:
@@ -27,14 +35,14 @@ import { CareerHighlights } from "./CareerHighlights";
 // Option B: put images in /public and use string paths like "/images/profile.png"
 
 // ---- Replace these with your real paths ----
-import profileImage from "figma:asset/55b0832fbd1bb098b6f6961c22eaa1a1bb63c6b2.png";
-import mcgImage from "figma:asset/d80010668a032127fd2a112275edb4f656b5fb2c.png";
-import gangImage from "figma:asset/06f507965d4651157b1f7f6451d3420a17210432.png";
-import panelImage from "figma:asset/972dbe56e157c2720a291d9eccc963f7446adc1a.png";
-import concertImage from "figma:asset/47aa556c3faf518dd1720b34a490f2875487e8a8.png";
-import ceilingImage from "figma:asset/cdc485201be523d2faad1eae43ff3ae56478a204.png";
-import oceanImage from "figma:asset/0505d1faed5a922095c6ea3f080f65fd51459bc2.png";
-import beachImage from "figma:asset/3b0a6b6817c3a7b97a4e82e7d82ae23ef914c091.png";
+import profileImage from "../assets/about-portrait.webp";
+import mcgImage from "../assets/about-mcg.webp";
+import gangImage from "../assets/about-gang.webp";
+import panelImage from "../assets/about-panel.webp";
+import concertImage from "../assets/about-concert.webp";
+import ceilingImage from "../assets/about-ceiling.webp";
+import oceanImage from "../assets/about-ocean.webp";
+import beachImage from "../assets/about-beach.webp";
 // ------------------------------------------
 
 const InfiniteLoopSlider = ({ children, duration, reverse = false }) => {
@@ -275,6 +283,8 @@ export function AboutPage() {
                 <img
                   src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=600"
                   alt="Working"
+                  loading="lazy"
+                  decoding="async"
                   className="rounded-2xl grayscale hover:grayscale-0 transition-all duration-500 object-cover aspect-[3/4]"
                 />
               </div>
@@ -283,6 +293,8 @@ export function AboutPage() {
                 <img
                   src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600"
                   alt="Brainstorming"
+                  loading="lazy"
+                  decoding="async"
                   className="rounded-2xl grayscale hover:grayscale-0 transition-all duration-500 object-cover aspect-[3/4]"
                 />
               </div>
@@ -346,7 +358,11 @@ export function AboutPage() {
         </section>
 
         {/* 5. SKILLS */}
-        <SkillsGraph />
+        {/* Measured heights of the rendered section: 788px desktop,
+            629px mobile — reserved so loading it shifts nothing. */}
+        <DeferredSection minHeight={629}>
+          <SkillsGraph />
+        </DeferredSection>
         <SkillsSection />
 
         {/* 6. PERSONAL INTERESTS REEL */}
@@ -395,6 +411,7 @@ export function AboutPage() {
                         alt={item.caption}
                         className="w-full h-full object-cover transition-all duration-500"
                         loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <p className="text-center font-serif italic text-slate-800 text-base">
