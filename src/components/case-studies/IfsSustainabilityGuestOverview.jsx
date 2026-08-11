@@ -12,7 +12,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { PasswordModal } from "../PasswordModal";
-import sustainability from "../../assets/Sustainability.mp4";
+// The case study runs the full-quality master, not the lightweight cut the
+// home and work listings use for their preview cards.
+import sustainability from "../../assets/Sustainability-DpW8mC_A.mp4";
+import sustainabilityPoster from "../../assets/sustainability-poster.webp";
 
 export function IfsSustainabilityGuestOverview() {
   const navigate = useNavigate();
@@ -100,10 +103,15 @@ export function IfsSustainabilityGuestOverview() {
         <div className="relative rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl shadow-teal-900/20">
           <video
             src={sustainability}
+            // The master is large, so the poster carries the hero until enough
+            // has arrived to play — and stays put in browsers that cannot
+            // decode it, instead of leaving a black rectangle.
+            poster={sustainabilityPoster}
             autoPlay
             loop
             muted
             playsInline
+            aria-label="IFS Sustainability Management walkthrough"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent opacity-60 pointer-events-none" />

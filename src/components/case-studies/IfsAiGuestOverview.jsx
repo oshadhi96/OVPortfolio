@@ -11,7 +11,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { PasswordModal } from "../PasswordModal";
-import aiVideo from "../../assets/AIvideo.mp4";
+// The case study runs the full-quality master, not the lightweight cut the
+// home and work listings use for their preview cards.
+import aiVideo from "../../assets/AIvideo-uio.mp4";
+import aiVideoPoster from "../../assets/ai-portal-poster.webp";
 
 export function IfsAiGuestOverview() {
   const navigate = useNavigate();
@@ -104,10 +107,15 @@ export function IfsAiGuestOverview() {
         <div className="relative rounded-3xl overflow-hidden aspect-video border border-white/10 shadow-2xl shadow-violet-900/20">
           <video
             src={aiVideo}
+            // The master is large, so the poster carries the hero until enough
+            // has arrived to play — and stays put in browsers that cannot
+            // decode it, instead of leaving a black rectangle.
+            poster={aiVideoPoster}
             autoPlay
             loop
             muted
             playsInline
+            aria-label="ifs.ai Developer Portal walkthrough"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent opacity-80 pointer-events-none" />
