@@ -13,6 +13,12 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// Newer entries bundle their image from src/assets rather than the
+// figma:asset/… virtual modules below, matching how the rest of the site now
+// imports photography.
+import uxverseNsbmImage from "../assets/speaking-uxverse-nsbm-2026.jpeg";
+import i3StMarysImage from "../assets/speaking-i3-st-marys-2026.jpeg";
+
 import visualDesignWorkshopImage from "figma:asset/4fb9cbbb9a9d25120eec2b62b3b4ebdc0666ad42.png";
 import fullstoryAnalyticsImage from "figma:asset/efe9e16a8b39f7099a4f719f2e41040db69aaa86.png";
 import careerPanelMar2025Image from "figma:asset/fb02bd1caf1c1893b01ebdff0ef78dea0acc46bd.png";
@@ -31,7 +37,37 @@ import uxCoachingImage from "figma:asset/d74e6488dcbe03ed74ff1474f1e91bc271cb835
 import curtinLectureImage from "figma:asset/f8f5d5a1df9e0026d3d93f1c505fb8d97bb772df.png";
 import designCode2022Image from "figma:asset/b0d4daa41efff45a92a84461bb2519cb0b711683.png";
 
+// Order here is the order on the page — there is no sort step — so the newest
+// entry goes at the top.
 const contentData = [
+  {
+    id: "18",
+    title: "Judging Panel member",
+    format: "Panel",
+    // Matches the CodeSprint judging entry below, which is also about shaping
+    // the criteria rather than just scoring against them.
+    topic: "Leadership",
+    eventOrPlatform: "NSBM University",
+    date: "Jun 2026",
+    summary:
+      "Judging Panel member for UXVERSE Challenge. Worked with other judge and the lecturers to refine the challenge scenario and the judging criteria. Co-judged 24 teams' design challenge work",
+    image: uxverseNsbmImage,
+    link: "https://www.linkedin.com/posts/oshadhi-vanodhya_ux-claude-chatgpt-activity-7482775888103899136-CMaA?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU",
+  },
+  {
+    id: "19",
+    title:
+      "Design Volunteer, i³ Program St Mary's Anglican Girls' School in Perth, Australia",
+    format: "Workshop",
+    // "Other" is what the site's other Figma/FigJam teaching sessions use.
+    topic: "Other",
+    eventOrPlatform: "i³ Program St Mary's Anglican Girls' School",
+    date: "Feb 2026",
+    summary:
+      "Volunteered at the i³ UNSDG Market Day, supporting a hands-on Figma and FigJam workshop for 180 Year 10 students as they began a year-long design thinking program tackling the UN Sustainable Development Goals.",
+    image: i3StMarysImage,
+    link: "https://www.linkedin.com/posts/oshadhi-vanodhya_perth-productdesign-srilanka-activity-7469771105407520769-KQNn?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU",
+  },
   {
     id: "1",
     title: "Visual Design & Figma Design",
