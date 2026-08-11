@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Award, Mic, Zap, Star, TrendingUp, Users, Trophy, Rocket, Lightbulb } from "lucide-react";
 import { cn } from "./ui/utils";
+import { reveal, revealItem } from "../lib/motion";
 
 export function CareerHighlights() {
   const highlights = [
@@ -55,17 +56,15 @@ export function CareerHighlights() {
       <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-teal-500/20 to-transparent -translate-y-1/2 hidden md:block" />
       
       <section aria-labelledby="highlights-heading" className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="mb-12 text-center md:text-left">
+        <motion.div className="mb-12 text-center md:text-left" {...reveal()}>
            <h2 id="highlights-heading" className="text-2xl font-serif text-white italic">Notable Wins & Career Highlights</h2>
-        </div>
+        </motion.div>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
           {highlights.map((item, idx) => (
             <motion.li
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              {...revealItem(idx)}
               className="group relative bg-slate-900/80 backdrop-blur-sm border border-white/10 p-6 rounded-xl hover:border-teal-500/40 transition-all duration-300 hover:-translate-y-1 focus-within:ring-2 focus-within:ring-teal-500 focus-within:ring-offset-2 focus-within:ring-offset-slate-900"
               tabIndex={0}
             >

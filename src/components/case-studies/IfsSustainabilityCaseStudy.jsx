@@ -15,7 +15,9 @@ import {
   Clock,
   Quote,
 } from "lucide-react";
+import { motion } from "motion/react";
 import { cn } from "../ui/utils";
+import { enter, revealFlat } from "../../lib/motion";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -94,7 +96,7 @@ export function IfsSustainabilityCaseStudy() {
           </div>
 
           {/* 1. HERO & BEGINNING */}
-          <header className="relative pt-8 pb-16 md:pt-12 md:pb-20 px-4 md:px-6 container mx-auto">
+          <motion.header {...enter()} className="relative pt-8 pb-16 md:pt-12 md:pb-20 px-4 md:px-6 container mx-auto">
             <div className="max-w-12xl mb-16">
               {/* HERO: Impact & Overview (Pyramid Top) */}
               <div className="flex flex-col gap-6 mb-12">
@@ -163,7 +165,7 @@ export function IfsSustainabilityCaseStudy() {
                 ))}
               </div>
             </div>
-          </header>
+          </motion.header>
 
           <main className="container mx-auto px-4 md:px-6 space-y-20 md:space-y-32">
             {/* READ LENGTH TOGGLE */}
@@ -354,7 +356,7 @@ export function IfsSustainabilityCaseStudy() {
                 </div>
 
                 {/* What made this hard */}
-                <section>
+                <motion.section {...revealFlat()}>
                   <h3 className="text-2xl font-serif text-white mb-6">
                     What made this hard
                   </h3>
@@ -401,10 +403,13 @@ export function IfsSustainabilityCaseStudy() {
                     not match how sustainability teams actually work, or what
                     they would pay for.
                   </p>
-                </section>
+                </motion.section>
 
                 {/* What I did */}
-                <section className="space-y-8 max-w-6xl">
+                <motion.section
+                  {...revealFlat()}
+                  className="space-y-8 max-w-6xl"
+                >
                   <div className="flex items-center gap-3">
                     <h3 className="text-2xl font-serif text-white">
                       What I did
@@ -563,10 +568,13 @@ export function IfsSustainabilityCaseStudy() {
                       </div>
                     </div>
                   </div>
-                </section>
+                </motion.section>
 
                 {/* What changed */}
-                <section className="bg-gradient-to-br from-teal-950/30 to-slate-900/50 p-8 rounded-2xl border border-teal-500/10 ">
+                <motion.section
+                  {...revealFlat()}
+                  className="bg-gradient-to-br from-teal-950/30 to-slate-900/50 p-8 rounded-2xl border border-teal-500/10 "
+                >
                   <h3 className="text-2xl font-serif text-white mb-6">
                     What changed
                   </h3>
@@ -589,7 +597,7 @@ export function IfsSustainabilityCaseStudy() {
                       story, metrics and artefact placeholders.
                     </p>
                   </div>
-                </section>
+                </motion.section>
               </div>
             )}
 
@@ -664,7 +672,10 @@ export function IfsSustainabilityCaseStudy() {
 
             {/* 2. CONTEXT & CONSTRAINTS (Expanded) */}
             {showStandard && (
-              <section className="overflow-hidden">
+              <motion.section
+                {...revealFlat()}
+                className="overflow-hidden"
+              >
                 <div className="flex items-center gap-3 mb-8">
                   <Layers className="w-6 h-6 text-teal-500" />
                   <h2 className="text-2xl font-serif text-white">
@@ -732,7 +743,7 @@ export function IfsSustainabilityCaseStudy() {
                   Note: These constraints were not excuses, but design inputs
                   that shaped the way I approached the work.
                 </div>
-              </section>
+              </motion.section>
             )}
 
             {/* Deep Dive Timeline */}
@@ -740,7 +751,10 @@ export function IfsSustainabilityCaseStudy() {
 
             {/* 4. KEY MOVES: When things got complicated */}
             {showStandard && (
-              <section className="space-y-16 md:space-y-24">
+              <motion.section
+                {...revealFlat()}
+                className="space-y-16 md:space-y-24"
+              >
                 <div className="max-w-6xl">
                   <h2 className="text-3xl font-serif text-white mb-6">
                     When things got complicated
@@ -981,11 +995,14 @@ export function IfsSustainabilityCaseStudy() {
                     </div>
                   </div>
                 </div>
-              </section>
+              </motion.section>
             )}
             {/* 5. LEADERSHIP & COLLABORATION BAND */}
             {showStandard && (
-              <section className="relative -mx-4 sm:-mx-8 lg:-mx-12 py-12 md:py-16 bg-gradient-to-r from-slate-900 via-slate-900/80 to-slate-900 border-y border-white/5">
+              <motion.section
+                {...revealFlat()}
+                className="relative -mx-4 sm:-mx-8 lg:-mx-12 py-12 md:py-16 bg-gradient-to-r from-slate-900 via-slate-900/80 to-slate-900 border-y border-white/5"
+              >
                 <div className="container mx-auto px-4 sm:px-8 max-w-6xl">
                   <div className="flex items-center gap-3 mb-10 justify-center">
                     <Users className="w-6 h-6 text-teal-500" />
@@ -1072,11 +1089,14 @@ export function IfsSustainabilityCaseStudy() {
                     </div>
                   </div>
                 </div>
-              </section>
+              </motion.section>
             )}
             {/* OUTCOMES & LEARNINGS */}
             {showStandard && (
-              <section className="space-y-12 md:space-y-16 py-12 border-t border-white/5">
+              <motion.section
+                {...revealFlat()}
+                className="space-y-12 md:space-y-16 py-12 border-t border-white/5"
+              >
                 <div className="grid md:grid-cols-2 gap-12 lg:gap-16">
                   {/* Outcomes */}
                   <div className="space-y-6">
@@ -1182,12 +1202,15 @@ export function IfsSustainabilityCaseStudy() {
                     designer.
                   </p>
                 </div>
-              </section>
+              </motion.section>
             )}
 
             {/* 6. QUOTES & TESTIMONIALS */}
             {showStandard && (
-              <section className="space-y-12 py-12 border-t border-white/5">
+              <motion.section
+                {...revealFlat()}
+                className="space-y-12 py-12 border-t border-white/5"
+              >
                 <div className="flex items-center gap-3 mb-8 justify-center">
                   <MessageSquare className="w-6 h-6 text-teal-500" />
                   <h2 className="text-2xl font-serif text-white">
@@ -1261,7 +1284,7 @@ export function IfsSustainabilityCaseStudy() {
                     ))}
                   </div>
                 </div>
-              </section>
+              </motion.section>
             )}
 
             {/* Footer Navigation */}

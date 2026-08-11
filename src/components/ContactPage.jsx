@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { useForm } from "react-hook-form";
 import { CheckCircle2, Quote } from "lucide-react";
+import { enter, STAGGER } from "../lib/motion";
 
 export function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -111,11 +112,10 @@ ${data?.message || ""}`;
     <div className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-teal-500/30 pt-32 pb-20">
       <div className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
+        {/* The form and sidebar used to fly in from opposite sides, which read
+            as a slide deck rather than as this site. Both now rise on the
+            shared curve, the sidebar a beat behind the form. */}
+        <motion.div {...enter()} className="text-center mb-16">
           <div className="flex items-center gap-3 mb-6 justify-center">
             <span className="h-px w-8 bg-teal-500"></span>
             <span className="text-teal-400 uppercase tracking-widest text-sm font-bold">
@@ -136,9 +136,7 @@ ${data?.message || ""}`;
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           {/* Form Section */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
+            {...enter(STAGGER.lead * 2)}
             className="lg:col-span-3 bg-slate-900/40 border border-white/5 rounded-3xl p-6 md:p-8 relative overflow-hidden"
           >
             {isSuccess ? (
@@ -184,9 +182,7 @@ ${data?.message || ""}`;
 
           {/* Sidebar Info & Testimonial */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
+            {...enter(STAGGER.lead * 3)}
             className="lg:col-span-2 space-y-8"
           >
             {/* Contact Email Block */}

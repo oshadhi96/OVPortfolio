@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Calendar, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "./ui/button";
+import { reveal, DURATION, EASE, STAGGER, VIEWPORT } from "../lib/motion";
 
 export function ContactTeaser() {
   return (
@@ -13,12 +14,7 @@ export function ContactTeaser() {
       </div>
 
       <div className="container relative mx-auto max-w-8xl px-4 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...reveal()}>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-light text-white mb-6 tracking-tight">
             I'm <span className="italic text-violet-400">thrilled</span> that
             you are here
@@ -51,11 +47,19 @@ export function ContactTeaser() {
         </motion.div>
 
         {/* Decorative Wave Line */}
+        {/* A hairline rule wiping open from its centre is the one place a
+            scaleX is the right gesture rather than a rise — it is drawing a
+            line, not delivering content. It keeps the shared curve and
+            duration, and lands a beat after the copy above it. */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+          viewport={VIEWPORT}
+          transition={{
+            delay: STAGGER.lead * 4,
+            duration: DURATION.enter,
+            ease: EASE,
+          }}
           className="mt-20 w-full h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent"
         />
       </div>

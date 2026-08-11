@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Search, Map, PenTool, Users, Code, Layout } from "lucide-react";
+import { reveal, revealItem } from "../lib/motion";
 
 export function SkillsSection() {
   const skillGroups = [
@@ -32,18 +33,17 @@ export function SkillsSection() {
 
   return (
     <section className="py-20">
-      <div className="flex items-center gap-3 mb-12">
+      {/* The heading was the only static thing in a section of animated cards. */}
+      <motion.div className="flex items-center gap-3 mb-12" {...reveal()}>
         <span className="h-px w-8 bg-teal-500/50"></span>
         <span className="text-teal-400 uppercase tracking-widest text-sm font-bold">Skills & Tools</span>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {skillGroups.map((group, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
+            {...revealItem(idx)}
             className="bg-slate-900/40 border border-white/5 rounded-2xl p-6 hover:bg-slate-900/60 hover:border-teal-500/20 transition-all duration-300"
           >
             <div className="flex items-center gap-3 mb-6">
@@ -71,9 +71,7 @@ export function SkillsSection() {
             Or just grid. Grid is fine.
         */}
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            {...revealItem(skillGroups.length)}
             className="bg-gradient-to-br from-teal-500/10 to-transparent border border-teal-500/20 rounded-2xl p-6 flex flex-col justify-center items-center text-center space-y-4"
           >
              <div className="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 animate-pulse">

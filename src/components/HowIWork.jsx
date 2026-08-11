@@ -5,8 +5,9 @@ import {
   useTransform,
   useReducedMotion,
 } from "motion/react";
-import { useRef, memo, useMemo } from "react";
+import { useRef, memo } from "react";
 import { UserSearch, Target, MessageSquareMore, Sparkles } from "lucide-react";
+import { reveal, revealItem } from "../lib/motion";
 
 const principles = [
   {
@@ -35,24 +36,11 @@ const principles = [
   },
 ];
 
-// Shared animation configurations
-const HEADER_ANIMATION = {
-  initial: { opacity: 0, y: 20, filter: "blur(10px)" },
-  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
-  viewport: { once: true },
-  transition: { duration: 0.7 },
-};
-
-const CARD_ANIMATION_BASE = {
-  initial: { opacity: 0, y: 50, filter: "blur(10px)" },
-  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
-  viewport: { once: true, margin: "-10%" },
-};
-
-const CARD_TRANSITION_BASE = {
-  duration: 0.8,
-  ease: [0.25, 0.4, 0.25, 1],
-};
+// This section was already the closest thing on the site to the hero — it is
+// where the shared curve came from — but it still ran the header at 0.7s with
+// no ease and the cards from 50px out. Both now come from lib/motion.js, so
+// they cannot drift again.
+const HEADER_ANIMATION = reveal();
 
 // Scroll configuration constants
 const SCROLL_CONFIG = {
@@ -178,15 +166,9 @@ export function HowIWork() {
 const TimelineCard = memo(function TimelineCard({ item, index, isEven }) {
   const Icon = item.icon;
 
-  const cardTransition = useMemo(
-    () => ({ ...CARD_TRANSITION_BASE, delay: index * 0.1 }),
-    [index],
-  );
-
   return (
     <motion.div
-      {...CARD_ANIMATION_BASE}
-      transition={cardTransition}
+      {...revealItem(index)}
       className={`relative flex flex-row items-start md:items-center ${
         isEven ? "md:flex-row-reverse" : ""
       }`}

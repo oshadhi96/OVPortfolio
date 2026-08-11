@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Button } from "./ui/button";
 import { Mic, Users, Camera } from "lucide-react";
 import { InstagramTile } from "./ui/motifs";
+import { reveal, STAGGER } from "../lib/motion";
 
 // Static animation configuration - created once, never recreated
 const CAMERA_ANIMATION_STYLE = {
@@ -13,27 +14,12 @@ const INSTAGRAM_ANIMATION_STYLE = {
   animationDuration: '6s'
 } as const;
 
-// Scroll animation configurations - immutable
-const SECTION_ANIMATION = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.6 }
-} as const;
-
-const CONTENT_ANIMATION = {
-  initial: { opacity: 0, x: -20 },
-  whileInView: { opacity: 1, x: 0 },
-  viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.6, delay: 0.2 }
-} as const;
-
-const IMAGES_ANIMATION = {
-  initial: { opacity: 0, x: 20 },
-  whileInView: { opacity: 1, x: 0 },
-  viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.6, delay: 0.3 }
-} as const;
+// The copy and the image collage used to slide in from opposite sides on a
+// 0.6s curve of their own. They now rise on the shared curve, one beat apart,
+// so this section arrives the same way the hero does.
+const SECTION_ANIMATION = reveal();
+const CONTENT_ANIMATION = reveal(STAGGER.lead * 2);
+const IMAGES_ANIMATION = reveal(STAGGER.lead * 3);
 
 // Image card data - static
 const COMMUNITY_IMAGES = [

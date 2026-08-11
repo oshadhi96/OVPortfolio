@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { reveal, revealItem } from "../../lib/motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -85,9 +86,7 @@ export function IfsSustainabilityGuestOverview() {
           {metrics.map((metric, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              {...revealItem(idx)}
               className="p-8 rounded-2xl bg-slate-900/50 border border-white/10 backdrop-blur-sm text-center group hover:border-teal-500/30 transition-colors"
             >
               <div className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-teal-400 to-emerald-400 mb-2">
@@ -236,8 +235,7 @@ export function IfsSustainabilityGuestOverview() {
           <div className="absolute -top-32 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[#020617] pointer-events-none" />
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            {...reveal()}
             className="relative bg-gradient-to-br from-teal-950/40 via-slate-900/40 to-emerald-950/40 border border-teal-500/20 rounded-3xl p-12 text-center backdrop-blur-sm overflow-hidden"
           >
             {/* Decorative elements */}

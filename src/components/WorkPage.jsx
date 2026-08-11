@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
+import { enter, revealItem, STAGGER } from "../lib/motion";
 import { Badge } from "./ui/badge";
 import { ArrowUpRight, Clock, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -240,11 +241,11 @@ export function WorkPage() {
 
       <div className="container mx-auto max-w-8xl px-4 md:px-6 relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
-        >
+        {/* These three had no `duration` at all, so they ran on motion's
+            default rather than the site's curve, and the section heading came
+            in sideways. All three now share the hero's entrance, one beat
+            apart. */}
+        <motion.div {...enter()} className="mb-12">
           <h1 className="text-4xl md:text-6xl font-serif italic text-white mb-6 mt-2">
             Projects
           </h1>
@@ -255,12 +256,7 @@ export function WorkPage() {
         </motion.div>
 
         {/* Filter Tags */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-16"
-        >
+        <motion.div {...enter(STAGGER.lead)} className="mb-16">
           <div className="flex flex-wrap gap-3">
             {filterTags.map((tag) => (
               <button
@@ -282,9 +278,7 @@ export function WorkPage() {
         {filteredFeatured.length > 0 && (
           <div className="mb-20">
             <motion.h2
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
+              {...enter(STAGGER.lead * 2)}
               className="text-2xl md:text-3xl font-serif italic text-white mb-8"
             >
               My Work So Far...
@@ -300,11 +294,7 @@ export function WorkPage() {
 
         {/* Empty State */}
         {filteredFeatured.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20"
-          >
+          <motion.div {...enter()} className="text-center py-20">
             <p className="text-slate-400 text-lg">
               No projects found with the tag "{selectedTag}". Try selecting a
               different filter.
@@ -377,10 +367,12 @@ function ProjectCard({ project, index }) {
         guestOverviewPath={guestOverviewPath}
       />
 
+      {/* Cards animated on mount, which meant every card below the fold — most
+          of the grid on a phone — burned its entrance while off screen and was
+          simply there when scrolled to. They now reveal as they reach the fold,
+          staggered, so the motion is actually seen on mobile. */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
+        {...revealItem(index)}
         className={`group relative flex flex-col h-full bg-slate-900/50 border rounded-2xl overflow-hidden ${
           hasLink
             ? "hover:border-violet-500/30 cursor-pointer"

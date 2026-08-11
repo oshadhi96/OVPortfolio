@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { motion } from "motion/react";
 import { DeferredSection } from "./DeferredSection";
+import { enter, reveal, revealItem, STAGGER } from "../lib/motion";
 
 // The skills graph pulls in the whole recharts library — by far the largest
 // thing on this page. Kept out of the About chunk so navigating here does not
@@ -72,11 +73,13 @@ export function AboutPage() {
       {/* 1. HERO & BIO */}
       <header className="relative pt-[178px] pb-[80px] px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl pr-[32px] pl-[32px]">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+          {/* Was a 0.6s slide in from the left, while the portrait beside it
+              popped up from scale 0.95 — neither matched the home hero, or each
+              other. Both columns now rise on the shared curve, one beat apart,
+              exactly as the hero's copy and card cluster do. */}
           <motion.div
             className="lg:col-span-7 space-y-8 order-2 lg:order-1"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            {...enter()}
           >
             <h1 className="text-4xl md:text-6xl font-serif text-white leading-tight italic">
               Hello, I'm <span className="text-teal-400">Oshi</span>.
@@ -166,9 +169,7 @@ export function AboutPage() {
 
           <motion.div
             className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end items-center"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            {...enter(STAGGER.lead * 2)}
           >
             <div className="relative group">
               {/* Decorative background glow */}
@@ -242,8 +243,12 @@ export function AboutPage() {
 
       <main className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 space-y-32 pt-20 relative">
         {/* 3. WHAT DRIVES ME */}
+        {/* Everything below the header used to be completely static: the page
+            animated its hero and then dropped the visitor into a page where
+            nothing else moved. These sections now reveal on the shared curve as
+            they reach the fold, so scrolling About feels like scrolling home. */}
         <section className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
+          <motion.div className="space-y-8" {...reveal()}>
             <h2 className="text-3xl md:text-4xl font-serif text-white italic">
               What drives me
             </h2>
@@ -273,9 +278,9 @@ export function AboutPage() {
                 clarity.'
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="relative">
+          <motion.div className="relative" {...reveal(STAGGER.lead * 2)}>
             <div className="absolute inset-0 bg-gradient-to-tr from-teal-500/20 to-purple-500/20 blur-3xl rounded-full opacity-50" />
 
             <div className="relative z-10 grid grid-cols-2 gap-4">
@@ -299,79 +304,19 @@ export function AboutPage() {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
-        {/* 3.5 WHAT TEAMS GET */}
-        <section className="relative hidden md:block">
-          <div className="flex items-center gap-3 mb-12">
-            <span className="h-px w-8 bg-teal-500/50"></span>
-            <span className="text-teal-400 uppercase tracking-widest text-sm font-bold">
-              Startup Mindset
-            </span>
-          </div>
-
-          <h2 className="text-3xl md:text-4xl font-serif text-white mb-12 italic">
-            What teams get when I join
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-slate-900/50 p-8 rounded-2xl border border-white/5 hover:border-teal-500/30 transition-colors group">
-              <div className="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6 group-hover:scale-110 transition-transform">
-                <Compass className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 not-italic">
-                Clarity under constraints
-              </h3>
-              <p className="text-slate-400 leading-relaxed">
-                I untangle complex workflows, align stakeholders, and ship
-                interfaces teams can adopt quickly.
-              </p>
-            </div>
-
-            <div className="bg-slate-900/50 p-8 rounded-2xl border border-white/5 hover:border-teal-500/30 transition-colors group">
-              <div className="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6 group-hover:scale-110 transition-transform">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 not-italic">
-                AI experience that earns trust
-              </h3>
-              <p className="text-slate-400 leading-relaxed">
-                I translate abstract AI capabilities into understandable, usable
-                flows — especially in developer and SaaS contexts.
-              </p>
-            </div>
-
-            <div className="bg-slate-900/50 p-8 rounded-2xl border border-white/5 hover:border-teal-500/30 transition-colors group">
-              <div className="w-12 h-12 rounded-lg bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6 group-hover:scale-110 transition-transform">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3 not-italic">
-                Leadership that multiplies impact
-              </h3>
-              <p className="text-slate-400 leading-relaxed">
-                Workshops, mentoring, and design strategy that raises UX
-                maturity across teams.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. SKILLS */}
-        {/* Measured heights of the rendered section: 788px desktop,
-            629px mobile — reserved so loading it shifts nothing. */}
-        <DeferredSection minHeight={629}>
-          <SkillsGraph />
-        </DeferredSection>
-        <SkillsSection />
-
-        {/* 6. PERSONAL INTERESTS REEL */}
+   {/* 6. PERSONAL INTERESTS REEL */}
         <section className="py-20 overflow-hidden relative">
-          <div className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 mb-12 text-center">
+          <motion.div
+            className="container mx-auto max-w-8xl px-4 sm:px-6 lg:px-8 mb-12 text-center"
+            {...reveal()}
+          >
             <h2 className="text-3xl md:text-5xl font-serif text-white mb-6 italic">
               When I am not designing 🏖️
             </h2>
-          </div>
+          </motion.div>
 
           <div className="flex relative w-full overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-12 md:w-32 z-10 bg-gradient-to-r from-[#020617] to-transparent pointer-events-none" />
@@ -423,6 +368,16 @@ export function AboutPage() {
             </InfiniteLoopSlider>
           </div>
         </section>
+
+        {/* 5. SKILLS */}
+        {/* Measured heights of the rendered section: 788px desktop,
+            629px mobile — reserved so loading it shifts nothing. */}
+        <DeferredSection minHeight={629}>
+          <SkillsGraph />
+        </DeferredSection>
+        <SkillsSection />
+
+     
       </main>
     </article>
   );

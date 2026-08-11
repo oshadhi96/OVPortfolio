@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { revealItem } from "../../lib/motion";
 import { ArrowRight, CheckCircle2, Users, Layers, TrendingUp, Smartphone, LifeBuoy, Palette, Zap } from "lucide-react";
 import { cn } from "../ui/utils";
 import { 
@@ -39,9 +40,7 @@ export function ExpertRepublicCaseStudy() {
           {metrics.map((metric, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              {...revealItem(idx)}
               className="p-8 rounded-2xl bg-slate-900/50 border border-white/10 backdrop-blur-sm text-center group hover:border-indigo-500/30 transition-colors"
             >
               <div className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-indigo-400 to-purple-400 mb-2">

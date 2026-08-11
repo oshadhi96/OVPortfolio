@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Download, FileText, Linkedin, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import { enter } from "../lib/motion";
 
 export function DownloadResume() {
   return (
@@ -12,10 +13,9 @@ export function DownloadResume() {
          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[100px]" />
       </div>
 
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
+      {/* Was a 0.5s scale pop, the only one of its kind on the site. */}
+      <motion.div
+        {...enter()}
         className="relative z-10 max-w-2xl w-full bg-slate-900/60 backdrop-blur-xl border border-white/10 p-8 md:p-12 rounded-3xl shadow-2xl text-center"
       >
         <Link to="/" className="absolute top-8 left-8 text-slate-500 hover:text-white transition-colors hidden md:block">

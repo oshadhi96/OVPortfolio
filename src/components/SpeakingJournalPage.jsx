@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
+import { enter, enterItem, DURATION, EASE } from "../lib/motion";
 import {
   Mic,
   BookOpen,
@@ -288,11 +289,7 @@ export function SpeakingJournalPage() {
       {/* Hero */}
       <section className="pt-[178px] pb-20 px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl">
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <motion.div {...enter()}>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-6 leading-tight italic">
             Sharing the{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-300">
@@ -399,7 +396,7 @@ export function SpeakingJournalPage() {
       <section className="px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl pb-32">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
           <AnimatePresence mode="popLayout">
-            {currentContent.map((item) => {
+            {currentContent.map((item, index) => {
               const hasLink = item.link && item.link !== "#";
 
               const cardInner = (
@@ -461,12 +458,20 @@ export function SpeakingJournalPage() {
               const className =
                 "group relative bg-slate-900/40 border border-white/5 rounded-2xl p-6 hover:bg-slate-900/60 hover:border-teal-500/30 transition-all duration-300 flex flex-col h-full text-left";
 
+              // These cards popped up from scale 0.95 on a 0.3s default curve —
+              // so arriving on this page looked nothing like arriving on any
+              // other. Entry is now the site's staggered item motion. Removal
+              // stays on the quick class: when a filter or page button is
+              // pressed, cards leaving should be out of the way well before the
+              // replacements finish arriving, or the grid reads as mush.
               const anim = {
                 layout: true,
-                initial: { opacity: 0, scale: 0.95 },
-                animate: { opacity: 1, scale: 1 },
-                exit: { opacity: 0, scale: 0.95 },
-                transition: { duration: 0.3 },
+                ...enterItem(index),
+                exit: {
+                  opacity: 0,
+                  y: -8,
+                  transition: { duration: DURATION.overlay, ease: EASE },
+                },
               };
 
               return hasLink ? (

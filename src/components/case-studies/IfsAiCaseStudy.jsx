@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { revealItem } from "../../lib/motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -70,9 +71,7 @@ export function IfsAiCaseStudy() {
         {/* Key Metrics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            {...revealItem(0)}
             className="p-8 rounded-2xl bg-slate-900/50 border border-white/10 backdrop-blur-sm text-center group hover:border-violet-500/30 transition-colors"
           >
             <div className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-violet-400 to-indigo-400 mb-2">
@@ -84,9 +83,7 @@ export function IfsAiCaseStudy() {
             </div>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            {...revealItem(1)}
             className="p-8 rounded-2xl bg-slate-900/50 border border-white/10 backdrop-blur-sm text-center group hover:border-violet-500/30 transition-colors"
           >
             <div className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-violet-400 to-indigo-400 mb-2">
@@ -98,9 +95,7 @@ export function IfsAiCaseStudy() {
             </div>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            {...revealItem(2)}
             className="p-8 rounded-2xl bg-slate-900/50 border border-white/10 backdrop-blur-sm text-center group hover:border-violet-500/30 transition-colors"
           >
             <div className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-violet-400 to-indigo-400 mb-2">

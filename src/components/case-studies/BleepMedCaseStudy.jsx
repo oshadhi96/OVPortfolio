@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2, Users, Smartphone, Heart, ShieldCheck, Calendar, MapPin, FileText, Clock } from "lucide-react";
 import { cn } from "../ui/utils";
+import { enter, revealFlat } from "../../lib/motion";
 import { Link } from "react-router-dom";
 import { CaseStudySnippet } from "./CaseStudySnippet";
 import { 
@@ -19,7 +20,7 @@ export function BleepMedCaseStudy() {
     <article className="min-h-screen bg-[#020617] text-slate-300 font-sans selection:bg-emerald-500/30 pb-32">
       
       {/* 1. TOP: Header */}
-      <header className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 container mx-auto max-w-4xl text-center">
+      <motion.header {...enter()} className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 container mx-auto max-w-4xl text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/30 border border-emerald-500/20 text-emerald-400 text-sm font-medium mb-6">
             <Heart className="w-4 h-4" />
             <span>Telehealth Mobile App</span>
@@ -46,7 +47,7 @@ export function BleepMedCaseStudy() {
              <img src="https://images.unsplash.com/photo-1623915695133-d624f7759fd0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWxlaGVhbHRoJTIwYXBwJTIwbW9iaWxlJTIwZG9jdG9yJTIwYm9va2luZ3xlbnwxfHx8fDE3NjU4MzA0MzF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="BleepMed App Context" className="w-full h-full object-cover" />
              <div className="absolute inset-0 bg-emerald-950/30 mix-blend-multiply" />
         </div>
-      </header>
+      </motion.header>
 
       <main className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-24">
         
@@ -59,7 +60,10 @@ export function BleepMedCaseStudy() {
         />
 
         {/* 2. OVERVIEW & CONTEXT */}
-        <section className="space-y-12">
+        <motion.section
+          {...revealFlat()}
+          className="space-y-12"
+        >
           <div>
             <h2 className="text-2xl font-serif text-white mb-6">Overview</h2>
             <p className="text-lg leading-relaxed mb-6">
@@ -90,10 +94,13 @@ export function BleepMedCaseStudy() {
               </ul>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* 3. DESIGN SOLUTIONS */}
-        <section className="space-y-20">
+        <motion.section
+          {...revealFlat()}
+          className="space-y-20"
+        >
             <h2 className="text-3xl font-serif text-white text-center">What I Designed</h2>
 
             {/* Feature 1 */}
@@ -168,10 +175,13 @@ export function BleepMedCaseStudy() {
                     Prescriptions are sent directly to nearby pharmacies and stored in the app, so patients have a permanent copy without worrying about paper slips.
                 </p>
             </div>
-        </section>
+        </motion.section>
 
         {/* 4. OUTCOMES */}
-        <section className="bg-slate-900/30 -mx-4 sm:-mx-8 p-8 sm:p-12 rounded-3xl border border-white/5">
+        <motion.section
+          {...revealFlat()}
+          className="bg-slate-900/30 -mx-4 sm:-mx-8 p-8 sm:p-12 rounded-3xl border border-white/5"
+        >
             <h2 className="text-2xl font-serif text-white mb-8">Outcomes</h2>
             <div className="grid md:grid-cols-2 gap-8">
                 <div>
@@ -193,10 +203,13 @@ export function BleepMedCaseStudy() {
                     </p>
                 </div>
             </div>
-        </section>
+        </motion.section>
 
         {/* 5. LEARNINGS */}
-        <section className="space-y-6">
+        <motion.section
+          {...revealFlat()}
+          className="space-y-6"
+        >
             <h2 className="text-2xl font-serif text-white">Learnings & Next Steps</h2>
              <div className="prose prose-invert max-w-none text-slate-400">
                 <p>
@@ -211,7 +224,7 @@ export function BleepMedCaseStudy() {
                     <li>Co-design accessibility improvements with patients who have different needs.</li>
                 </ul>
              </div>
-        </section>
+        </motion.section>
 
         {/* Footer Navigation */}
         <div className="border-t border-white/10 pt-12 flex justify-between items-center">

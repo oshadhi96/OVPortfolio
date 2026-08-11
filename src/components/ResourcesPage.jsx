@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
+import { enter, reveal, revealItem, STAGGER } from "../lib/motion";
 import {
   Download,
   Video,
@@ -73,12 +74,10 @@ export function ResourcesPage() {
       {/* Hero / Mentorship Section Moved Here */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          {/* This is the page's hero — above the fold on arrival — so it enters
+              on mount rather than waiting on a scroll trigger it would satisfy
+              on the first frame anyway. */}
+          <motion.div {...enter()}>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-sm font-medium mb-6">
               <Sparkles className="w-4 h-4" />
               <span>Giving Back</span>
@@ -156,13 +155,7 @@ export function ResourcesPage() {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
+          <motion.div {...enter(STAGGER.lead * 2)} className="relative">
             {/* Abstract Visual Representation of Mentorship */}
             <div className="relative aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden border border-white/10">
               <img
@@ -223,9 +216,7 @@ export function ResourcesPage() {
           {resources.map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              {...revealItem(idx)}
               className="group bg-slate-900/40 border border-white/5 rounded-2xl p-6 hover:bg-slate-900/60 hover:border-teal-500/30 transition-all duration-300 flex flex-col"
             >
               <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-400 mb-6 group-hover:scale-110 transition-transform">
@@ -254,9 +245,12 @@ export function ResourcesPage() {
 
       {/* Social CTA */}
       <section className="px-4 sm:px-6 lg:px-8 container mx-auto max-w-8xl pb-32">
+        {/* Had no `viewport={{ once: true }}`, so it re-ran its fade every
+            single time it scrolled back into view. Same fix applies to the
+            cards above — VIEWPORT in lib/motion.js sets `once` for all of
+            them. */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          {...reveal()}
           className="bg-gradient-to-br from-slate-900 to-[#050f2c] border border-white/10 rounded-3xl p-8 md:p-12 text-center md:text-left relative overflow-hidden"
         >
           {/* Background decoration */}

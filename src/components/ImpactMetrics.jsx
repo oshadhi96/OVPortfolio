@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import { useRef, useState } from "react";
 import { Clock, Users, ShieldCheck } from "lucide-react";
+import { revealItem } from "../lib/motion";
 
 const metrics = [
   {
@@ -112,20 +113,16 @@ function MetricItem({ metric, index, progress }) {
     });
   };
 
+  // The entrance was on its own curve — [0.22, 1, 0.36, 1] over 0.6s, a
+  // noticeably snappier ease than the hero's — so the metrics row arrived on a
+  // different rhythm from the section above it. It now shares the site's.
   return (
     <motion.li
       ref={itemRef}
       onMouseMove={handlePointerMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        duration: 0.6,
-        delay: index * 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      {...revealItem(index)}
       className="group relative"
     >
       {/* Hover surface: border reveal + cursor-tracking spotlight. */}

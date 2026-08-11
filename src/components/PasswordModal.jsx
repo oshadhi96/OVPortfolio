@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { DURATION, EASE } from "../lib/motion";
 import { Lock, X, Eye, EyeOff } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -103,6 +104,7 @@ export function PasswordModal({
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: DURATION.overlay, ease: EASE }}
               className="bg-slate-900 border-0 sm:border border-white/10 w-full h-full sm:h-auto sm:rounded-2xl shadow-2xl max-w-md relative overflow-hidden flex flex-col justify-center sm:block"
             >
               {/* Decorative gradient */}
@@ -183,6 +185,7 @@ export function PasswordModal({
                       <motion.p
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: DURATION.overlay, ease: EASE }}
                         className="text-red-400 text-sm mt-2"
                       >
                         {error}

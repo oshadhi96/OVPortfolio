@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Lock, Calendar, ExternalLink, RefreshCw } from "lucide-react";
+import { enter, revealItem } from "../lib/motion";
 import { projectId, publicAnonKey } from "../utils/supabase/info";
 
 const API_BASE_URL = `https://${projectId}.supabase.co/functions/v1/make-server-6068deca`;
@@ -87,11 +88,7 @@ export function AccessLogsPage() {
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12"
-        >
+        <motion.div {...enter()} className="mb-12">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 mt-8">
             <div>
               <h1 className="text-4xl md:text-6xl font-serif italic text-white mb-4">
@@ -142,8 +139,7 @@ export function AccessLogsPage() {
         {/* Error State */}
         {error && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            {...enter()}
             className="mb-8 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400"
           >
             {error}
@@ -168,8 +164,7 @@ export function AccessLogsPage() {
               return (
                 <motion.div
                   key={projectIdStr}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  {...revealItem(PROJECT_IDS.indexOf(projectIdStr))}
                   className="bg-slate-900/50 border border-white/10 rounded-2xl p-6 md:p-8"
                 >
                   {/* Project Header */}

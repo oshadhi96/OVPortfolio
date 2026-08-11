@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "./ui/badge";
+import { reveal, revealItem, STAGGER } from "../lib/motion";
 import xrHackathonImage from "../assets/journal-xr-hackathon.webp";
 import ifsGuildExpoImage from "../assets/journal-ifs-guild-expo.webp";
 import maximizingRoiImage from "../assets/journal-maximizing-roi.webp";
@@ -55,12 +56,9 @@ export function SpeakingAndJournal() {
 
       <div className="container mx-auto max-w-8xl px-4 md:px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl"
-          >
+          {/* Heading and the "view all" link used to converge from opposite
+              sides on motion's default curve. Both now rise on the shared one. */}
+          <motion.div {...reveal()} className="max-w-2xl">
             <h2 className="text-3xl md:text-5xl font-serif italic text-white mb-6">
               Giving back to Community..
             </h2>
@@ -73,9 +71,7 @@ export function SpeakingAndJournal() {
 
           <Link to="/journal">
             <motion.span
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              {...reveal(STAGGER.lead)}
               className="hidden md:flex items-center gap-2 text-violet-300 hover:text-white transition-colors group"
             >
               <span className="font-medium">View speaking and journal</span>
@@ -88,10 +84,7 @@ export function SpeakingAndJournal() {
           {items.map((item, index) => (
             <motion.li
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              {...revealItem(index)}
               className="flex h-full"
             >
               <a

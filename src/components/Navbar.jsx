@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
 import { motion, AnimatePresence } from "motion/react";
+import { DURATION, EASE } from "../lib/motion";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -179,7 +180,10 @@ export function Navbar() {
             initial={{ y: "-100%" }}
             animate={{ y: "0%" }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            // A full-screen menu sliding down from the top is its own gesture,
+            // not a content entrance, so it stays quick — but on the shared
+            // curve rather than easeInOut.
+            transition={{ duration: DURATION.page, ease: EASE }}
           >
             <div className="flex flex-col gap-6">
               <ul className="flex flex-col gap-6 list-none m-0 p-0">

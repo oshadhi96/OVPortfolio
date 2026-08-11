@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useLocation } from "react-router-dom";
+import { DURATION, EASE } from "../lib/motion";
 
 // This used to animate `y` on a wrapper around the entire page, then strip the
 // transform by hand in onAnimationComplete "to restore sticky positioning".
@@ -15,13 +16,22 @@ import { useLocation } from "react-router-dom";
 //
 // Fading only removes the entire class of problem: opacity creates a stacking
 // context but never a containing block, so sticky and fixed keep working
-// throughout the transition, and there is nothing to clean up afterwards.
+// throughout the transition, and there is nothing to clean up afterwards. This
+// is also why the wrapper never gets a `filter` — a resolved `blur(0px)` is not
+// `none`, and would re-create exactly the containing block described above.
 //
 // The exit animation is gone too. With AnimatePresence mode="wait" every
 // navigation spent ~300ms animating the old page out before the new one could
 // even start, on top of any route chunk fetch — which is most of what made
 // moving between pages feel sluggish.
-const FADE_SECONDS = 0.25;
+//
+// So the wrapper only clears the way. The transition a visitor actually sees is
+// the arriving page's own content rising and unblurring on the shared curve —
+// the same motion the home hero uses — which each page composes from
+// src/lib/motion.js. The wrapper fade is deliberately shorter than that entrance
+// so it has resolved before the content finishes arriving, instead of reading as
+// a second, competing fade layered on top.
+const FADE_SECONDS = DURATION.page;
 
 export function PageTransition({ children }) {
   const location = useLocation();
@@ -36,7 +46,7 @@ export function PageTransition({ children }) {
       data-page-content
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: reduceMotion ? 0 : FADE_SECONDS, ease: "easeOut" }}
+      transition={{ duration: reduceMotion ? 0 : FADE_SECONDS, ease: EASE }}
     >
       {children}
     </motion.div>

@@ -4,6 +4,7 @@ import { Filter, LayoutGrid } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "./ui/utils";
 import { CaseStudyCard } from "./CaseStudyCard";
+import { enter, enterItem, DURATION, EASE, STAGGER } from "../lib/motion";
 
 const FILTERS = [
   "All",
@@ -52,17 +53,14 @@ export function WorkIndex() {
         <div className="relative z-10 max-w-7xl mx-auto">
             {/* Header */}
             <div className="mb-12 md:mb-20 space-y-6">
-                <motion.h1 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                <motion.h1
+                    {...enter()}
                     className="text-4xl sm:text-5xl md:text-6xl font-serif font-light text-white"
                 >
                     Selected <span className="italic text-violet-400">Works</span>
                 </motion.h1>
-                <motion.p 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
+                <motion.p
+                    {...enter(STAGGER.lead)}
                     className="max-w-2xl text-lg text-slate-400 leading-relaxed"
                 >
                     A curated collection of projects across Enterprise, AI, and Consumer domains. 
@@ -102,14 +100,16 @@ export function WorkIndex() {
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
             >
                 <AnimatePresence mode="popLayout">
-                    {filteredProjects.map((project) => (
+                    {filteredProjects.map((project, index) => (
                         <motion.div
                             layout
                             key={project.id}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.9 }}
-                            transition={{ duration: 0.3 }}
+                            {...enterItem(index)}
+                            exit={{
+                                opacity: 0,
+                                y: -8,
+                                transition: { duration: DURATION.overlay, ease: EASE },
+                            }}
                         >
                             <CaseStudyCard
                                 {...project}

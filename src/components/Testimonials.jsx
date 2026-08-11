@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Quote, Sparkles, X } from "lucide-react";
+import { reveal, DURATION, EASE, STAGGER } from "../lib/motion";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 // ⚠️ These "figma:asset/..." imports often DON'T work in normal Vite.
@@ -334,7 +335,10 @@ function TestimonialModal({ testimonial, imgUrl, onClose }) {
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 16 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              // A dialog answers a tap, so it stays on the quick class rather
+              // than the 0.8s content entrance — but on the site's curve, not a
+              // second one of its own.
+              transition={{ duration: DURATION.overlay, ease: EASE }}
               className="relative w-full max-w-2xl bg-slate-900 border-0 sm:border border-white/10 sm:rounded-2xl shadow-2xl flex flex-col"
               // 100% of the padded wrapper: full-bleed on mobile, inset on desktop.
               style={{ maxHeight: "100%" }}
@@ -476,9 +480,7 @@ export function Testimonials() {
         {/* Header */}
         <div className="container mx-auto px-4 text-center mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            {...reveal()}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 backdrop-blur-sm mb-6"
           >
             <Sparkles className="w-3 h-3 text-violet-300" />
@@ -487,13 +489,21 @@ export function Testimonials() {
             </span>
           </motion.div>
 
-          <h2 className="text-4xl md:text-6xl font-serif italic text-white mb-6">
+          {/* The badge animated and the heading it introduces did not, so the
+              two halves of one header arrived separately. */}
+          <motion.h2
+            {...reveal(STAGGER.lead)}
+            className="text-4xl md:text-6xl font-serif italic text-white mb-6"
+          >
             Kind Words
-          </h2>
-          <p className="text-slate-400 max-w-lg mx-auto text-lg font-light">
+          </motion.h2>
+          <motion.p
+            {...reveal(STAGGER.lead * 2)}
+            className="text-slate-400 max-w-lg mx-auto text-lg font-light"
+          >
             Feedback from leaders, colleagues, and clients I&apos;ve had the
             privilege to work with.
-          </p>
+          </motion.p>
         </div>
 
         {/* Desktop: Horizontal Marquees */}

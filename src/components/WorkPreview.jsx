@@ -14,6 +14,7 @@ import { PasswordModal } from "./PasswordModal";
 import { useAuth } from "../contexts/AuthContext";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import ReactGA from "react-ga4";
+import { reveal, revealFlat, revealFlatItem } from "../lib/motion";
 import swedishFitnessOverview from "../assets/work-brp-systems.webp";
 import expertRepublicImage from "../assets/work-expert-republic.webp";
 import aiVideo from "../assets/AIvideo.mp4";
@@ -217,13 +218,7 @@ const projects = [
 
 // ─── Animation configs ────────────────────────────────────────────────────────
 
-const HEADER_ANIMATION = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-};
-
-const CARD_TRANSITION_BASE = { duration: 0.5 };
+const HEADER_ANIMATION = reveal();
 
 // Two separate breakpoints, because they answer different questions.
 //
@@ -445,41 +440,26 @@ const ProjectCard = memo(function ProjectCard({ project, index }) {
   );
 
   const isStacked = useIsStacked();
-  const reduceMotion = useReducedMotion();
 
-  const cardMotion = useMemo(() => {
-    if (reduceMotion) {
-      return {
-        initial: { opacity: 1, y: 0 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true },
-        transition: { duration: 0 },
-      };
-    }
-
-    // Only the stacked layout gets the staggered, longer-travel entrance —
-    // it reads as one choreographed deck. A plain list wants each card to
-    // resolve on its own as it arrives.
-    if (isStacked) {
-      return {
-        initial: { opacity: 0, y: 48 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-10%" },
-        transition: {
-          ...CARD_TRANSITION_BASE,
-          delay: index * 0.08,
-          ease: [0.22, 1, 0.36, 1],
-        },
-      };
-    }
-
-    return {
-      initial: { opacity: 0, y: 16 },
-      whileInView: { opacity: 1, y: 0 },
-      viewport: { once: true, margin: "0px 0px -12% 0px" },
-      transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-    };
-  }, [isStacked, reduceMotion, index]);
+  // Both layouts now share the site's entrance; only the stagger differs. The
+  // stacked deck keeps its staggered arrival because the cards land as one
+  // choreographed pile, while the phone and tablet list resolves each card on
+  // its own as it scrolls up — a stagger there would just delay a card the
+  // visitor is already looking at.
+  //
+  // These use the no-blur tier deliberately, for two reasons. The card is the
+  // parent of nothing sticky, but it is the largest surface on the page and
+  // carries an autoplaying video: repainting a blur across it every frame is
+  // the single most expensive thing this page could animate on a phone. And
+  // motion leaves `filter: blur(0px)` inline when it finishes, which would make
+  // the card a containing block right next to the sticky stack it sits in.
+  //
+  // The reduced-motion special case is gone: MotionConfig in App.jsx now drops
+  // the travel and keeps the fade for everything on the site at once.
+  const cardMotion = useMemo(
+    () => (isStacked ? revealFlatItem(index) : revealFlat()),
+    [isStacked, index],
+  );
 
   const handleCardClick = useCallback(
     (e) => {

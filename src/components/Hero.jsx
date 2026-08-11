@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { ArrowRight, Zap, Heart, MessageCircle } from "lucide-react";
 import imgProfile from "../assets/hero-portrait.webp";
 import { motion } from "motion/react";
+import { enter, STAGGER } from "../lib/motion";
 
 const floatingAnimation = {
   initial: { y: 0, rotate: 0 },
@@ -16,22 +17,19 @@ const floatingAnimation = {
   }),
 };
 
-// Animation configurations - extracted outside component for better performance
-const ANIMATION_CONFIG = {
-  initial: {
-    opacity: 0,
-    filter: "blur(10px)",
-    y: 20,
-  },
-  animate: {
-    opacity: 1,
-    filter: "blur(0px)",
-    y: 0,
-  },
-  transition: {
-    duration: 0.8,
-    ease: [0.25, 0.4, 0.25, 1],
-  },
+// This hero's entrance is the reference every other page is tuned against, so
+// it no longer keeps a private copy of the values — they live in
+// src/lib/motion.js and `enter()` hands back exactly what used to be inlined
+// here. Changing the curve there now changes the whole site with it.
+//
+// The four beats below keep the hero's original rhythm: badge, headline, and
+// subhead one step apart, then a longer beat before the call to action so it
+// lands on its own.
+const BEAT = {
+  badge: 0,
+  headline: STAGGER.lead,
+  subhead: STAGGER.lead * 2,
+  cta: STAGGER.lead * 4,
 };
 
 export function Hero() {
@@ -55,24 +53,6 @@ export function Hero() {
       }
     };
   }, []);
-
-  // Memoized transition variants with delays
-  const transitionDelay0 = useMemo(
-    () => ({ ...ANIMATION_CONFIG.transition, delay: 0 }),
-    [],
-  );
-  const transitionDelay01 = useMemo(
-    () => ({ ...ANIMATION_CONFIG.transition, delay: 0.1 }),
-    [],
-  );
-  const transitionDelay02 = useMemo(
-    () => ({ ...ANIMATION_CONFIG.transition, delay: 0.2 }),
-    [],
-  );
-  const transitionDelay04 = useMemo(
-    () => ({ ...ANIMATION_CONFIG.transition, delay: 0.4 }),
-    [],
-  );
 
   const playHoverAudio = () => {
     const a = audioRef.current;
@@ -107,9 +87,7 @@ export function Hero() {
           <div className="lg:col-span-7 flex flex-col justify-center space-y-8 px-[16px] py-[0px]">
             <div className="space-y-6">
               <motion.div
-                initial={ANIMATION_CONFIG.initial}
-                animate={ANIMATION_CONFIG.animate}
-                transition={transitionDelay0}
+                {...enter(BEAT.badge)}
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 backdrop-blur-sm w-fit"
               >
                 <span className="relative flex h-2 w-2">
@@ -122,9 +100,7 @@ export function Hero() {
               </motion.div>
 
               <motion.h1
-                initial={ANIMATION_CONFIG.initial}
-                animate={ANIMATION_CONFIG.animate}
-                transition={transitionDelay01}
+                {...enter(BEAT.headline)}
                 className="text-5xl md:text-6xl lg:text-7xl font-serif italic tracking-tight text-white leading-[1.1] text-glow relative"
               >
                 Turning complexity into clear, seamless product experiences
@@ -132,9 +108,7 @@ export function Hero() {
               </motion.h1>
 
               <motion.p
-                initial={ANIMATION_CONFIG.initial}
-                animate={ANIMATION_CONFIG.animate}
-                transition={transitionDelay02}
+                {...enter(BEAT.subhead)}
                 className="text-md md:text-xl text-slate-300/90 max-w-[600px] leading-relaxed font-light"
               >
                 Lead Product Design Consultant (7+ years) designing AI-forward
@@ -144,9 +118,7 @@ export function Hero() {
             </div>
 
             <motion.div
-              initial={ANIMATION_CONFIG.initial}
-              animate={ANIMATION_CONFIG.animate}
-              transition={transitionDelay04}
+              {...enter(BEAT.cta)}
               className="flex flex-col sm:flex-row gap-4 pt-4"
             >
               {/* Primary Action */}
@@ -172,7 +144,16 @@ export function Hero() {
           </div>
 
           {/* Right Column: Visual */}
-          <div className="lg:col-span-5 relative h-[500px] lg:h-[600px] mt-12 lg:mt-16 w-full block perspective-1000">
+          {/* The card cluster used to be present at full opacity from the first
+              frame while the copy beside it faded in, which read as two
+              unrelated things happening. It now arrives as one object on the
+              same beat as the subhead; the per-card float animations below run
+              inside it and are untouched, since the entrance lives on the
+              wrapper rather than competing for the same `y`. */}
+          <motion.div
+            {...enter(BEAT.subhead)}
+            className="lg:col-span-5 relative h-[500px] lg:h-[600px] mt-12 lg:mt-16 w-full block perspective-1000"
+          >
             {/* Main Portrait Card */}
             <motion.div
               custom={1}
@@ -259,7 +240,7 @@ export function Hero() {
                 <MessageCircle className="w-6 h-6" />
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
