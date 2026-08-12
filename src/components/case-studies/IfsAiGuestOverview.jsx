@@ -29,6 +29,17 @@ export function IfsAiGuestOverview() {
   const figmaUrl =
     "https://www.figma.com/proto/xaFwsR9tCrMeXkCCrT9dlj/Portfolio---Latest?node-id=2484-6055&t=HpUhEfpyyIEZlCt3-1&scaling=contain&content-scaling=fixed&page-id=2447%3A20&starting-point-node-id=2449%3A90";
 
+  // The designer role is stated in full directly above under Role, so listing
+  // it again here read as a straight repeat. The remaining chips still carry
+  // the point: one designer embedded in an engineering-heavy team.
+  const team = [
+    "Senior Programme Manager",
+    "2 Data Scientists",
+    "Front end development team",
+    "Engineering manager",
+    "Product Specialists",
+  ];
+
   const metrics = [
     {
       value: "1.77mo",
@@ -167,6 +178,24 @@ export function IfsAiGuestOverview() {
                 <p className="text-slate-300">
                   Sole UX &amp; UI Designer (End-to-End)
                 </p>
+              </div>
+              <div>
+                <h3 className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">
+                  Team
+                </h3>
+                {/* Chips rather than another bulleted list: these sit directly
+                    above Key Actions, and two stacked bullet lists read as one
+                    long undifferentiated column. */}
+                <ul className="flex flex-wrap gap-2" aria-label="Team composition">
+                  {team.map((member) => (
+                    <li
+                      key={member}
+                      className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800/50 text-slate-400 border border-white/10"
+                    >
+                      {member}
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div>
                 <h3 className="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">
