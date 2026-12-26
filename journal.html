@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Speaking Journal — Oshi Vanodhya, Product Designer in Perth</title>
+<meta name="description" content="Talks, panels and workshops by Oshi Vanodhya — 19 sessions since 2022 on design thinking, AI and product design." />
+<link rel="canonical" href="https://ux-oshi.me/journal.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- how the page looks when someone shares it -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Oshi Vanodhya" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:url" content="https://ux-oshi.me/journal.html" />
+<meta property="og:title" content="Speaking Journal — Oshi Vanodhya" />
+<meta property="og:description" content="Talks, panels and workshops by Oshi Vanodhya — 19 sessions since 2022 on design thinking, AI and product design." />
+<meta property="og:image" content="https://ux-oshi.me/public/img/og-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Oshi Vanodhya, product designer, on stage during a panel discussion" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Speaking Journal — Oshi Vanodhya" />
+<meta name="twitter:description" content="Talks, panels and workshops by Oshi Vanodhya — 19 sessions since 2022 on design thinking, AI and product design." />
+<meta name="twitter:image" content="https://ux-oshi.me/public/img/og-card.jpg" />
+
+<!-- Google Analytics (GA4). `async` so it never blocks the first paint, and
+     the preconnect warms the handshake since the tag is fetched from a third
+     host. `anonymize_ip` trims the last octet before Google stores it. -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY83HXZMZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-RY83HXZMZB', { anonymize_ip: true });
+</script>
+
+<link rel="stylesheet" href="public/fonts/fonts.css?v=3" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
+<link rel="stylesheet" href="src/styles.css?v=91" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://ux-oshi.me/journal.html#page",
+  "url": "https://ux-oshi.me/journal.html",
+  "name": "Speaking Journal — Oshi Vanodhya",
+  "description": "Talks, panels and workshops by Oshi Vanodhya — 19 sessions since 2022 on design thinking, AI and product design.",
+  "about": {
+    "@id": "https://ux-oshi.me/#oshi"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+</head>
+<body>
+
+<!-- the one symbol the footer postcard needs; without it the stamp
+     renders as an empty frame -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-opera" viewBox="0 0 64 64">
+      <path class="ft" d="M6 44 C10 43 16 39 19 30 C20.5 26 24 27 23.5 32 C23 36 23.5 40 23.5 44 Z"/>
+      <path class="k" d="M6 44 C10 43 16 39 19 30 C20.5 26 24 27 23.5 32 C23 36 23.5 40 23.5 44 Z"/>
+      <path class="ft" d="M16 44 C22 42 30 36 34 21 C35.5 15 41 17 40 25 C39 31 40 38 40 44 Z"/>
+      <path class="k" d="M16 44 C22 42 30 36 34 21 C35.5 15 41 17 40 25 C39 31 40 38 40 44 Z"/>
+      <path class="ft" d="M33 44 C39 42 46 38 50 28 C51.5 23 56 25 55 31 C54 36 54.5 40 54.5 44 Z"/>
+      <path class="k" d="M33 44 C39 42 46 38 50 28 C51.5 23 56 25 55 31 C54 36 54.5 40 54.5 44 Z"/>
+      <path class="k" d="M4 44 h56 M9 48 h46"/>
+      <path class="a" d="M6 56 q6-4 12 0 q6 4 12 0 q6-4 12 0 q6 4 12 0"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- ═══════════ nav ═══════════ -->
+<header class="nav" id="top">
+  <a class="logo" href="index.html">Oshi<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About<span class="nav-extra"> Me</span></a>
+    <a href="journal.html" aria-current="page"><span class="nav-extra">Speaking </span>Journal</a>
+  </nav>
+  <button class="music" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music-label">play the soundtrack</span>
+  </button>
+</header>
+
+<main>
+
+<!-- ═══════════ journal hero ═══════════ -->
+<section class="page-hero">
+  <p class="eyebrow">Speaking journal</p>
+  <h1>Sharing the journey, <em>one story at a time.</em></h1>
+  <p class="page-lede">I believe knowledge grows when shared. Whether it&#8217;s on stage, in a
+    workshop, or through writing, I love exploring the intersection of design,
+    leadership, and technology.</p>
+
+  <ul class="page-facts">
+    <li><strong>19</strong> sessions</li>
+    <li><strong>Since 2022</strong> across Sri Lanka &amp; Australia</li>
+    <li><strong>Talks, panels &amp; workshops</strong></li>
+  </ul>
+</section>
+
+<!-- ═══════════ topics ═══════════
+     The menu, for anyone deciding whether to invite her. Kept above the log so
+     the ask is answered before the evidence starts scrolling. -->
+<section class="jr-topics">
+  <h2>Topics I can speak about</h2>
+
+  <!-- Two tiers on purpose. The four below are talk-shaped: specific enough
+       that an organiser can picture the session. The three under them are
+       broad themes, which read as thin if given the same weight. Reordering
+       is the whole point of the hierarchy — swap freely. -->
+  <ol class="jr-topic-lead">
+    <li>
+      <span class="jr-topic-no" aria-hidden="true">01</span>
+      <h3>How I AI</h3>
+    </li>
+    <li>
+      <span class="jr-topic-no" aria-hidden="true">02</span>
+      <h3>Designing AI workflows people trust</h3>
+    </li>
+    <li>
+      <span class="jr-topic-no" aria-hidden="true">03</span>
+      <h3>Developer experience: reducing cognitive load</h3>
+    </li>
+    <li>
+      <span class="jr-topic-no" aria-hidden="true">04</span>
+      <h3>Enterprise UX: creating adoption-ready flows</h3>
+    </li>
+  </ol>
+
+  <div class="jr-topic-more">
+    <h3 class="jr-topic-more-label">Also happy to talk about</h3>
+    <ul class="jr-topic-list">
+      <li>Design thinking</li>
+      <li>Storytelling</li>
+      <li>Growing UX maturity</li>
+    </ul>
+  </div>
+  <a class="jr-invite" href="mailto:oshadhi.ux@gmail.com?subject=Invitation%20to%20speak">Invite me to speak
+    <img src="public/img/icons/arrow-up-right.svg" alt="" width="14" height="14"></a>
+</section>
+
+<!-- ═══════════ the log ═══════════
+     Every session, newest first. The two filters are progressive enhancement:
+     with JS off the pills sit there inert and all 19 cards stay on the page. -->
+<section class="jr-log" id="log">
+  <h2 class="jr-log-title">The log</h2>
+
+  <div class="jr-filters">
+    <div class="jr-filter-group">
+      <span class="jr-filter-label" id="jrTopicLabel">Topic</span>
+      <div class="jr-filter-row" role="group" aria-labelledby="jrTopicLabel">
+          <button type="button" class="jr-pill is-on" data-topic="All" aria-pressed="true">All</button>
+          <button type="button" class="jr-pill" data-topic="AI" aria-pressed="false">AI</button>
+          <button type="button" class="jr-pill" data-topic="Design Careers" aria-pressed="false">Design Careers</button>
+          <button type="button" class="jr-pill" data-topic="Enterprise UX" aria-pressed="false">Enterprise UX</button>
+          <button type="button" class="jr-pill" data-topic="Leadership" aria-pressed="false">Leadership</button>
+          <button type="button" class="jr-pill" data-topic="Other" aria-pressed="false">Other</button>
+      </div>
+    </div>
+    <div class="jr-filter-group">
+      <span class="jr-filter-label" id="jrFormatLabel">Format</span>
+      <div class="jr-filter-row" role="group" aria-labelledby="jrFormatLabel">
+          <button type="button" class="jr-pill is-on" data-format="All" aria-pressed="true">All</button>
+          <button type="button" class="jr-pill" data-format="Panel" aria-pressed="false">Panel</button>
+          <button type="button" class="jr-pill" data-format="Talk" aria-pressed="false">Talk</button>
+          <button type="button" class="jr-pill" data-format="Workshop" aria-pressed="false">Workshop</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="jr-count" id="jrCount" role="status">Showing all 19 sessions</p>
+
+  <ul class="jr-grid" id="jrGrid">
+      <li class="jr-card" data-topic="Leadership" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/18-judging-panel-member.jpg" alt="The UXVERSE Challenge thank-you card: judges and organisers photographed together on a dark navy background"
+               width="384" height="480" decoding="async" loading="lazy">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2026-06">Jun 2026</time>
+        </p>
+        <h3 class="jr-title">Judging Panel member</h3>
+        <p class="jr-venue">NSBM University</p>
+        <p class="jr-summary">Judging Panel member for UXVERSE Challenge. Worked with other judge and the lecturers to refine the challenge scenario and the judging criteria. Co-judged 24 teams&#x27; design challenge work</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_ux-claude-chatgpt-activity-7482775888103899136-CMaA?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Judging Panel member (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Workshop">
+        <figure class="jr-shot">
+          <img src="public/img/journal/19-design-volunteer-i-program-st-mary-s-anglica.jpg" alt="A hall of Year 10 students at desks, facing a screen that asks “What is Figma?”"
+               width="480" height="337" decoding="async" loading="lazy">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Workshop</span>
+          <time datetime="2026-02">Feb 2026</time>
+        </p>
+        <h3 class="jr-title">Design Volunteer, i³ Program St Mary&#x27;s Anglican Girls&#x27; School in Perth, Australia</h3>
+        <p class="jr-venue">i³ Program St Mary&#x27;s Anglican Girls&#x27; School</p>
+        <p class="jr-summary">Volunteered at the i³ UNSDG Market Day, supporting a hands-on Figma and FigJam workshop for 180 Year 10 students as they began a year-long design thinking program tackling the UN Sustainable Development Goals.</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_perth-productdesign-srilanka-activity-7469771105407520769-KQNn?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Design Volunteer, i³ Program St Mary&#x27;s Anglican Girls&#x27; School in Perth, Australia (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Workshop">
+        <figure class="jr-shot">
+          <img src="public/img/journal/01-visual-design-figma-design.jpg" alt="DesignX workshop promo: Oshi’s portrait beside a grid of attendees on the call"
+               width="896" height="674" decoding="async" loading="lazy">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Workshop</span>
+          <time datetime="2025-12">Dec 2025</time>
+        </p>
+        <h3 class="jr-title">Visual Design &amp; Figma Design</h3>
+        <p class="jr-venue">DesignX IEEE UCSC &#x27;25</p>
+        <p class="jr-summary">workshop on design principles, accessibility, design systems and designing great user interfaces</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de#2410474b8a39805d84a3f12d3a9cefbb" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Visual Design &amp; Figma Design (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/02-from-guesswork-to-insight-learning-fullstory.jpg" alt="IFS title slide — From Guesswork to Insight, learning analytics with Fullstory"
+               width="896" height="674" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2025-09">Sep 2025</time>
+        </p>
+        <h3 class="jr-title">From Guesswork to Insight - Learning Fullstory Analytics</h3>
+        <p class="jr-venue">IFS</p>
+        <p class="jr-summary">Presented about how we can use analytics and a case study of using analytics to improve experience further</p>
+      </li>
+      <li class="jr-card" data-topic="Design Careers" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/03-career-panel-discussion.jpg" alt="Five panellists seated on stage in front of a Careers Panel Discussion screen"
+               width="900" height="900" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2025-03">Mar 2025</time>
+        </p>
+        <h3 class="jr-title">Career Panel Discussion</h3>
+        <p class="jr-venue">SL University students</p>
+        <p class="jr-summary">A practical guide to role of UX designers at IFS and tips to find the career pathway</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de#2410474b8a39805d84a3f12d3a9cefbb" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Career Panel Discussion (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="AI" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/04-maximizing-roi-design-ai-solutions-that-deli.jpg" alt="Oshi presenting to a seated audience with laptops open, slides reading Designing for Trust and Designing for Failure"
+               width="686" height="390" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2024-10">Oct 2024</time>
+        </p>
+        <h3 class="jr-title">Maximizing ROI: Design AI Solutions that deliver impact</h3>
+        <p class="jr-venue">Startup meetup at Australia</p>
+        <p class="jr-summary">Exploring new paradigm in interaction design as we move from command-based interfaces to intent-based systems.</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_ecommerce-recruitment-ai-activity-7248658550460145664-Kl2R/?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Maximizing ROI: Design AI Solutions that deliver impact (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="AI" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/05-wireframing-prototypying-for-ai-and-xr.jpg" alt="IFS workshop promo card with portraits of the two speakers"
+               width="896" height="674" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2024-08">Aug 2024</time>
+        </p>
+        <h3 class="jr-title">Wireframing &amp; Prototyping for AI and XR</h3>
+        <p class="jr-venue">IX &#x27;24&#x27;</p>
+        <p class="jr-summary">Presented about prototypying for AI and XR for 160+ uni students and it&#x27;s benefits</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_ai-xr-prototyping-activity-7230403933981007872-VEsg?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Wireframing &amp; Prototyping for AI and XR (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Design Careers" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/06-career-panel-discussion.jpg" alt="A seated panel on stage in front of a large Careers screen, audience in the foreground"
+               width="896" height="674" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2024-03">Mar 2024</time>
+        </p>
+        <h3 class="jr-title">Career Panel Discussion</h3>
+        <p class="jr-venue">BIT Students from University of Moratuwa</p>
+        <p class="jr-summary">A practical guide to role of UX designers at IFS and tips to find the career pathway</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_teampurple-ai-makeyourmoment-activity-7210210734486474752-4z2d?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Career Panel Discussion (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/08-user-research.jpg" alt="IFS user research slide over a photo of people testing on a phone at a table"
+               width="900" height="508" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2023-11">Nov 2023</time>
+        </p>
+        <h3 class="jr-title">User Research</h3>
+        <p class="jr-venue">IFS</p>
+        <p class="jr-summary">Educate colleagues about user research and how to conduct usability testing</p>
+      </li>
+      <li class="jr-card" data-topic="Enterprise UX" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/09-representing-the-ux-designers-at-ifs-rnd.jpg" alt="Two photos from the conference: the panel on stage, and Oshi seated in the speaker’s chair"
+               width="900" height="506" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2023-10">Oct 2023</time>
+        </p>
+        <h3 class="jr-title">Representing the UX Designers at IFS RnD</h3>
+        <p class="jr-venue">Conference</p>
+        <p class="jr-summary">Shared thoughts to 1000+ colleagues on; What&#x27;s happening at UX Guild and our aims Shared some examples of how we can use research data to make our designs intuitive ...</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/lalinda-adihetty_ifs-ugcPost-7117717627283656704-_HaJ?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Representing the UX Designers at IFS RnD (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Workshop">
+        <figure class="jr-shot">
+          <img src="public/img/journal/10-remote-workshop.jpg" alt="A FigJam board covered in coloured sticky notes, beside the video call’s participant filmstrip"
+               width="900" height="412" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Workshop</span>
+          <time datetime="2023-09">Sep 2023</time>
+        </p>
+        <h3 class="jr-title">Remote Workshop</h3>
+        <p class="jr-venue">IFS</p>
+        <p class="jr-summary">Workshop on FigJam to help onboard</p>
+      </li>
+      <li class="jr-card" data-topic="Enterprise UX" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/11-design-thinking-for-innovation-through-empat.jpg" alt="A darkened room with the presenter standing beside a projected slide"
+               width="900" height="900" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2023-08">Aug 2023</time>
+        </p>
+        <h3 class="jr-title">Design thinking for Innovation through empathy and creativity</h3>
+        <p class="jr-venue">IFS</p>
+        <p class="jr-summary">Deep dive into design thinking and user research in data-heavy dark interfaces.</p>
+        <a class="jr-more" href="https://www.linkedin.com/posts/oshadhi-vanodhya_designthinking-uxevangelizing-teampurple-activity-7165047449475117056-o_36?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABrk3dsBuajxKqlKkKcoMsgKfARhYCQboaU" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Design thinking for Innovation through empathy and creativity (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/07-usability-101-introduction-to-usability.jpg" alt="A shared screen comparing two thermostat interfaces, asking whether users find the interface pleasant and enjoyable"
+               width="900" height="461" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2023-07">Jul 2023</time>
+        </p>
+        <h3 class="jr-title">Usability 101: Introduction to Usability</h3>
+        <p class="jr-venue">IFS</p>
+        <p class="jr-summary">Session on Introduction to Usability for Colleagues</p>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Workshop">
+        <figure class="jr-shot">
+          <img src="public/img/journal/12-design-thinking-for-xr.jpg" alt="Workshop slide — UX in XR is about empathy — beside a person wearing a headset"
+               width="900" height="672" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Workshop</span>
+          <time datetime="2023-07">Jul 2023</time>
+        </p>
+        <h3 class="jr-title">Design Thinking for XR</h3>
+        <p class="jr-venue">IX 2023</p>
+        <p class="jr-summary">Design thinking for XR (Extended Reality) and workshop for writing good user interview questiona and empathy maps</p>
+        <a class="jr-more" href="https://drive.google.com/file/d/1ZXJNHZkdRl-ocZmoDUvP8H17_p_ixpHB/view?pli=1" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Design Thinking for XR (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/13-judging-panel-for-final-round.jpg" alt="The hackathon team photographed together in front of the winners’ screen"
+               width="900" height="600" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2023-07">Jul 2023</time>
+        </p>
+        <h3 class="jr-title">Judging Panel for Final Round</h3>
+        <p class="jr-venue">IX 2023 Design Hackathon</p>
+        <p class="jr-summary">Sharing advice and judging design submissions</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de?pvs=97#5d419a5e3858495da3e3a507f6f322d2" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Judging Panel for Final Round (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Leadership" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/14-official-judging-panel-for-designsprint.jpg" alt="An IFS post celebrating the programme’s speakers, with their headshots"
+               width="900" height="672" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2023-04">Apr 2023</time>
+        </p>
+        <h3 class="jr-title">Official judging panel for DesignSprint</h3>
+        <p class="jr-venue">CodeSprint 7.0</p>
+        <p class="jr-summary">Helped to formulate the judging criteria by collaborating with other design sprint judges</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de#c42a1f798af44b82acdc054e80f70733" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Official judging panel for DesignSprint (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Other" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/17-why-ux-design-matters.jpg" alt="A phone-held photo of a darkened auditorium and a thank-you slide"
+               width="506" height="900" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2022-12">Dec 2022</time>
+        </p>
+        <h3 class="jr-title">Why UX Design Matters</h3>
+        <p class="jr-venue">Design Code 2022</p>
+        <p class="jr-summary">Guest lecture session on “Why UX Design Matters” at &#x27;Design Code 2022&#x27; for 100+ students</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de#5d419a5e3858495da3e3a507f6f322d2" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Why UX Design Matters (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Leadership" data-format="Talk">
+        <figure class="jr-shot">
+          <img src="public/img/journal/15-life-of-a-ux-designer.jpg" alt="A slide walking through how the team used its tool stack, beside the call’s participant filmstrip"
+               width="900" height="507" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Talk</span>
+          <time datetime="2022-08">Aug 2022</time>
+        </p>
+        <h3 class="jr-title">Life of a UX Designer</h3>
+        <p class="jr-venue">CodeSprint 7.0</p>
+        <p class="jr-summary">Coached &amp; evangelized on UX by presenting to 300+ employees which persuaded to hire more UX designers in BA groups</p>
+        <a class="jr-more" href="https://vanodhya-oshadhi.notion.site/Design-Events-6cd27d3f4de34664bd69ebde6314f7de#2c57a3b943c1401ba6d086dc4c9e7c07" target="_blank" rel="noopener noreferrer">Read more<span class="sr-only"> about Life of a UX Designer (opens in a new tab)</span><img src="public/img/icons/arrow-up-right.svg" alt="" width="13" height="13"></a>
+      </li>
+      <li class="jr-card" data-topic="Leadership" data-format="Panel">
+        <figure class="jr-shot">
+          <img src="public/img/journal/16-curtin-univeristy-students.jpg" alt="A Meet the Speakers slide with portraits of the four speakers and their topics"
+               width="900" height="507" loading="lazy" decoding="async">
+        </figure>
+        <p class="jr-meta">
+          <span class="jr-format">Panel</span>
+          <time datetime="2022-04">Apr 2022</time>
+        </p>
+        <h3 class="jr-title">Curtin University Students</h3>
+        <p class="jr-venue">Industry Visit</p>
+        <p class="jr-summary">Share insights on soft skills for Curtin university students</p>
+      </li>
+  </ul>
+
+  <p class="jr-empty" id="jrEmpty" hidden>Nothing in that pairing yet &mdash; try another combination.</p>
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="postcard" aria-label="Contact details, styled as a postcard">
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#i-opera"/></svg>
+      <span>AU $1.20</span>
+    </div>
+    <div class="postmark" aria-hidden="true"><span>PERTH · WA · 2026 ·&nbsp;</span></div>
+    <div class="postcard-msg">
+      <p class="hand-big">Hiring? Building something? Or just keen to talk design?</p>
+      <p>Drop a line — I usually reply before the kettle boils.</p>
+    </div>
+    <div class="postcard-divider" aria-hidden="true"></div>
+    <div class="postcard-to">
+      <p class="to-label">To:</p>
+      <a class="email" href="mailto:oshadhi.ux@gmail.com">oshadhi.ux@gmail.com</a>
+      <ul class="socials" aria-label="Social profiles">
+        <li><a href="https://www.linkedin.com/in/oshadhi-vanodhya/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/oshadhi.ux/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://medium.com/@vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.behance.net/vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/oshadhi-vanodhya" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine-print">© 2026 Oshi Vanodhya · designed &amp; hand-doodled in Perth · built with ♥ and one long road</p>
+</footer>
+
+<script src="src/app.js?v=62" defer></script>
+</body>
+</html>

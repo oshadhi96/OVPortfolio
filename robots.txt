@@ -1,0 +1,11 @@
+# ux-oshi.me — Oshi Vanodhya, product designer
+
+User-agent: *
+Allow: /
+
+# Nothing is disallowed. /src/ in particular must stay crawlable: Google
+# renders a page before judging it, and blocking the stylesheet and script
+# would leave the crawler looking at unstyled markup with no journey, no
+# deck and no chat — which it penalises.
+
+Sitemap: https://ux-oshi.me/sitemap.xml

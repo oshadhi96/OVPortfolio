@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+._*
+
+# editor / tooling
+.vscode/
+.idea/
+*.log
+
+# local scratch
+/tmp/
