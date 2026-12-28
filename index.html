@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="public/fonts/fonts.css?v=3" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>" />
-<link rel="stylesheet" href="src/styles.css?v=113" />
+<link rel="stylesheet" href="src/styles.css?v=114" />
 
 <!-- three.js for the glass over "memorable"; GSAP for the case-study deck.
      Both are loaded lazily by app.js and only where they will be used, so this
@@ -524,9 +524,25 @@
              industry, from member sign-up through to back-office operations.</p>
           <ul class="case-tags"><li>SaaS</li><li>B2B</li><li>Mobile</li><li>Web</li></ul>
         </div>
-        <figure class="case-media">
-          <img src="public/img/case-fitness.jpg" width="1200" height="675" loading="lazy" decoding="async"
-               alt="The fitness booking product on laptop, tablet and phone, beside a map of the European markets it runs in">
+        <figure class="case-media has-video">
+          <video class="case-video" muted loop playsinline preload="none"
+                 width="1400" height="818" poster="public/video/fitness-tile-poster.webp"
+                 aria-label="The booking product on laptop and phone, running in several
+                             gyms' own branding across Stockholm, Oslo and Copenhagen:
+                             finding a class, checking the week's schedule, and
+                             confirming a booking">
+            <source src="public/video/fitness-tile.mp4" type="video/mp4">
+          </video>
+          <!-- 2.2.2 Pause, Stop, Hide: this loop runs ten seconds, so it needs a
+               way to stop it. Sits above the card's stretched link so pressing it
+               does not follow the card. -->
+          <button type="button" class="case-video-toggle" data-playing="false"
+                  aria-label="Play the fitness booking walkthrough">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="ico-play" d="M9 6.5v11l9-5.5z"/>
+              <g class="ico-pause"><rect x="8" y="6" width="3" height="12" rx="1.2"/><rect x="13" y="6" width="3" height="12" rx="1.2"/></g>
+            </svg>
+          </button>
         </figure>
         <dl class="case-stats">
           <div><dt>Members served</dt><dd>3M+</dd></div>
@@ -779,6 +795,6 @@
   <p class="fine-print">© 2026 Oshi Vanodhya · designed &amp; hand-doodled in Perth · built with ♥ and one long road</p>
 </footer>
 
-<script src="src/app.js?v=71" defer></script>
+<script src="src/app.js?v=72" defer></script>
 </body>
 </html>
