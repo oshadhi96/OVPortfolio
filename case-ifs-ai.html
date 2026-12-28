@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IFS.ai Developer Portal Case Study | Oshi Vanodhya</title>
+<meta name="description" content="How usability testing on the IFS ML Developer Portal cut a projected 1.77 months from R&D onboarding time. Research, redesign and impact." />
+<link rel="canonical" href="https://ux-oshi.me/case-ifs-ai.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- how the page looks when someone shares it -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Oshi Vanodhya" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:url" content="https://ux-oshi.me/case-ifs-ai.html" />
+<meta property="og:title" content="IFS.ai Developer Portal Case Study" />
+<meta property="og:description" content="How usability testing on the IFS ML Developer Portal cut a projected 1.77 months from R&D onboarding time. Research, redesign and impact." />
+<meta property="og:image" content="https://ux-oshi.me/public/img/og-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Oshi Vanodhya, product designer, on stage during a panel discussion" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="IFS.ai Developer Portal Case Study" />
+<meta name="twitter:description" content="How usability testing on the IFS ML Developer Portal cut a projected 1.77 months from R&D onboarding time. Research, redesign and impact." />
+<meta name="twitter:image" content="https://ux-oshi.me/public/img/og-card.jpg" />
+
+<!-- Google Analytics (GA4). `async` so it never blocks the first paint, and
+     the preconnect warms the handshake since the tag is fetched from a third
+     host. `anonymize_ip` trims the last octet before Google stores it. -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY83HXZMZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-RY83HXZMZB', { anonymize_ip: true });
+</script>
+
+<link rel="stylesheet" href="public/fonts/fonts.css?v=3" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9997;&#65039;</text></svg>" />
+<link rel="stylesheet" href="src/styles.css?v=111" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://ux-oshi.me/case-ifs-ai.html#article",
+  "headline": "Improving the developer experience of the IFS.ai Developer Portal",
+  "description": "How usability testing on the IFS ML Developer Portal cut a projected 1.77 months from R&D onboarding time. Research, redesign and impact.",
+  "url": "https://ux-oshi.me/case-ifs-ai.html",
+  "inLanguage": "en-AU",
+  "image": "https://ux-oshi.me/public/video/ifs-ai-poster.jpg",
+  "author": { "@type": "Person", "name": "Oshi Vanodhya", "@id": "https://ux-oshi.me/#oshi" },
+  "about": ["Product Design", "UX Research", "Usability Testing", "Machine Learning Tooling"]
+}
+</script>
+
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="logo" href="index.html">Oshi<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About<span class="nav-extra"> Me</span></a>
+    <a href="journal.html"><span class="nav-extra">Speaking </span>Journal</a>
+  </nav>
+  <button class="music" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music-label">play the soundtrack</span>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ hero ═══════════ -->
+<section class="page-hero cs-hero" aria-labelledby="cs-title">
+  <p class="eyebrow">Case study &middot; IFS &middot; 2025</p>
+  <h1 id="cs-title">Improving the developer experience of the
+     <em>ifs.ai Developer Portal</em></h1>
+  <p class="page-lede">The portal worked. Engineers could not use it, and nobody could
+     say why. Six sessions later we had fifteen issues, a prioritised backlog, and one
+     finding that turned out to be worth <b>1.77&nbsp;months</b> of engineering time
+     per onboarding cycle. It was a word.</p>
+
+  <dl class="cs-meta">
+    <div><dt>Role</dt><dd>Lead UX &amp; UI design</dd></div>
+    <div><dt>Team</dt><dd>R&amp;D Projects Group, IFS</dd></div>
+    <div><dt>Methods</dt><dd>Usability testing, interaction design, design system</dd></div>
+    <div><dt>Outcome</dt><dd>15 issues found. 1.77&nbsp;mo onboarding saved.</dd></div>
+  </dl>
+
+  <figure class="cs-figure cs-figure--lead">
+    <video class="cs-video" muted loop playsinline preload="metadata" controls
+           width="1920" height="1076" poster="public/video/ifs-ai-hero-poster.jpg"
+           aria-label="Walkthrough of the IFS.ai developer portal, from importing a dataset
+                       to downloading a finished ML recipe">
+      <source src="public/video/ifs-ai-hero.mp4" type="video/mp4">
+    </video>
+    <figcaption>The portal after redesign. Import a dataset, run an analysis,
+      train and evaluate a model, all in one place.</figcaption>
+  </figure>
+</section>
+
+<!-- ═══════════ context ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-context">
+  <p class="eyebrow">The stakes</p>
+  <h2 id="cs-context" class="hand-title">Everything an engineer needs, in one place</h2>
+  <div class="cs-body">
+    <p>IFS R&amp;D runs a lot of AI work: machine learning, deep learning, and the LLM
+      projects that came after. The ML Developer Portal was the proof of concept meant
+      to hold that whole lifecycle in one place. Scope a problem, acquire and prepare
+      data, explore it, run experiments, evaluate a model, then operationalise and
+      deploy it.</p>
+    <p>The build was done and every feature worked. But a portal like this exists to
+      stop a thousand engineers each solving the same setup problem alone, which means
+      all of its value sits in one place: whether somebody new can find their way
+      through it without being shown.</p>
+    <p>So the question the team brought me was narrow and uncomfortable.
+      <b>Would a software engineer who had never seen it be able to use it?</b></p>
+  </div>
+
+  <ol class="cs-flow" aria-label="The ML lifecycle the portal covers">
+    <li><span>01</span>Ideate &amp; explore</li>
+    <li><span>02</span>Data acquisition</li>
+    <li><span>03</span>Prepare</li>
+    <li><span>04</span>Model &amp; experiment</li>
+    <li><span>05</span>Evaluate</li>
+    <li><span>06</span>Operationalise &amp; deploy</li>
+  </ol>
+</section>
+
+<!-- ═══════════ what stood in the way ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-obstacles">
+  <p class="eyebrow">What stood in the way</p>
+  <h2 id="cs-obstacles" class="hand-title">Nobody could point at the problem</h2>
+  <div class="cs-body">
+    <p>A broken feature is easy to fund. Every feature here worked, so there was
+      nothing to point at, and a request to go and look for problems in something that
+      already functions is a harder argument to win than it sounds.</p>
+    <p>Four things made it harder still.</p>
+  </div>
+
+  <ul class="cs-work">
+    <li><h3>We had built it</h3><p>Everyone with an opinion had helped make it, which
+      is the worst possible position from which to judge whether it is
+      learnable.</p></li>
+    <li><h3>We had made up the words</h3><p>The vocabulary in the interface was ours.
+      Questioning it meant questioning the team&#8217;s own shorthand, which nobody in
+      the room could hear with fresh ears.</p></li>
+    <li><h3>Participants were expensive</h3><p>The right participants were software
+      engineers with real delivery work. Every session cost the business
+      something.</p></li>
+    <li><h3>We had hunches instead of evidence</h3><p>We suspected the landing page was
+      thin. We suspected some terms were unclear. Suspicion is not a backlog, and it
+      does not survive a prioritisation meeting.</p></li>
+  </ul>
+
+  <p class="cs-note">That last one was the real antagonist. The team was not short of
+    opinions about the portal. It was short of any way to tell which opinions were
+    true.</p>
+</section>
+
+<!-- ═══════════ the pitch ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-why">
+  <p class="eyebrow">The decision</p>
+  <h2 id="cs-why" class="hand-title">Choosing the expensive method on purpose</h2>
+  <div class="cs-body">
+    <p>There were cheaper ways to do this, and I could have taken any of them. An
+      expert review, a heuristic evaluation, an accessibility pass. All of them would
+      have produced a document, and all of them would have been me having opinions
+      about a product I had already seen.</p>
+    <p>I argued for moderated usability testing instead, which costs more and takes
+      longer, because the question was never whether the design was correct. It was
+      whether it was learnable, and the only thing that answers that is watching
+      somebody try.</p>
+    <p>Winning that argument meant costing it rather than defending it on principle:</p>
+  </div>
+
+  <ul class="cs-reasons">
+    <li><b>Cut training cost.</b> Every hour of confusion is paid for twice. Once by the
+      engineer, once by whoever writes the material to fix it.</li>
+    <li><b>Cut onboarding time</b> for software engineers joining the portal.</li>
+    <li><b>Aim the education material</b> at the places people actually get stuck.</li>
+    <li><b>Catch usability defects</b> before they became support tickets.</li>
+    <li><b>Find the confusing vocabulary.</b> Specifically, the words we had made up.</li>
+    <li><b>Give prioritisation an evidence base</b> instead of a loudest-voice argument.</li>
+  </ul>
+
+  <blockquote class="cs-quote">
+    <p>&ldquo;This is a good deal of innovation and I would like to have it as soon as
+      possible in our hands so we can work on them. I think there is some room for
+      improvements as I mentioned, but with some more additional functionality
+      &hellip; and with some complex functionality as well.&rdquo;</p>
+    <cite>Software engineer, IFS R&amp;D</cite>
+  </blockquote>
+</section>
+
+<!-- ═══════════ the ally ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-ally">
+  <p class="eyebrow">Not alone</p>
+  <h2 id="cs-ally" class="hand-title">The script went past a researcher first</h2>
+  <div class="cs-body">
+    <p>A script written by the person who wants a particular answer will find it. Tove,
+      the team&#8217;s UX researcher, reviewed mine before anyone sat down, and that
+      review is the reason the sessions were worth running: leading questions removed,
+      tasks phrased so they did not hand over the answer, and the aim stated plainly at
+      the top so she could judge whether the questions actually served it.</p>
+    <p>It cost an afternoon and it is the step I would protect first if the schedule
+      tightened.</p>
+  </div>
+</section>
+
+<!-- ═══════════ method ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-method">
+  <p class="eyebrow">The sessions</p>
+  <h2 id="cs-method" class="hand-title">Six engineers, forty-five minutes each</h2>
+  <div class="cs-body">
+    <p>Six moderated remote sessions, semi-structured, with a script of set tasks and
+      questions reviewed beforehand with the team&#8217;s UX researcher. Five participants
+      were internal software engineers at basic to intermediate ML knowledge, which was
+      the exact audience the portal was built for. The sixth was a product specialist.</p>
+  </div>
+
+  <dl class="cs-stats">
+    <div><dt>Participants</dt><dd>6</dd></div>
+    <div><dt>Session length</dt><dd>45 min</dd></div>
+    <div><dt>Format</dt><dd>Remote, moderated</dd></div>
+    <div><dt>Issues surfaced</dt><dd>15</dd></div>
+  </dl>
+
+  <p class="cs-note">Of the fifteen issues, five were high importance, five medium and
+    five low. Several turned out to be functional defects rather than design ones, found
+    simply because somebody sat down and tried to use the thing.</p>
+
+  <div class="cs-gallery">
+    <figure class="cs-figure">
+      <img src="public/img/case-ifs/approach.jpg" width="1600" height="900"
+           loading="lazy" decoding="async"
+           alt="Planning board for the research: a UX collaboration plan, a task tracker,
+                sticky notes of questions to clarify with the team, the written testing
+                script, and the introduction deck shown at the start of each session">
+      <figcaption>Planning the study. The collaboration board, the task tracker, the
+        questions we needed answered before writing the script, and the intro deck each
+        session opened with.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-ifs/sessions.jpg" width="1600" height="900"
+           loading="lazy" decoding="async"
+           alt="Two moments from a recorded session: a participant seeing the portal
+                landing page for the first time, and the same participant searching for
+                the EDA description on the results screen">
+      <figcaption>Two moments from the recordings. First impressions of the landing page,
+        then the task that exposed the vocabulary problem: find the EDA description.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════ findings ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-findings">
+  <p class="eyebrow">What the sessions broke</p>
+  <h2 id="cs-findings" class="hand-title">Four assumptions, one of them expensive</h2>
+  <div class="cs-body">
+    <p>Three of these confirmed something we half suspected, which is useful but not
+      surprising. The first one was neither. It was a word we had invented and then
+      stopped being able to see.</p>
+  </div>
+
+  <ol class="cs-findings">
+    <li class="cs-finding">
+      <p class="cs-finding-stat">67%</p>
+      <h3>Nobody knew what &ldquo;EDA&rdquo; meant</h3>
+      <p>Two thirds of participants could not say what Exploratory Data Analysis was.
+        The pandas documentation they already used calls the same step data preparation,
+        or importing. We had invented a dialect.</p>
+      <p class="cs-rec"><b>Changed:</b> &ldquo;EDA Dashboard&rdquo; became
+        <b>Datasets</b>, and &ldquo;New EDA&rdquo; became <b>Import Dataset</b>.
+        Teaching the old term would have cost roughly ten seconds per engineer across an
+        estimated thousand of them. That is about seven days of collective training time,
+        spent on vocabulary we chose ourselves.</p>
+    </li>
+
+    <li class="cs-finding">
+      <p class="cs-finding-stat">6/6</p>
+      <h3>The landing page impressed no one</h3>
+      <p>We suspected the home screen was thin. It was worse than that. Two of six were
+        actively confused by it, and not one found it useful. One put it plainly:
+        <i>&ldquo;It&#8217;s kind of an empty screen. Is it?&rdquo;</i></p>
+      <p class="cs-rec"><b>Changed:</b> for the proof of concept we hid the landing page
+        and dropped people straight into Datasets. The portal was not complex enough to
+        need a lobby.</p>
+    </li>
+
+    <li class="cs-finding">
+      <p class="cs-finding-stat">2/6</p>
+      <h3>Even the people who understood it got lost</h3>
+      <p>The two participants who did know what EDA meant went to the Experiment
+        Dashboard to upload their dataset, which was the wrong place. Knowing the jargon
+        was not enough. The path itself was wrong.</p>
+      <p class="cs-rec"><b>Changed:</b> an explicit <b>Import Dataset</b> label with the
+        accepted file format (CSV) named on the field, plus a designed empty state with a
+        call to action instead of a blank table.</p>
+    </li>
+
+    <li class="cs-finding">
+      <p class="cs-finding-stat">All&nbsp;6</p>
+      <h3>These users are learners, and they wanted the docs</h3>
+      <p>Everyone described learning the same way. Brilliant, documentation, YouTube,
+        their degree. They did not want to be taught inside the product. They wanted a
+        reliable door out to the real material.</p>
+      <p class="cs-rec"><b>Changed:</b> a permanent <b>Help &amp; Documentation</b> link
+        in the menu. The cheapest fix in the set, and one of the most asked for.</p>
+    </li>
+  </ol>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-ifs/persona.jpg" width="1800" height="1012"
+           loading="lazy" decoding="async"
+           alt="User persona for John, a software engineer or product specialist aged 25
+                to 45 with theoretical rather than hands-on ML knowledge. Lists his
+                learning platforms, tools, goals, motivations and pain points, including
+                having basic theory but no real hands-on ML experience and not enough
+                time to learn and read ML reports">
+      <figcaption>The persona the sessions produced. John has the theory but not the
+        practice, learns on YouTube and Coursera rather than from documentation, and is
+        short of time. Nearly every recommendation traces back to one of his pain
+        points.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-ifs/journey-map.jpg" width="1920" height="1080"
+           loading="lazy" decoding="async"
+           alt="Journey map of the ML experiment workflow across seven stages, from
+                landing page to downloading results. Each stage records the user action,
+                the emotion, a verbatim quote, the pain points and an opportunity rated
+                high, medium or low severity. The emotional line drops from confused to
+                frustrated in the middle and recovers to satisfied at the end">
+      <figcaption>The same findings laid across the whole workflow. The emotional line
+        bottoms out at New Experiment, where people went back to the wrong screen
+        looking for an ID, and only recovers once results download. Each opportunity
+        carries a severity and the number of participants it affected.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════ design ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-design">
+  <p class="eyebrow">What the evidence bought</p>
+  <h2 id="cs-design" class="hand-title">From findings to a shipped v3</h2>
+  <div class="cs-body">
+    <p>This is what the research was for. Fifteen issues went onto an impact versus
+      effort grid with the team, and because each one arrived with a count of how many
+      participants hit it, the prioritisation took minutes rather than becoming an
+      argument. Then it went into the build.</p>
+  </div>
+
+  <ul class="cs-work">
+    <li><h3>Portal redesign</h3><p>The UI for MLDP v3.0, with new information
+      architecture, renamed navigation and designed empty states.</p></li>
+    <li><h3>Interaction specs</h3><p>Documented behaviour for the states engineers kept
+      falling into, so the clarity survived the handoff.</p></li>
+    <li><h3>Accessibility</h3><p>Designed against accessibility requirements rather than
+      retrofitting them afterwards.</p></li>
+    <li><h3>Design system</h3><p>Built on IFS design tokens, with new components
+      contributed back where the system had gaps.</p></li>
+    <li><h3>Dev specs</h3><p>Written to work around the limits of Figma Dev Mode, so
+      engineers were not guessing at intent.</p></li>
+    <li><h3>Visual QA</h3><p>Reviewed the built product against the design to hold
+      consistency after development.</p></li>
+  </ul>
+
+  <figure class="cs-figure">
+    <img src="public/img/case-ifs/accessibility.jpg" width="1600" height="900"
+         loading="lazy" decoding="async"
+         alt="Accessibility annotations over the portal home screen: numbered markers
+              mapped to a table of screen reader labels, roles and developer notes,
+              alongside separate boards for landmarks, reading and focus order, and a
+              checklist of designer checks">
+    <figcaption>Accessibility handed over as annotation, not instruction. Every numbered
+      marker maps to a screen reader label, a role and a developer note, with separate
+      passes for landmarks, reading and focus order, and a checklist covering contrast,
+      target size and responsive reflow.</figcaption>
+  </figure>
+
+  <p class="cs-note">I also helped the technical team choose their front-end library,
+    scoring the options on desirability, viability and feasibility rather than
+    preference.</p>
+</section>
+
+<!-- ═══════════ impact ═══════════ -->
+<section class="cs-section cs-impact" aria-labelledby="cs-impact-t">
+  <p class="eyebrow">What it was worth</p>
+  <h2 id="cs-impact-t" class="hand-title">1.77 months of onboarding, returned</h2>
+  <div class="cs-body">
+    <p>Leading the UX and UI phase of the ifs.ai Developer Portal revealed a potential
+      <b>1.77 month reduction in total R&amp;D employee training time</b> to onboard to
+      the portal. For a team that size it is a real saving in resource utilisation and
+      cost, and it is the number that made the research easy to fund a second time.</p>
+    <p>The renaming finding accounted for about seven days of that on its own, which is
+      the part I keep coming back to. The most expensive problem in the product was a
+      word.</p>
+  </div>
+
+  <dl class="cs-stats">
+    <div><dt>Onboarding time saved</dt><dd>1.77 mo</dd></div>
+    <div><dt>From renaming alone</dt><dd>7 days</dd></div>
+    <div><dt>Usability issues found</dt><dd>15</dd></div>
+    <div><dt>Sessions it took</dt><dd>6</dd></div>
+  </dl>
+</section>
+
+<!-- ═══════════ learned ═══════════ -->
+<section class="cs-section" aria-labelledby="cs-learn">
+  <p class="eyebrow">What I carried out of it</p>
+  <h2 id="cs-learn" class="hand-title">Notes to the next me</h2>
+  <ul class="cs-learn">
+    <li>State the research aim at the top of the script. It makes review with a UX
+      researcher much quicker, and it keeps the questions honest.</li>
+    <li>Book participants early. Engineers&#8217; calendars are the constraint, not the
+      method.</li>
+    <li>Do a trial run to estimate timing. The first real session should not be the
+      rehearsal.</li>
+    <li>Aim for a more neutral tone. Enthusiasm leads a participant without either of
+      you noticing.</li>
+    <li>Ask people their preferred language beforehand. A second language costs fluency
+      that you will mistake for confusion.</li>
+    <li>Pick the artefact and the method for a purpose, not out of habit.</li>
+    <li>Watch for the words your own team invented. They are invisible from the inside
+      and they are the most expensive thing in the interface, because every person who
+      arrives has to be taught them before they can begin.</li>
+  </ul>
+</section>
+
+<!-- ═══════════ next ═══════════ -->
+<section class="cs-section cs-next">
+  <p class="cs-next-line">Want the full deck, or the detail behind a particular decision?</p>
+  <a class="ideas-cta" href="mailto:oshadhi.ux@gmail.com?subject=IFS.ai%20Developer%20Portal%20case%20study">Ask me about this project
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <p class="cs-back"><a href="index.html#work">&larr; Back to all work</a></p>
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="postcard" aria-label="Contact details, styled as a postcard">
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#i-opera"/></svg>
+      <span>AU $1.20</span>
+    </div>
+    <div class="postmark" aria-hidden="true"><span>PERTH · WA · 2026 ·&nbsp;</span></div>
+    <div class="postcard-msg">
+      <p class="hand-big">Hiring? Building something? Or just keen to talk design?</p>
+      <p>Drop a line. I usually reply before the kettle boils.</p>
+    </div>
+    <div class="postcard-divider" aria-hidden="true"></div>
+    <div class="postcard-to">
+      <p class="to-label">To:</p>
+      <a class="email" href="mailto:oshadhi.ux@gmail.com">oshadhi.ux@gmail.com</a>
+      <ul class="socials" aria-label="Social profiles">
+        <li><a href="https://www.linkedin.com/in/oshadhi-vanodhya/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/oshadhi.ux/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://medium.com/@vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.behance.net/vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/oshadhi-vanodhya" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine-print">© 2026 Oshi Vanodhya · designed &amp; hand-doodled in Perth · built with ♥ and one long road</p>
+</footer>
+
+<script src="src/app.js?v=70" defer></script>
+</body>
+</html>

@@ -24,8 +24,13 @@
 
   /* case-study deck: where the first card pins, and how far each one below it
      is offset so the stacked edges stay visible */
-  --stack-top: 104px;
-  --stack-step: 18px;
+  /* Where the first card pins, and how far each one below it steps down. The
+     nav ends at 68px, so 92px leaves it clear with room to spare, and every
+     pixel saved here is a pixel the card itself can use: the deck only works
+     while a pinned card is readable to its bottom edge, where the CTA and the
+     numbers live. */
+  --stack-top: 92px;
+  --stack-step: 16px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -2520,4 +2525,392 @@ a { color: inherit; }
 .spiral:not(.is-live) .spiral-card,
 .spiral.is-flat .spiral-card {
   position: static; inset: auto; width: auto; margin: 0; transform: none;
+}
+
+/* ════════ case study ════════
+   One long read. Reuses .page-hero, .eyebrow and .hand-title from the rest of
+   the site; everything here is the long-form furniture those pages don't have. */
+.cs-section {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: var(--section-pad) 28px;
+}
+/* a reading measure, not the full grid width */
+.cs-body { max-width: 62ch; margin-top: 16px; }
+.cs-body p + p { margin-top: 14px; }
+.cs-body p, .cs-note { color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
+.cs-body b { color: var(--ink); font-weight: 650; }
+.cs-note { max-width: 62ch; margin-top: 22px; font-size: 15.5px; }
+
+.cs-hero .page-lede b { color: var(--iris-deep); }
+
+/* the facts strip under the hero */
+.cs-meta, .cs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 18px 28px;
+  margin-top: 30px;
+  padding: 22px 0;
+  border-top: 1.5px solid var(--lilac-edge);
+  border-bottom: 1.5px solid var(--lilac-edge);
+}
+.cs-meta dt, .cs-stats dt {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cs-meta dd { margin-top: 5px; font-size: 16px; font-weight: 550; }
+.cs-stats dd {
+  margin-top: 4px;
+  font: 700 clamp(26px, 3vw, 36px)/1.05 var(--font-display);
+  letter-spacing: -.03em;
+}
+
+.cs-figure { margin: 34px 0 0; }
+.cs-figure video, .cs-figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: 18px;
+  border: 1.5px solid var(--lilac-edge);
+  background: var(--lilac);
+}
+.cs-figure figcaption {
+  margin-top: 10px; font-size: 14px; color: var(--ink-soft);
+}
+
+/* the lifecycle the portal covers */
+.cs-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 30px;
+  list-style: none;
+  counter-reset: none;
+}
+.cs-flow li {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--lilac);
+  font-size: 15px; font-weight: 550;
+}
+.cs-flow span {
+  display: block; margin-bottom: 4px;
+  font: 700 12px var(--font-body); letter-spacing: .1em;
+  color: var(--iris-deep);
+}
+
+.cs-reasons, .cs-learn { margin-top: 24px; max-width: 68ch; list-style: none; }
+.cs-reasons li, .cs-learn li {
+  position: relative;
+  padding: 0 0 0 26px;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 16.5px; line-height: 1.6;
+}
+.cs-reasons li::before, .cs-learn li::before {
+  content: "";
+  position: absolute; left: 2px; top: 11px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--iris);
+}
+.cs-reasons b, .cs-learn b { color: var(--ink); font-weight: 640; }
+
+.cs-quote {
+  margin: 34px 0 0;
+  padding: 24px 28px;
+  border-left: 3px solid var(--iris);
+  background: var(--lilac);
+  border-radius: 0 16px 16px 0;
+  max-width: 64ch;
+}
+.cs-quote p { font: 500 clamp(18px, 2vw, 21px)/1.5 var(--font-display); }
+.cs-quote cite {
+  display: block; margin-top: 12px;
+  font-size: 13.5px; font-style: normal; color: var(--ink-soft);
+}
+
+/* the findings — the spine of the page */
+.cs-findings { margin-top: 32px; list-style: none; display: grid; gap: 20px; }
+.cs-finding {
+  padding: 26px 28px;
+  border: 1.5px solid var(--lilac-edge);
+  border-radius: 22px;
+  background: #fff;
+}
+.cs-finding-stat {
+  font: 700 clamp(34px, 4.5vw, 52px)/1 var(--font-display);
+  letter-spacing: -.035em;
+  color: var(--iris);
+}
+.cs-finding h3 {
+  margin-top: 8px;
+  font: 700 clamp(19px, 2.2vw, 24px)/1.25 var(--font-hand);
+}
+.cs-finding p { margin-top: 10px; color: var(--ink-soft); max-width: 60ch; line-height: 1.6; }
+.cs-finding .cs-rec {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px dashed var(--lilac-edge);
+  color: var(--ink);
+}
+.cs-rec b { color: var(--iris-deep); }
+
+.cs-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 18px; margin-top: 30px; list-style: none;
+}
+.cs-work li { padding: 20px 22px; border-radius: 18px; background: var(--lilac); }
+.cs-work h3 { font: 700 18px var(--font-hand); }
+.cs-work p { margin-top: 6px; font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+
+.cs-impact .hand-title { color: var(--iris-deep); }
+
+.cs-next { text-align: center; }
+.cs-next-line { font: 700 clamp(22px, 2.6vw, 30px) var(--font-hand); }
+.cs-next .ideas-cta { margin-top: 18px; }
+.cs-back { margin-top: 26px; font-size: 15px; }
+.cs-back a { color: var(--ink-soft); text-decoration-color: var(--lilac-edge); }
+.cs-back a:hover { color: var(--iris-deep); }
+
+@media (max-width: 480px) {
+  .cs-section { padding-inline: 18px; }
+  .cs-finding { padding: 20px 18px; }
+  .cs-quote { padding: 18px 20px; }
+}
+
+/* evidence shots inside a case study: stacked and captioned */
+.cs-gallery { margin-top: 34px; display: grid; gap: 26px; }
+.cs-gallery .cs-figure { margin: 0; }
+
+/* ── one width for every image on the page ──
+   Prose wants a reading measure; a journey map wants room. So the text stays
+   in the 1004px column and ALL the media sits on a single wider line, which
+   is the part that matters: one edge down the whole page, rather than some
+   figures at text width and some breaking out past it.
+
+   Derived from 100% (the section's own content box, a constant 1004px once
+   the section hits its max-width) instead of 100vw, so the scrollbar cannot
+   push it off centre. */
+.cs-hero, .cs-section { --cs-media: 100%; }
+@media (min-width: 1180px) { .cs-hero, .cs-section { --cs-media: 1140px; } }
+@media (min-width: 1400px) { .cs-hero, .cs-section { --cs-media: 1260px; } }
+
+.cs-hero > .cs-figure,
+.cs-section > .cs-figure,
+.cs-section > .cs-gallery {
+  margin-inline: calc((100% - var(--cs-media)) / 2);
+}
+/* Opt back out. Some media reads better at the reading width than stretched
+   across the full media line: a television, a grid of small slides. The
+   selector has to carry more specificity than the breakout above, or the
+   breakout silently wins however far down the file this sits. */
+.cs-hero > .cs-figure.cs-inset,
+.cs-section > .cs-figure.cs-inset,
+.cs-section > .cs-gallery.cs-inset {
+  margin-inline: auto;
+}
+
+/* The persona and the journey map carry small type. On a phone they scroll
+   sideways in their own box rather than shrinking into illegibility; the
+   caption stays pinned to the left so it reads without scrolling back. */
+@media (max-width: 760px) {
+  .cs-gallery--wide .cs-figure { overflow-x: auto; }
+  .cs-gallery--wide img { width: 720px; max-width: none; }
+  .cs-gallery--wide figcaption { position: sticky; left: 0; }
+}
+
+/* two columns of short lists side by side, for the "both sides of the
+   marketplace" shape; stacks on a narrow screen */
+.cs-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 10px 40px;
+  margin-top: 26px;
+}
+.cs-sub {
+  font: 700 19px var(--font-hand);
+  color: var(--iris-deep);
+}
+/* when it follows media it is acting as a divider, not a label */
+.cs-figure + .cs-sub,
+.cs-gallery + .cs-sub { margin-top: 40px; }
+.cs-split .cs-reasons { margin-top: 10px; }
+
+/* ── the set ──
+   A case study about a lockdown product opens with the film that pitched it,
+   so the film sits in a television. Drawn in CSS rather than shipped as a
+   frame image: it scales cleanly, costs nothing, and the screen stays a real
+   <video> so controls and captions still work.
+
+   Deliberately narrower than the surrounding media. A television in a room is
+   an object you look at, not a wall you stand against, and at full breakout
+   width it stopped reading as a set at all. */
+.cs-tv-set {
+  width: min(680px, 100%);
+  margin-top: 38px;
+}
+.cs-tv {
+  --bezel: #1E1A28;
+  position: relative;
+  padding: 12px 12px 30px;
+  background:
+    /* a soft sheen down the left edge, as if light is coming from there */
+    linear-gradient(100deg, rgba(255,255,255,.10) 0%, transparent 18%),
+    linear-gradient(180deg, #332C42 0%, var(--bezel) 38%, #15121C 100%);
+  border-radius: 16px 16px 10px 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .18),     /* top highlight */
+    inset 0 -1px 0 rgba(0, 0, 0, .6),           /* bottom shade */
+    inset 1px 0 0 rgba(255, 255, 255, .06),
+    inset -1px 0 0 rgba(0, 0, 0, .4),
+    0 1px 2px rgba(51, 45, 69, .3),
+    0 26px 44px -26px rgba(51, 45, 69, .55);
+}
+.cs-tv video {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* .cs-figure video gives every case image a lilac rim and an 18px radius,
+     which is right in the page and wrong inside a bezel */
+  border: 0;
+  border-radius: 5px;
+  background: #000;
+  /* the dark rim plus an inner vignette is what reads as glass set into a
+     bezel rather than an image pasted onto one */
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .9),
+    0 0 0 3px rgba(255, 255, 255, .04),
+    inset 0 0 70px rgba(0, 0, 0, .5);
+}
+/* a faint reflection across the top of the glass */
+.cs-tv::before {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; top: 12px;
+  height: 34%;
+  border-radius: 5px 5px 40% 40%;
+  background: linear-gradient(170deg, rgba(255,255,255,.055), transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+/* brand plate on the bottom bezel */
+.cs-tv::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 12px;
+  width: 38px; height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  transform: translateX(-50%);
+}
+.cs-tv-light {
+  position: absolute;
+  right: 18px; bottom: 11px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 7px 1px rgba(74, 222, 128, .75);
+}
+/* stand: a neck that tapers, on a foot that catches the floor shadow */
+.cs-tv-stand {
+  width: 86px; height: 13px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #211D2B, #17141E);
+  clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+.cs-tv-foot {
+  width: 190px; height: 6px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #221E2D, #15121C);
+  border-radius: 999px;
+  box-shadow: 0 12px 20px -12px rgba(51, 45, 69, .65);
+}
+.cs-tv-set figcaption {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+@media (max-width: 560px) {
+  .cs-tv { padding: 8px 8px 22px; border-radius: 12px 12px 8px 8px; }
+  .cs-tv::before { left: 8px; right: 8px; top: 8px; }
+  .cs-tv::after { bottom: 9px; width: 30px; }
+  .cs-tv-light { right: 12px; bottom: 8px; }
+  .cs-tv-stand { width: 66px; height: 10px; }
+  .cs-tv-foot { width: 140px; }
+}
+
+/* ── campaign strip ──
+   Six animated slides. They are looping muted clips rather than the original
+   GIFs: the same animation at a fraction of the weight, and they inherit the
+   play-when-visible behaviour the case videos already use.
+
+   Held to the text column rather than the full media width. Six slides spread
+   edge to edge read as wallpaper; in a narrower grid they read as a set of
+   related things, which is what they are. */
+.cs-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .cs-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .cs-strip { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+.cs-strip li { margin: 0; }
+.cs-strip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--lilac-edge);
+  background: var(--lilac);
+  box-shadow: 0 6px 16px -10px rgba(51, 45, 69, .4);
+}
+
+/* ── how wide and how tall the deck runs ──
+   Width is set here as a variable so the grid and its centring can never
+   disagree, and so a media query only has to change one number.
+
+   Height is the real limit. The cards are sticky: the deepest pins 140px from
+   the top and has to stay readable to its bottom edge. So the deck grows in
+   two steps, each one verified to still fit: 1220px everywhere there is room
+   for it, 1320px once the viewport is tall enough to carry the extra. */
+.work { --deck: 100%; }
+.case-grid {
+  width: var(--deck);
+  margin-inline: calc((100% - var(--deck)) / 2);
+}
+
+@media (min-width: 1140px) {
+  .work { --deck: min(1220px, calc(100vw - 72px)); }
+  .case-inner { --pad: clamp(34px, 3.9vw, 56px); }
+  .case-card h3 { font-size: clamp(26px, 2.5vw, 36px); }
+  .case-desc { font-size: 17.5px; }
+  .case-stats dd { font-size: clamp(30px, 3.3vw, 46px); }
+}
+
+@media (min-width: 1380px) and (min-height: 880px) {
+  .work { --deck: min(1320px, calc(100vw - 80px)); }
+  .case-inner { --pad: clamp(38px, 4.2vw, 62px); }
+  .case-card h3 { font-size: clamp(28px, 2.7vw, 40px); }
+  .case-desc { font-size: 18px; }
+  .case-stats dd { font-size: clamp(32px, 3.5vw, 50px); }
+}
+
+/* ── short viewports win ──
+   The guard further up the file reduces the deck for screens that are wide but
+   not tall; the growth tiers above are declared later and were quietly undoing
+   it. Restating it here, last, puts it back in charge. A 1366x768 laptop is a
+   common machine to be read on and the card has to fit it whole. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .work { --deck: min(1120px, calc(100vw - 64px)); }
+  .case-inner { --pad: clamp(24px, 2.7vw, 38px); }
+  .case-media { aspect-ratio: 16 / 9; }
+  .case-card h3 { font-size: clamp(23px, 2.1vw, 30px); }
+  .case-desc { font-size: 16.5px; }
+  .case-stats dd { font-size: clamp(26px, 2.8vw, 38px); }
 }

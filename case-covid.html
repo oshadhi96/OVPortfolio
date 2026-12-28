@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consultations Marketplace Case Study | Oshi Vanodhya</title>
+<meta name="description" content="Designing a marketplace that let professionals keep trading through COVID lockdowns. Analytics, focus groups and an onboarding fix that freed 45% of a support team's day." />
+<link rel="canonical" href="https://ux-oshi.me/case-covid.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- how the page looks when someone shares it -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Oshi Vanodhya" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:url" content="https://ux-oshi.me/case-covid.html" />
+<meta property="og:title" content="Increasing conversion and reducing support costs during COVID" />
+<meta property="og:description" content="Designing a marketplace that let professionals keep trading through COVID lockdowns. Analytics, focus groups and an onboarding fix that freed 45% of a support team's day." />
+<meta property="og:image" content="https://ux-oshi.me/public/img/case-covid/product.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Oshi Vanodhya, product designer, on stage during a panel discussion" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Increasing conversion and reducing support costs during COVID" />
+<meta name="twitter:description" content="Designing a marketplace that let professionals keep trading through COVID lockdowns. Analytics, focus groups and an onboarding fix that freed 45% of a support team's day." />
+<meta name="twitter:image" content="https://ux-oshi.me/public/img/case-covid/product.jpg" />
+
+<!-- Google Analytics (GA4). `async` so it never blocks the first paint, and
+     the preconnect warms the handshake since the tag is fetched from a third
+     host. `anonymize_ip` trims the last octet before Google stores it. -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY83HXZMZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-RY83HXZMZB', { anonymize_ip: true });
+</script>
+
+<link rel="stylesheet" href="public/fonts/fonts.css?v=3" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9997;&#65039;</text></svg>" />
+<link rel="stylesheet" href="src/styles.css?v=111" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://ux-oshi.me/case-covid.html#article",
+  "headline": "Increasing conversion and reducing support costs during COVID",
+  "description": "Designing a marketplace that let professionals keep trading through COVID lockdowns. Analytics, focus groups and an onboarding fix that freed 45% of a support team's day.",
+  "url": "https://ux-oshi.me/case-covid.html",
+  "inLanguage": "en-AU",
+  "image": "https://ux-oshi.me/public/img/case-covid/product.jpg",
+  "author": { "@type": "Person", "name": "Oshi Vanodhya", "@id": "https://ux-oshi.me/#oshi" },
+  "about": ["Product Design", "Marketplace Design", "Analytics", "Design Systems",
+            "Onboarding", "Mobile App Design"]
+}
+</script>
+
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="logo" href="index.html">Oshi<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About<span class="nav-extra"> Me</span></a>
+    <a href="journal.html"><span class="nav-extra">Speaking </span>Journal</a>
+  </nav>
+  <button class="music" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music-label">play the soundtrack</span>
+  </button>
+</header>
+<main id="main">
+
+<section class="page-hero cs-hero" aria-labelledby="cs-title">
+  <p class="eyebrow">Case study &middot; Consultations marketplace &middot; 2020</p>
+  <h1 id="cs-title">Increasing conversion and reducing support costs
+     <em>during COVID</em></h1>
+  <p class="page-lede">In March 2020 our clients put their projects on hold, the
+     company took pay cuts, and a room full of developers had nothing to build.
+     Meanwhile every coach, trainer and consultant in the country had just lost their
+     livelihood. We had one idea, no research budget, and no idea how long any of it
+     would last.</p>
+
+  <dl class="cs-meta">
+    <div><dt>Role</dt><dd>Product designer and brand, mentoring Nishaz</dd></div>
+    <div><dt>Company</dt><dd>Product studio, Sri Lanka</dd></div>
+    <div><dt>Methods</dt><dd>Competitor analysis, analytics, heatmaps, focus groups, usability testing</dd></div>
+    <div><dt>Recognition</dt><dd>The Global Hack winner. NBQSA Silver. #2 on Product Hunt.</dd></div>
+  </dl>
+
+  <figure class="cs-figure cs-figure--lead">
+    <!-- a still for anyone who has asked their device for less motion -->
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="public/img/case-covid/expert-republic-hero-still.jpg" />
+      <img src="public/img/case-covid/expert-republic-hero.gif" width="1280" height="720"
+           loading="lazy" decoding="async"
+           alt="Animated screens from the consultations app on a dark background: a welcome
+                screen, an explore page with scrolling categories and a fitness session to
+                book, an account menu, a share panel where the link is copied, and a
+                business dashboard moving from one to two of four setup steps">
+    </picture>
+    <figcaption>The platform. Browse a category, pick an expert, book and pay for a
+      video session without leaving the app. Screens redrawn for this case study.</figcaption>
+  </figure>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-before">
+  <p class="eyebrow">Before the pandemic</p>
+  <h2 id="cs-before" class="hand-title">The version we shelved</h2>
+  <div class="cs-body">
+    <p>This started as something else. The first idea was a marketplace for handyman
+      services in Sri Lanka, working name Mr Fix-all. I analysed more than ten
+      competitors and found the local space thin, with no strong player, which looked
+      like an opening.</p>
+    <p>We sketched concepts on paper with a junior designer, and then stopped. Three
+      things did not add up: whether Sri Lankan users would adopt it given computer
+      literacy rates, whether it would make money, and the fact that validating it
+      properly meant testing in a market abroad. Management needed confidence on all
+      three and we could not give it. The project went on hold.</p>
+    <p>It is worth saying plainly, because the interesting part is what happened next.
+      The idea was not wrong. It was aimed at the wrong moment.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/competitors.jpg" width="1700" height="810"
+           loading="lazy" decoding="async"
+           alt="A competitor analysis spreadsheet comparing more than ten marketplace
+                products across columns for their offering, model, strengths and gaps">
+      <figcaption>Ten or so competitors compared side by side. The gap was real; the
+        timing was not.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-problem">
+  <p class="eyebrow">The problem</p>
+  <h2 id="cs-problem" class="hand-title">Then everybody&#8217;s work moved indoors</h2>
+  <div class="cs-body">
+    <p>Lockdowns shut businesses down. Trainers, coaches, consultants and therapists
+      could technically deliver their work over Zoom or Meet, but there was no single
+      place to handle the booking, the payment, the scheduling and the records. They were
+      running a business across four tools and a bank transfer.</p>
+    <p>Market research framed it as one question for each side of the marketplace.</p>
+  </div>
+
+  <figure class="cs-figure cs-inset cs-tv-set">
+    <div class="cs-tv">
+      <!-- data-sound: this one is a film with a score, so it is not muted and
+           it does not loop. app.js tries to start it with sound when it scrolls
+           into view, and leaves the poster up if the browser refuses. -->
+      <video class="cs-video" data-sound playsinline preload="metadata" controls
+             width="1280" height="720"
+             poster="public/video/expert-republic-poster.jpg"
+             aria-label="The launch film: people isolated at home during
+                         lockdown, asking how they can get stronger, learn a language and
+                         reconnect, until the answer is an expert">
+        <source src="public/video/expert-republic-film.mp4" type="video/mp4">
+      </video>
+      <span class="cs-tv-light" aria-hidden="true"></span>
+    </div>
+    <div class="cs-tv-stand" aria-hidden="true"></div>
+    <div class="cs-tv-foot" aria-hidden="true"></div>
+    <figcaption>The film I made to pitch it. Ninety seconds of people stuck at home
+      asking the same question in different words, which is the whole problem stated
+      better than a slide could.</figcaption>
+  </figure>
+
+  <div class="cs-split">
+    <div>
+      <h3 class="cs-sub">What professionals said</h3>
+      <ul class="cs-reasons">
+        <li>Moving a business that had always been in person online, which is a change
+          of habit before it is a change of tool</li>
+        <li>No ecosystem for taking payments</li>
+        <li>Bookings that were hard to manage</li>
+        <li>No obvious way to grow by offering a better customer experience</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="cs-sub">What customers said</h3>
+      <ul class="cs-reasons">
+        <li>How do I reach an international professional for mental health support,
+          career advice, mentoring, fitness or a new language?</li>
+        <li>How do I know the person I find is actually verified?</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote class="cs-quote">
+    <p>&ldquo;How can we connect professionals who are staying at home with their
+      customers to serve and provide their services?&rdquo;</p>
+  </blockquote>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-constraints">
+  <p class="eyebrow">Constraints</p>
+  <h2 id="cs-constraints" class="hand-title">Four things working against us</h2>
+  <div class="cs-body">
+    <p>These shaped every decision that follows. This was not a well-resourced product
+      bet. It was a company trying to keep its developers working while its own revenue
+      fell.</p>
+  </div>
+
+  <ul class="cs-work">
+    <li><h3>No time</h3><p>Nobody knew how long lockdowns would last, so the release had
+      to be fast enough to still be relevant when it landed.</p></li>
+    <li><h3>No web developers</h3><p>The team was short on web capacity, so the first
+      release had to be a mobile app whether or not that was ideal.</p></li>
+    <li><h3>Falling revenue</h3><p>Client projects were on hold and staff were taking pay
+      cuts. Building this kept otherwise idle developers working.</p></li>
+    <li><h3>No research budget</h3><p>There was no money for research before launch. The
+      only option was to ship an MVP and learn from what people actually did.</p></li>
+  </ul>
+
+  <p class="cs-note">That last constraint defined the work. If you cannot research your
+    way to the right answer first, the design job becomes making sure the thing you ship
+    can tell you where it is wrong.</p>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-team">
+  <p class="eyebrow">The team</p>
+  <h2 id="cs-team" class="hand-title">Two designers, one of them learning</h2>
+  <div class="cs-body">
+    <p>Nishaz was a junior designer and this was his first product built from nothing.
+      With the release date unknown and the budget gone, the efficient thing would have
+      been for me to design it and hand him screens to tidy.</p>
+    <p>We split it instead. He took whole surfaces and I reviewed rather than redrew,
+      and we worked in parallel sprints with the developers rather than ahead of them.
+      It was slower for a fortnight and faster for the rest of the project, because by
+      week three he was making calls without me.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-measure">
+  <p class="eyebrow">Learning after launch</p>
+  <h2 id="cs-measure" class="hand-title">Instrument it, then watch</h2>
+  <div class="cs-body">
+    <p>With the tech lead I defined the conversion events to track in Firebase before
+      release, so the MVP would answer questions rather than just exist. The first answer
+      was not a good one: people were arriving, browsing, and leaving without booking
+      anything.</p>
+    <p>Analytics told us <i>that</i> they dropped. Hotjar heatmaps and session recordings
+      told us <i>where</i>, which was the home page, before they ever reached an
+      expert.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/analytics.jpg" width="1600" height="877"
+           loading="lazy" decoding="async"
+           alt="A spreadsheet of post-launch analytics broken down by country and device
+                category, with event counts and active users, and annotated notes
+                questioning why users were not converting">
+      <figcaption>Post-launch event data by country and device. The notes in the margin
+        are the questions it raised, which is what the focus groups were built to
+        answer.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-focus">
+  <p class="eyebrow">Research</p>
+  <h2 id="cs-focus" class="hand-title">Asking the people on both sides</h2>
+  <div class="cs-body">
+    <p>Numbers show the shape of a problem but never the reason. So we ran focus groups
+      with both experts and customers, using the drop-off data to aim the questions, and
+      handed out sticky notes so people could write what would improve the experience and
+      which features they wanted, rather than only answering ours.</p>
+    <p>Then I interviewed the customer onboarding specialist, and the project turned.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/focus-group.jpg" width="1500" height="854"
+           loading="lazy" decoding="async"
+           alt="Photographs from the focus group sessions: participants seated around a
+                presentation screen and working through the session together. Two of the
+                four frames are blurred to protect the people and the location.">
+      <figcaption>Experts and customers in the same room as the people building the
+        thing. Two frames are blurred for privacy.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/insight.jpg" width="1100" height="552"
+           loading="lazy" decoding="async"
+           alt="A user insight card quoting a member of the customer onboarding team, who
+                explains that they personally contact each professional, collect their
+                details and create profiles on their behalf, and that chasing experts to
+                complete verification takes most of their time">
+      <figcaption>The interview that reframed the project. The onboarding team was not
+        supporting a signup flow. It was doing the signup, by hand, for every
+        expert.</figcaption>
+    </figure>
+  </div>
+
+  <p class="cs-note">The number behind it: the support team was spending <b>45% of their
+    day</b> chasing experts to finish their profiles. That is not a support cost. It is a
+    design failure being paid for in salaries, every day, quietly.</p>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-onboarding">
+  <p class="eyebrow">The core fix</p>
+  <h2 id="cs-onboarding" class="hand-title">The onboarding nobody could finish</h2>
+  <div class="cs-body">
+    <p>Unmoderated usability testing with new experts showed why. Signing up was long,
+      and partway through it demanded legal documents for verification. People did not
+      have those to hand, so they left to find them, and many did not come back. Every one
+      of those abandoned signups became a job for the support team.</p>
+    <p>The redesign did three things, drawn from the interview, the focus groups and the
+      analytics together:</p>
+  </div>
+
+  <ul class="cs-reasons">
+    <li><b>Save as draft.</b> Leaving to find a document no longer meant starting
+      again.</li>
+    <li><b>Smaller steps.</b> One long form became a sequence that shows progress and
+      can be finished in more than one sitting.</li>
+    <li><b>Reminders.</b> Notifications nudged experts to complete their profile, which
+      is work the support team had been doing by phone.</li>
+  </ul>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/onboarding-v1.jpg" width="1700" height="1020"
+           loading="lazy" decoding="async"
+           alt="Expert signup version one, shown as a long row of screens covering the
+                whole application before approval in a single uninterrupted flow">
+      <figcaption>Version one. One long run from start to approval, with the document
+        upload buried partway through.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/onboarding-v2.jpg" width="1700" height="1435"
+           loading="lazy" decoding="async"
+           alt="Expert signup version two, broken into shorter stages with a separate
+                flow for switching to expert mode after approval, annotated with notes
+                on each step">
+      <figcaption>Version two. Shorter stages, a saved draft between them, and the
+        approval step separated out so it is no longer in the way of signing up.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/user-flow.jpg" width="1800" height="960"
+           loading="lazy" decoding="async"
+           alt="A detailed user flow diagram titled How might we ensure that customer
+                bookings are not cancelled or missed out by the experts, with separate
+                swim lanes for the customer and the individual expert and decision points
+                through the booking journey">
+      <figcaption>Flows written as a question rather than a feature, with separate lanes
+        for the customer and the expert, because a booking only works if both sides hold
+        up their end.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-design">
+  <p class="eyebrow">Design</p>
+  <h2 id="cs-design" class="hand-title">Designing for a team that had no time</h2>
+  <div class="cs-body">
+    <p>With a small team and a short runway, the design work had to reduce future
+      decisions, not add them. Two things did most of that.</p>
+    <p>A design system came first, built so developers and designers stopped re-deciding
+      the same details, down to variants for devices with and without a notch. Then the
+      empty and error states, which on a young marketplace are not edge cases at all.
+      Early on, most screens are empty, and an empty screen with nothing on it tells a new
+      expert their account is broken.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/design-system.jpg" width="1600" height="900"
+           loading="lazy" decoding="async"
+           alt="The design system colour library in Figma, showing named
+                colour tokens organised into groups with their swatches">
+      <figcaption>The colour library. Named tokens rather than hex values passed around
+        in chat, so a change happened once. It paid for itself again later, when the
+        product was rebranded.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/empty-states.jpg" width="1600" height="764"
+           loading="lazy" decoding="async"
+           alt="A set of designed empty state and 404 screens for cases such as no
+                services added, no bookings, no favourites and no chat, each with an
+                illustration, a line of explanation and a clear next action">
+      <figcaption>Empty states designed as a set. Every one says what is missing and what
+        to do next, because on a new marketplace this is most of what people see.</figcaption>
+    </figure>
+  </div>
+
+  <p class="cs-note">Prototypes for the ratings interface were built in several versions
+    and tested against the thumb zone, since a rating is the one thing you want a person
+    to give you one-handed, immediately after a call. Designs reached developers through
+    regular sync-ups with every change logged as notes against the screen it affected,
+    and I ran QA once it was built.</p>
+</section>
+
+<section class="cs-section cs-impact" aria-labelledby="cs-impact-t">
+  <p class="eyebrow">Impact</p>
+  <h2 id="cs-impact-t" class="hand-title">One form, rebuilt</h2>
+  <div class="cs-body">
+    <p>Expert onboarding rose <b>30%</b> on average. Support queries about the onboarding
+      process fell, improving customer resolution times by <b>46%</b>, and the onboarding
+      specialist got their day back for business development instead of chasing
+      paperwork.</p>
+    <p>The product did more than that for the company. It became a reference case that
+      won new international customers, and two inbound business leads pushed the strategy
+      towards an enterprise product. The company recovered within a year.</p>
+  </div>
+
+  <dl class="cs-stats">
+    <div><dt>Expert onboarding</dt><dd>+30%</dd></div>
+    <div><dt>Resolution times</dt><dd>+46%</dd></div>
+    <div><dt>Support day reclaimed</dt><dd>45%</dd></div>
+    <div><dt>Company recovery</dt><dd>1 year</dd></div>
+  </dl>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-launch">
+  <p class="eyebrow">Brand and launch</p>
+  <h2 id="cs-launch" class="hand-title">Designing the product was only half of it</h2>
+  <div class="cs-body">
+    <p>A marketplace with no members is a website. We needed experts and customers on
+      it at the same time, with no marketing budget, so I took the brand and campaign
+      work as well as the product.</p>
+    <p>I designed the campaign materials in Principle, animated rather than static,
+      and wrote them around the user rather than the feature set. Each one answers a
+      question somebody was actually asking in 2020: how do I keep earning, how do I
+      reach people outside my city, how do I know this person is real. The strongest
+      one was simply <i>0% service charge for experts until the end of 2020</i>, which
+      removed the last reason to not try it.</p>
+  </div>
+
+  <figure class="cs-figure cs-inset">
+    <ul class="cs-strip" role="list">
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-00.jpg"
+                 aria-label="Campaign slide: meet professionals through secure one to
+                             one video calls"><source src="public/video/campaign-00.mp4"
+                 type="video/mp4"></video></li>
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-01.jpg"
+                 aria-label="Campaign slide: connect with a community of experts from
+                             diverse industries"><source src="public/video/campaign-01.mp4"
+                 type="video/mp4"></video></li>
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-02.jpg"
+                 aria-label="Campaign slide: free chat with experts before booking"
+                 ><source src="public/video/campaign-02.mp4" type="video/mp4"></video></li>
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-03.jpg"
+                 aria-label="Campaign slide: spread the word beyond circles, experts get
+                             a dedicated web profile"><source src="public/video/campaign-03.mp4"
+                 type="video/mp4"></video></li>
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-04.jpg"
+                 aria-label="Campaign slide: earn by providing a professional service
+                             online from anywhere in the world"><source
+                 src="public/video/campaign-04.mp4" type="video/mp4"></video></li>
+      <li><video muted loop playsinline preload="none" width="900" height="538"
+                 poster="public/img/case-covid/campaign-05.jpg"
+                 aria-label="Campaign slide: zero percent service charge for experts
+                             until the end of 2020"><source src="public/video/campaign-05.mp4"
+                 type="video/mp4"></video></li>
+    </ul>
+    <figcaption>The campaign, animated in Principle. Every slide leads with what the
+      person gets, not what the product does, and the last one removed the final reason
+      to not try it.</figcaption>
+  </figure>
+
+  <h3 class="cs-sub">Launching on Product Hunt</h3>
+  <div class="cs-body">
+    <p>We launched on Product Hunt to reach an audience we could not buy: people who
+      look for new products on purpose, who leave real feedback, and occasionally who
+      invest. We set three measures before launch day, which is the only way a launch
+      teaches you anything: upvotes and comments, traffic to the site in the first 48
+      hours, and app downloads.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/ph-stats.jpg" width="1200" height="204"
+           loading="lazy" decoding="async"
+           alt="Product Hunt results showing 688 upvotes, 100 comments, a daily rank of
+                number 2 and a weekly rank of number 35">
+      <figcaption>688 upvotes, 100 comments, second Product of the Day. The second
+        product from Sri Lanka to be featured, after Creately.</figcaption>
+    </figure>
+
+
+  </div>
+
+  <p class="cs-note">Comparing downloads against site traffic afterwards showed the
+    error. Our call to action pushed people to install an app in order to register, when
+    most of that traffic was sitting at a desk. A web registration form would have
+    converted far more of it. The launch also brought in an investor conversation and a
+    stack of feedback we used in the next release, so the error cost us reach rather
+    than the result.</p>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-acclaim">
+  <p class="eyebrow">Recognition</p>
+  <h2 id="cs-acclaim" class="hand-title">What happened outside the building</h2>
+  <ul class="cs-reasons">
+    <li>Winner of <b>The Global Hack</b>, Fighting a Global Crisis, May 2020</li>
+    <li>Silver at the <b>National ICT Awards (NBQSA 2020)</b> for Consumer
+      Marketplaces</li>
+    <li><b>No. 2 Product of the Day</b> on Product Hunt, July 2020</li>
+  </ul>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-covid/acclaim.jpg" width="1800" height="960"
+           loading="lazy" decoding="async"
+           alt="A board of awards and user reviews: trophies and certificates from the
+                National ICT Awards, a Global Hack track winner card, a Product Hunt
+                number two Product of the Day badge, and several five star reviews from
+                coaches and consultants using the app">
+      <figcaption>Awards and the reviews that mattered more, from the coaches and
+        consultants who were trying to keep working.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="cs-learn">
+  <p class="eyebrow">What I took from it</p>
+  <h2 id="cs-learn" class="hand-title">Notes to the next me</h2>
+  <ul class="cs-learn">
+    <li>Start with research at whatever stage you are at. We skipped it because of the
+      deadline, and the cost showed up later anyway, in a support team spending half
+      their day on a form. Skipping research does not avoid the work, it defers it at
+      interest.</li>
+    <li>If you cannot afford research before launch, spend the time making the launch
+      measurable. Defining the conversion events before release is what made everything
+      after it possible.</li>
+    <li>Analytics tells you where people leave. It never tells you why. Firebase plus
+      heatmaps plus actual conversations is what closed the gap.</li>
+    <li>Interview the support team early. They have been absorbing the design&#8217;s
+      failures for months and can describe them precisely.</li>
+    <li>A design system is worth it even under deadline. Ours paid off again at rebrand,
+      long after the release it was built for.</li>
+    <li>On a marketplace with no inventory yet, empty states are the product.</li>
+    <li>Decide what a launch is measuring before you launch it. Ours told us our call
+      to action was wrong, which was worth more than the ranking.</li>
+  </ul>
+</section>
+
+<section class="cs-section cs-next">
+  <p class="cs-next-line">Want the full write-up, or the detail behind a particular decision?</p>
+  <a class="ideas-cta" href="mailto:oshadhi.ux@gmail.com?subject=Expert%20Republic%20case%20study">Ask me about this project
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <p class="cs-back"><a href="index.html#work">&larr; Back to all work</a></p>
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="postcard" aria-label="Contact details, styled as a postcard">
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#i-opera"/></svg>
+      <span>AU $1.20</span>
+    </div>
+    <div class="postmark" aria-hidden="true"><span>PERTH · WA · 2026 ·&nbsp;</span></div>
+    <div class="postcard-msg">
+      <p class="hand-big">Hiring? Building something? Or just keen to talk design?</p>
+      <p>Drop a line. I usually reply before the kettle boils.</p>
+    </div>
+    <div class="postcard-divider" aria-hidden="true"></div>
+    <div class="postcard-to">
+      <p class="to-label">To:</p>
+      <a class="email" href="mailto:oshadhi.ux@gmail.com">oshadhi.ux@gmail.com</a>
+      <ul class="socials" aria-label="Social profiles">
+        <li><a href="https://www.linkedin.com/in/oshadhi-vanodhya/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/oshadhi.ux/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://medium.com/@vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.behance.net/vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/oshadhi-vanodhya" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine-print">© 2026 Oshi Vanodhya · designed &amp; hand-doodled in Perth · built with ♥ and one long road</p>
+</footer>
+
+<script src="src/app.js?v=70" defer></script>
+</body>
+</html>

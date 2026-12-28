@@ -1290,25 +1290,50 @@
    for. Under prefers-reduced-motion nothing starts on its own; the poster
    stands in and the button is the way to start it. */
 (() => {
-  const figures = [...document.querySelectorAll(".case-media.has-video")];
+  /* Two shapes of clip: the work cards, which carry a custom toggle button
+     over the media, and the case-study pages, which use the browser's own
+     controls. Both behave the same way, so the only difference below is
+     whether there is a button to keep in sync. */
+  /* .cs-strip li is each campaign clip: a figure can hold several videos, and
+     querySelector would only ever find the first, so the strip items are
+     collected as their own containers. */
+  const figures = [...document.querySelectorAll(
+    ".case-media.has-video, .cs-strip li, .cs-figure")]
+    .filter((f) => f.querySelector("video"))
+    /* a .cs-figure wrapping a strip is covered by its own items */
+    .filter((f, _, all) => !all.some((o) => o !== f && f.contains(o)));
   if (!figures.length) return;
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   const clips = figures.map((fig) => ({
     video: fig.querySelector("video"),
-    button: fig.querySelector(".case-video-toggle"),
+    sound: fig.querySelector("video").dataset.sound !== undefined,
+    button: fig.querySelector(".case-video-toggle"),   /* null on a case page */
     onScreen: false,
-    /* set once someone presses the button; from then on their choice wins over
-       the scroll position, so a clip they stopped does not restart itself */
+    /* set once someone presses play or pause; from then on their choice wins
+       over the scroll position, so a clip they stopped does not restart */
     chosen: null,
   }));
 
   const label = (c) =>
     (c.button.getAttribute("aria-label") || "").replace(/^(Play|Pause) /, "");
 
+  /* A clip marked data-sound carries audio that is the point of it, so it is
+     never silently muted to win an autoplay race. Browsers only grant unmuted
+     autoplay once a site has media engagement, so on a first visit the attempt
+     usually fails and the poster and controls stay up; pressing play is a
+     gesture, which is always allowed, and that is when the sound arrives.
+
+     Its visibility rule is stricter than a muted clip's. A muted loop may keep
+     running after the reader scrolls past, because nobody can tell. A film with
+     a score may not: audio from something you can no longer see is the worst
+     thing a page can do. So onScreen is a hard condition for sound, and the
+     reader's own pause still wins over everything. */
   const sync = (c) => {
-    const wants = c.chosen ?? (c.onScreen && !reduce.matches);
+    const wants = c.sound
+      ? (c.onScreen && c.chosen !== false && !reduce.matches)
+      : (c.chosen ?? (c.onScreen && !reduce.matches));
     if (wants) {
       /* play() rejects if the browser blocks autoplay; fall back to the poster
          rather than leaving the button claiming it is playing */
@@ -1323,6 +1348,7 @@
   };
 
   const paint = (c, playing) => {
+    if (!c.button) return;              /* native controls paint themselves */
     c.button.dataset.playing = String(playing);
     c.button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + label(c));
   };
@@ -1339,11 +1365,28 @@
   figures.forEach((f) => io.observe(f));
 
   clips.forEach((c) => {
-    c.button.addEventListener("click", (e) => {
-      e.preventDefault();                 /* never follow the card's link */
-      c.chosen = c.video.paused;
-      sync(c);
-    });
+    if (c.button) {
+      c.button.addEventListener("click", (e) => {
+        e.preventDefault();               /* never follow the card's link */
+        c.chosen = c.video.paused;
+        sync(c);
+      });
+      return;
+    }
+    /* Native controls: the same rule, read off the player instead of a button.
+       Pausing by hand has to stick, or scrolling away and back would override
+       a deliberate choice. `chosen` is only set for a real gesture, so the
+       pause this module issues on scroll-out does not count as one. */
+    /* belt and braces: whatever happens, a sound clip plays with its sound */
+    if (c.sound) c.video.addEventListener("play", () => { c.video.muted = false; });
+    c.video.addEventListener("play", () => { if (c.byUser) c.chosen = true; });
+    c.video.addEventListener("pause", () => { if (c.byUser) c.chosen = false; });
+    ["pointerdown", "keydown"].forEach((ev) =>
+      c.video.addEventListener(ev, () => {
+        c.byUser = true;
+        setTimeout(() => { c.byUser = false; }, 300);
+      })
+    );
   });
 
   /* if the preference flips mid-visit, honour it for anyone who has not chosen */

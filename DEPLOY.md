@@ -42,7 +42,7 @@ the documented path.
 
 ```bash
 git init
-git add .
+git add 
 git commit -m "Portfolio site"
 git branch -M main
 git remote add origin git@github.com:oshadhi96/<repo>.git

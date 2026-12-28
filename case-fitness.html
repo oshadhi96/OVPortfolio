@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fitness Enterprise Platform Case Study | Oshi Vanodhya</title>
+<meta name="description" content="Leading two junior designers to replace a 21-year-old fitness platform serving 3M+ Nordic members. Delivered 87% on time with a 1000-component design system." />
+<link rel="canonical" href="https://ux-oshi.me/case-fitness.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<!-- how the page looks when someone shares it -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Oshi Vanodhya" />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:url" content="https://ux-oshi.me/case-fitness.html" />
+<meta property="og:title" content="Defining the future fitness experience" />
+<meta property="og:description" content="Leading two junior designers to replace a 21-year-old fitness platform serving 3M+ Nordic members. Delivered 87% on time with a 1000-component design system." />
+<meta property="og:image" content="https://ux-oshi.me/public/img/case-fitness/overview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Oshi Vanodhya, product designer, on stage during a panel discussion" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Defining the future fitness experience" />
+<meta name="twitter:description" content="Leading two junior designers to replace a 21-year-old fitness platform serving 3M+ Nordic members. Delivered 87% on time with a 1000-component design system." />
+<meta name="twitter:image" content="https://ux-oshi.me/public/img/case-fitness/overview.jpg" />
+
+<!-- Google Analytics (GA4). `async` so it never blocks the first paint, and
+     the preconnect warms the handshake since the tag is fetched from a third
+     host. `anonymize_ip` trims the last octet before Google stores it. -->
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RY83HXZMZB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-RY83HXZMZB', { anonymize_ip: true });
+</script>
+
+<link rel="stylesheet" href="public/fonts/fonts.css?v=3" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9997;&#65039;</text></svg>" />
+<link rel="stylesheet" href="src/styles.css?v=111" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://ux-oshi.me/case-fitness.html#article",
+  "headline": "Defining the future fitness experience for a Swedish enterprise software provider",
+  "description": "Leading two junior designers to replace a 21-year-old fitness platform serving 3M+ Nordic members. Delivered 87% on time with a 1000-component design system.",
+  "url": "https://ux-oshi.me/case-fitness.html",
+  "inLanguage": "en-AU",
+  "image": "https://ux-oshi.me/public/img/case-fitness/overview.jpg",
+  "author": { "@type": "Person", "name": "Oshi Vanodhya", "@id": "https://ux-oshi.me/#oshi" },
+  "about": ["Product Design", "Design Leadership", "Mentoring", "Design Systems",
+            "Enterprise UX", "White Label Products", "Accessibility"]
+}
+</script>
+
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="logo" href="index.html">Oshi<span class="logo-dot">.</span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="about.html">About<span class="nav-extra"> Me</span></a>
+    <a href="journal.html"><span class="nav-extra">Speaking </span>Journal</a>
+  </nav>
+  <button class="music" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="music-label">play the soundtrack</span>
+  </button>
+</header>
+<main id="main">
+
+<!-- ═══ the ordinary world, and the call ═══ -->
+<section class="page-hero cs-hero" aria-labelledby="cs-title">
+  <p class="eyebrow">Case study &middot; Fitness &amp; leisure software, Sweden &middot; 2021</p>
+  <h1 id="cs-title">Replacing a 21-year-old platform
+     <em>for three million Nordic members</em></h1>
+  <p class="page-lede">The release dates were set before anyone had spoken to a user.
+     I had two junior designers, no knowledge of the Nordic market, a twenty-one-year-old
+     system underneath, and a client eight thousand kilometres away who had never met us.
+     Three million members were going to use whatever we shipped.</p>
+
+  <dl class="cs-meta">
+    <div><dt>Role</dt><dd>Lead designer, mentoring two junior designers</dd></div>
+    <div><dt>Scale</dt><dd>1000+ facilities. 3M+ members across the Nordics.</dd></div>
+    <div><dt>Scope</dt><dd>White-label mobile app and e-commerce web shop</dd></div>
+    <div><dt>Delivered</dt><dd>87% on time, against dates set before research began</dd></div>
+  </dl>
+
+  <figure class="cs-figure cs-figure--lead">
+    <!-- a still for anyone who has asked their device for less motion -->
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="public/img/case-fitness/web-fitness-hero-still.jpg" />
+      <img src="public/img/case-fitness/web-fitness-hero.gif" width="1440" height="810"
+           loading="lazy" decoding="async"
+           alt="Animated web shop and mobile app beside a map headed One platform, many local
+                brands. A class is booked at a gym in Stockholm, then the same screens change
+                logo, colour, photos and classes for a gym in Oslo and another in Copenhagen">
+    </picture>
+    <figcaption>One white-label platform, many brands. Every facility gets its own look
+      without anyone redrawing the product. Screens redrawn for this case study, with
+      sample brands.</figcaption>
+  </figure>
+</section>
+
+<!-- ═══ the stakes ═══ -->
+<section class="cs-section" aria-labelledby="cs-stakes">
+  <p class="eyebrow">The brief</p>
+  <h2 id="cs-stakes" class="hand-title">Phase out the old system, and do not break
+     anyone</h2>
+  <div class="cs-body">
+    <p>The client builds enterprise software for fitness and leisure businesses:
+      memberships, bookings, payments, the lot. Their mobile app was twenty-one years
+      old and expensive to maintain. It had to go.</p>
+    <p>What replaced it had to serve two audiences that pull in opposite directions.
+      Gym chains with technical teams who want control, and small independent studios
+      who want to be running by the afternoon. Every facility needed its own branding
+      from the same codebase, and configuration had to be self-service, because a
+      thousand facilities cannot each have a setup call.</p>
+  </div>
+
+  <ul class="cs-reasons">
+    <li>Retire the legacy app quickly to cut maintenance cost</li>
+    <li>Design and ship a white-labelled mobile application</li>
+    <li>Minimal effort to get started, with configuration as self-service as possible</li>
+    <li>One experience that works for technical power users and small studio owners
+      alike</li>
+  </ul>
+</section>
+
+<!-- ═══ the obstacles, named honestly ═══ -->
+<section class="cs-section" aria-labelledby="cs-obstacles">
+  <p class="eyebrow">What stood in the way</p>
+  <h2 id="cs-obstacles" class="hand-title">Five problems, none of them design problems</h2>
+  <div class="cs-body">
+    <p>The hard parts of this project were not interface decisions. They were
+      constraints I had to lead a team through.</p>
+  </div>
+
+  <ul class="cs-work">
+    <li><h3>Dates set before research</h3><p>Release dates were committed before anyone
+      had spoken to a user. Research had to fit the schedule rather than set it.</p></li>
+    <li><h3>A legacy system underneath</h3><p>Whatever we designed had to be buildable
+      on infrastructure two decades old.</p></li>
+    <li><h3>Research cut to a survey</h3><p>The initial research phase was limited to a
+      survey, so I had to make that survey count.</p></li>
+    <li><h3>A culture none of us knew</h3><p>We were designing Scandinavian products
+      from Sri Lanka, for a market we had never worked in.</p></li>
+    <li><h3>Trust to build remotely</h3><p>A product manager and an in-house designer in
+      Sweden had to believe in a team they had never met.</p></li>
+  </ul>
+</section>
+
+<!-- ═══ the mentor's approach ═══ -->
+<section class="cs-section" aria-labelledby="cs-approach">
+  <p class="eyebrow">How I led it</p>
+  <h2 id="cs-approach" class="hand-title">Two juniors, one vision, work they owned</h2>
+  <div class="cs-body">
+    <p>Dinushi and Nishaz were early in their careers and this was a large enterprise
+      project. The temptation with a deadline like that is to do the critical work
+      yourself and hand them the edges. That gets you through the release and teaches
+      nobody anything.</p>
+    <p>I did the opposite. Each of them owned a real piece of it. Nishaz took the
+      wireframes for the app and the web shop. Dinushi took the design system, which
+      grew past a thousand components. My job was to keep the vision visible, run the
+      workshops and the client conversations, and review rather than redo.</p>
+  </div>
+
+  <ul class="cs-reasons">
+    <li><b>Showed the vision constantly.</b> People make good independent decisions when
+      they can see where the thing is going. Repeating the destination is cheaper than
+      correcting the route.</li>
+    <li><b>Gave ownership, not tasks.</b> Dinushi managed the design system as hers. It
+      became the most reusable artefact on the project.</li>
+    <li><b>Guided the research.</b> I had them run the competitor analysis themselves,
+      then reviewed the gaps they found rather than finding them for them.</li>
+    <li><b>Took the client-facing load.</b> Presenting to stakeholders and negotiating
+      scope was my job, so their attention stayed on the craft.</li>
+  </ul>
+
+  <blockquote class="cs-quote">
+    <p>Mentoring taught me to always show the vision, and then let people learn by
+      themselves over time.</p>
+  </blockquote>
+</section>
+
+<!-- ═══ the road of trials: research ═══ -->
+<section class="cs-section" aria-labelledby="cs-research">
+  <p class="eyebrow">Discovery</p>
+  <h2 id="cs-research" class="hand-title">Learning a culture we had never designed for</h2>
+  <div class="cs-body">
+    <p>Nobody on my team had worked in the Nordics. Rather than guess, we treated it as
+      a research question: extensive secondary research on Swedish consumer behaviour and
+      Scandinavian design, competitor analysis across the main Nordic players, and mood
+      boards to turn what we read into something we could point at.</p>
+    <p>Since user research was limited to a survey, I helped the client write it. A
+      survey is only as good as its questions, and it was our single channel to real end
+      users, so getting those questions right mattered more than the sample size.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/research.jpg" width="1600" height="853"
+           loading="lazy" decoding="async"
+           alt="A research board headed understand the Swedish market, culture and the
+                problems faced by the client, with survey questions, response summaries
+                and a list of source articles on Swedish consumer behaviour">
+      <figcaption>Secondary research and survey findings in one place. When you cannot
+        visit the market, you read everything and check it against whoever will
+        talk to you.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/workshop.jpg" width="1700" height="1013"
+           loading="lazy" decoding="async"
+           alt="A design workshop board with how might we questions at the top, and
+                beneath them columns of sticky notes where features are derived from
+                persona analysis and brainstorming, grouped for prioritisation">
+      <figcaption>The design workshop. How-might-we questions at the top, features
+        derived from persona analysis underneath, then prioritised together so descoping
+        was a shared decision rather than a later argument.</figcaption>
+    </figure>
+  </div>
+
+  <p class="cs-note">One lesson I took from this: the workshop was too broad. Narrowing
+    the research question to the features of a single sprint, and running a series of
+    smaller workshops, would have produced sharper answers than one large session.</p>
+</section>
+
+<!-- ═══ meeting the ally ═══ -->
+<section class="cs-section" aria-labelledby="cs-ally">
+  <p class="eyebrow">Collaboration</p>
+  <h2 id="cs-ally" class="hand-title">The designer in Denmark</h2>
+  <div class="cs-body">
+    <p>The client had their own designer, and early on our Scandinavian work was not
+      landing. Rather than defend it, we made the weekly critique the centre of the
+      process: show the work, hear what was wrong about it, change it, come back.</p>
+    <p>That turned an outside reviewer into a collaborator, and it is also how the team
+      learned Nordic design properly, which no amount of secondary research would have
+      achieved. We also ran regular syncs with the backend team to confirm the APIs
+      existed and the legacy infrastructure could carry what we were drawing.</p>
+  </div>
+</section>
+
+<!-- ═══ the design work ═══ -->
+<section class="cs-section" aria-labelledby="cs-design">
+  <p class="eyebrow">Design</p>
+  <h2 id="cs-design" class="hand-title">Scandinavian restraint, built to be rebranded</h2>
+  <div class="cs-body">
+    <p>We worked up from mid-fidelity wireframes so iteration stayed cheap while the
+      requirements were still moving. The visual language followed four principles we
+      took from Scandinavian design: a tight colour palette, plain typography that uses
+      size and weight rather than decoration, generous negative space, and colour used
+      deliberately rather than freely.</p>
+    <p>Restraint was also the practical answer. A white-label product has to look right
+      wearing a thousand different brands, and a loud system cannot do that.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/wireframes.jpg" width="1700" height="906"
+           loading="lazy" decoding="async"
+           alt="A board of mid-fidelity wireframes for the mobile app alongside a
+                low-fidelity prototype flow, annotated with a note that once variations
+                were finalised they were designed as a prototype for feedback">
+      <figcaption>Mid-fidelity first. Cheap to change while requirements were still
+        moving, and enough to prototype for feedback.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/flows.jpg" width="1700" height="1062"
+           loading="lazy" decoding="async"
+           alt="Detailed user flows for the subscription and class booking journeys,
+                showing each screen state and the branches between them including edge
+                cases">
+      <figcaption>Flows drawn with the edge cases in, because on an enterprise product
+        the edge cases are somebody&#8217;s Tuesday.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ the design system ═══ -->
+<section class="cs-section" aria-labelledby="cs-system">
+  <p class="eyebrow">The system</p>
+  <h2 id="cs-system" class="hand-title">A thousand components, owned by a junior designer</h2>
+  <div class="cs-body">
+    <p>A product this size, rebranded per customer, cannot be held together by
+      convention. It needs a system. Dinushi built and maintained it from the start of
+      the project, past a thousand components, and I taught her how to structure and
+      govern it as we went.</p>
+    <p>Handing that to a junior designer was a deliberate bet. It is the highest-leverage
+      artefact on a project like this, so it is also the best thing to learn on, and
+      she had support rather than supervision. It outlasted the release and carried
+      into future work.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/design-system.jpg" width="1700" height="825"
+           loading="lazy" decoding="async"
+           alt="The design system in Figma showing component libraries, a colour palette
+                with full tonal ranges, and documented UI patterns">
+      <figcaption>Components, tokens and patterns documented as one library, so the
+        product could be rebranded without being redesigned.</figcaption>
+    </figure>
+  </div>
+
+  <p class="cs-note">It was not frictionless. The library grew large enough to hit a
+    Figma memory limit when we moved it, which is the kind of problem you only meet at
+    this scale and only solve once.</p>
+</section>
+
+<!-- ═══ accessibility ═══ -->
+<section class="cs-section" aria-labelledby="cs-a11y">
+  <p class="eyebrow">Accessibility</p>
+  <h2 id="cs-a11y" class="hand-title">Decided in the system, not retrofitted</h2>
+  <div class="cs-body">
+    <p>With three million members, some proportion are using larger text, poorer
+      contrast conditions, or a phone one-handed at the gym. We set the rules in the
+      design system so every component inherited them.</p>
+  </div>
+  <ul class="cs-reasons">
+    <li>Font scaling never disabled, and no thin or light weights at body size</li>
+    <li>Contrast held to the WCAG ratio of 4.5:1</li>
+    <li>Touch targets at least 44px tall</li>
+    <li>Disabled variants rather than hidden fields, so the interface does not change
+      shape underneath people, with primary actions pinned to the bottom of the screen</li>
+  </ul>
+</section>
+
+<!-- ═══ the outcome ═══ -->
+<section class="cs-section" aria-labelledby="cs-outcome">
+  <p class="eyebrow">What shipped</p>
+  <h2 id="cs-outcome" class="hand-title">The web shop and the app</h2>
+  <div class="cs-body">
+    <p>Members browse and book classes, manage and re-book reservations, handle
+      cancellations and refunds in a few clicks, and buy products and gift cards, all
+      inside their own gym&#8217;s branding. Front desk staff get those minutes back.</p>
+  </div>
+
+  <div class="cs-gallery cs-gallery--wide">
+
+
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/mobile-app.jpg" width="1600" height="984"
+           loading="lazy" decoding="async"
+           alt="Screens from the Go Active mobile app showing class listings, a class
+                detail view with booking, and a member profile, all in a gym's own
+                brand colours">
+      <figcaption>The app. Members book from their phone instead of going into the club,
+        which was the entire point.</figcaption>
+    </figure>
+
+    <figure class="cs-figure">
+      <img src="public/img/case-fitness/before-after.jpg" width="1800" height="1012"
+           loading="lazy" decoding="async"
+           alt="A before and after comparison showing the dense, dated screens of the old
+                twenty-one-year-old system beside the new clean, spacious interface">
+      <figcaption>Twenty-one years, side by side.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ the return ═══ -->
+<section class="cs-section cs-impact" aria-labelledby="cs-impact-t">
+  <p class="eyebrow">Impact</p>
+  <h2 id="cs-impact-t" class="hand-title">Delivered, and ahead of schedule in places</h2>
+  <div class="cs-body">
+    <p>We delivered <b>87% on time</b> against dates that were fixed before research
+      started. Some facilities went live a week early.</p>
+  </div>
+
+  <dl class="cs-stats">
+    <div><dt>Members served</dt><dd>3M+</dd></div>
+    <div><dt>Facilities</dt><dd>1000+</dd></div>
+    <div><dt>Delivered on time</dt><dd>87%</dd></div>
+    <div><dt>Design system</dt><dd>1000+ components</dd></div>
+  </dl>
+
+  <blockquote class="cs-quote">
+    <p>&ldquo;The implementation has been extremely good and smooth. You can think that
+      an IT solution sounds good on paper, but you wonder if it might have problems when
+      using it in reality. The reality has actually been like the paper said. Some of the
+      associations that have gone live have even gone live one week ahead of
+      schedule.&rdquo;</p>
+    <cite>Sven, client side</cite>
+  </blockquote>
+
+  <blockquote class="cs-quote">
+    <p>&ldquo;Our vision internally is that the administrative burden should be kept at a
+      minimum, so that it is simple for the administrators to update the website, work
+      with the app. They should be able to focus their time on meeting the
+      members.&rdquo;</p>
+    <cite>Sven, client side</cite>
+  </blockquote>
+</section>
+
+<!-- ═══ the elixir ═══ -->
+<section class="cs-section" aria-labelledby="cs-learn">
+  <p class="eyebrow">What I took from it</p>
+  <h2 id="cs-learn" class="hand-title">Notes to the next me</h2>
+  <ul class="cs-learn">
+    <li>Show the vision more often than feels necessary. It is what lets people you are
+      mentoring make good calls without you in the room.</li>
+    <li>Give juniors the highest-leverage work, not the safest. Dinushi ran a
+      thousand-component design system and it became the most durable thing we built.</li>
+    <li>Break workshops down by sprint goal. One big session produces broad answers;
+      a series of narrow ones produces usable ones.</li>
+    <li>A critique partner who disagrees with you is worth more than a stakeholder who
+      approves. The Danish designer made the work Nordic in a way our research could
+      not.</li>
+    <li>Sync with backend before you fall in love with a flow. Knowing what the legacy
+      system and the APIs could carry saved rework we had no time for.</li>
+    <li>Focus groups alone gave us thin feedback. On a product this size, analytics
+      would have been the better investment, and I would argue for it earlier next
+      time.</li>
+    <li>Ask for the client&#8217;s technical documentation on day one. Its absence cost
+      us weeks of requirement archaeology at the start.</li>
+  </ul>
+</section>
+
+<section class="cs-section cs-next">
+  <p class="cs-next-line">Want the full write-up, or the detail behind a particular decision?</p>
+  <a class="ideas-cta" href="mailto:oshadhi.ux@gmail.com?subject=Fitness%20enterprise%20case%20study">Ask me about this project
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <p class="cs-back"><a href="index.html#work">&larr; Back to all work</a></p>
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="postcard" aria-label="Contact details, styled as a postcard">
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><use href="#i-opera"/></svg>
+      <span>AU $1.20</span>
+    </div>
+    <div class="postmark" aria-hidden="true"><span>PERTH · WA · 2026 ·&nbsp;</span></div>
+    <div class="postcard-msg">
+      <p class="hand-big">Hiring? Building something? Or just keen to talk design?</p>
+      <p>Drop a line. I usually reply before the kettle boils.</p>
+    </div>
+    <div class="postcard-divider" aria-hidden="true"></div>
+    <div class="postcard-to">
+      <p class="to-label">To:</p>
+      <a class="email" href="mailto:oshadhi.ux@gmail.com">oshadhi.ux@gmail.com</a>
+      <ul class="socials" aria-label="Social profiles">
+        <li><a href="https://www.linkedin.com/in/oshadhi-vanodhya/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/oshadhi.ux/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://medium.com/@vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Medium<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.behance.net/vanodhyaoshadhi" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/oshadhi-vanodhya" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine-print">© 2026 Oshi Vanodhya · designed &amp; hand-doodled in Perth · built with ♥ and one long road</p>
+</footer>
+
+<script src="src/app.js?v=70" defer></script>
+</body>
+</html>
