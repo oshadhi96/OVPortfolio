@@ -626,6 +626,69 @@
   }   /* end build() */
 })();
 
+/* ═══════════ collapsed nav menu ═══════════
+   Runs on every page, and only matters below 640px where the CSS collapses the
+   four links into a panel. Above that the button is `display: none`, so it
+   cannot be clicked or focused and this module simply never fires.
+
+   The open state lives in one place, `aria-expanded` on the button, and the
+   class on the header is derived from it. That way the thing screen readers
+   announce and the thing the CSS paints can never disagree. */
+(() => {
+  "use strict";
+
+  const btn = document.getElementById("navToggle");
+  const bar = document.querySelector(".nav");
+  if (!btn || !bar) return;
+
+  const panel = document.getElementById("navLinks");
+  const DESKTOP = window.matchMedia("(min-width: 641px)");
+
+  const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+
+  const setOpen = (open) => {
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    bar.classList.toggle("menu-open", open);
+  };
+
+  /* Closing usually means the visitor is moving on, so focus only comes back to
+     the button when they dismissed the menu deliberately (Escape). Pulling it
+     back after a link click would fight the navigation. */
+  const close = (refocus) => {
+    if (!isOpen()) return;
+    setOpen(false);
+    if (refocus) btn.focus();
+  };
+
+  btn.addEventListener("click", () => setOpen(!isOpen()));
+
+  /* Tapping a link closes the panel. Needed for the same-page anchors (#work,
+     #contact), which scroll without a page load and would otherwise leave the
+     menu sitting open over the destination. */
+  panel?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) close(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close(true);
+  });
+
+  /* Anywhere outside the pill dismisses it. `pointerdown` rather than `click`
+     so the panel is gone before the tap lands on whatever is underneath. */
+  document.addEventListener("pointerdown", (e) => {
+    if (isOpen() && !bar.contains(e.target)) close(false);
+  });
+
+  /* Rotating a phone to landscape can cross the breakpoint, which puts the
+     links back in the pill and strands the open state on a button that is no
+     longer rendered. */
+  const onDesktop = () => { if (DESKTOP.matches) close(false); };
+  DESKTOP.addEventListener
+    ? DESKTOP.addEventListener("change", onDesktop)
+    : DESKTOP.addListener(onDesktop);
+})();
+
 /* ═══════════ soundtrack ═══════════
    Lives on its own so every page can carry the nav pill: the road module
    above bails out when there is no #world, and an exception there would

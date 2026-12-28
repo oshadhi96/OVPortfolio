@@ -139,6 +139,10 @@ a { color: inherit; }
 }
 .nav-links a:hover { color: var(--ink); border-color: var(--iris); }
 
+/* burger. Hidden entirely above 640px rather than just visually, so it stays
+   out of the tab order on desktop where the links are all reachable. */
+.nav-toggle { display: none; }
+
 /* music toggle */
 .music {
   display: flex; align-items: center; gap: 9px;
@@ -1480,7 +1484,8 @@ a { color: inherit; }
   .about-panel { grid-template-columns: minmax(0, 1fr); }
   .about-portrait { min-height: 300px; aspect-ratio: 4 / 3; }
   .music .music-label { display: none; }
-  .music { padding: 9px 12px; }
+  /* label gone, so this is now an icon-only target and owes 44px (WCAG 2.5.8) */
+  .music { padding: 9px 12px; min-width: 44px; min-height: 44px; justify-content: center; }
   .postcard { grid-template-columns: 1fr; }
   /* Once the card is a single column the message starts at the top, where the
      absolutely-positioned stamp was sitting on it. Let the stamp take a row
@@ -1792,7 +1797,10 @@ a { color: inherit; }
 
 /* the nav already keeps a transparent bottom border for its hover state, so
    marking the current page costs nothing extra */
-.nav-links a[aria-current="page"] { color: var(--ink); border-color: var(--lilac-edge); }
+/* matches both values: "page" where the link really is this page (About,
+   Journal), "true" on a case study, where Work is the section you are in
+   but the link points back to the home page. */
+.nav-links a[aria-current] { color: var(--ink); border-color: var(--lilac-edge); }
 
 .ab-drives,
 .ab-skills,
@@ -2914,3 +2922,141 @@ a { color: inherit; }
   .case-desc { font-size: 16.5px; }
   .case-stats dd { font-size: clamp(26px, 2.8vw, 38px); }
 }
+
+/* ════════ collapsed nav menu (phones) ════════
+   Below 640px the pill spans the screen, the four links drop into a panel
+   beneath it, and the burger sits at the right edge where a thumb reaches.
+
+   The pill stays compact and centred on desktop because it floats over a wide
+   page. On a phone that left it as a 170px island with 110px of dead space
+   either side, and a dropdown that could only hang off-centre from it. Edge to
+   edge, the panel has a width to align to and the controls have a corner to
+   sit in.
+
+   This block sits last in the file on purpose. The handset tiers above set
+   `.nav` max-width and `.nav-links` gap and font-size for the horizontal row,
+   and `.nav` was given `overflow-x: auto` back when the row had to scroll
+   sideways to fit. The burger replaces that scroll, and `overflow` has to go
+   back to `visible` or it clips the panel out of existence. */
+@media (max-width: 640px) {
+  .nav {
+    /* edge to edge instead of centred on its own width */
+    left: 12px; right: 12px;
+    transform: none;
+    max-width: none; width: auto;
+    overflow: visible;
+    gap: 8px;
+    padding: 7px 8px 7px 18px;
+  }
+  /* everything after the logo is pushed to the right edge */
+  .logo { margin-right: auto; }
+
+  .nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    /* 44px square: WCAG 2.5.8, and big enough to separate from the
+       soundtrack button beside it */
+    width: 44px; height: 44px;
+    padding: 0; margin: 0;
+    background: var(--lilac);
+    border: 1.5px solid var(--lilac-edge);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .nav-toggle:hover { background: #E4DCFB; }
+
+  /* The soundtrack button was a second lilac circle 6px from the burger, with
+     three bars of its own. Two near-identical targets side by side is a
+     mis-tap waiting to happen, so this one goes quiet: same size and the same
+     outline, no fill, letting the filled one read as the menu. */
+  .music {
+    min-width: 44px; min-height: 44px;
+    padding: 0 11px;
+    background: transparent;
+    justify-content: center;
+  }
+  .music:hover { background: var(--lilac); }
+  /* with no fill at rest, the fill is free to mean "playing" */
+  .music.playing { background: var(--lilac); }
+
+  .nav-bars {
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 4px; width: 17px; height: 17px;
+  }
+  .nav-bars i {
+    display: block; height: 2px; width: 100%;
+    background: var(--iris-deep); border-radius: 2px;
+    transition: transform .22s ease, opacity .15s ease;
+  }
+  /* bars fold into a cross. The two outer bars travel half the gap plus half
+     their own height to meet in the middle before they rotate. */
+  .nav-toggle[aria-expanded="true"] .nav-bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-bars i:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* the panel. Anchored to the pill, which is `position: fixed` and so is
+     already a containing block for this. */
+  .nav-links {
+    /* Now that the bar spans the screen the panel just matches it, so the two
+       share one left and right edge instead of the dropdown jutting out to one
+       side of a narrow pill. */
+    position: absolute; top: calc(100% + 9px);
+    /* pulled out by the bar's own border width: `left: 0` resolves against the
+       padding box, which left the panel sitting 1.5px inside the bar's edge on
+       each side and reading as a misalignment */
+    left: -1.5px; right: -1.5px;
+    flex-direction: column; gap: 2px;
+    padding: 8px;
+    /* Solid, where the pill above it is glass. The pill floats over whatever
+       is behind it; this panel is a surface you read, and a 46px headline
+       smeared under a translucent background made the links hard work. */
+    background: var(--paper);
+    border: 1.5px solid var(--lilac-edge);
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(51, 45, 69, .13);
+    /* closed: out of the tab order as well as out of sight. `visibility`
+       carries the transition so the panel still fades rather than blinking. */
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  }
+  .nav.menu-open .nav-links {
+    visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+  }
+
+  /* A vertical list has room the pill never did, so the full wording comes
+     back: "About Me", "Speaking Journal". */
+  .nav-links .nav-extra { display: inline; }
+
+  .nav-links a {
+    /* Deliberately `block`, not `flex`. The labels are split as
+       `About<span class="nav-extra"> Me</span>`, and a flex container turns
+       those into two items and trims the leading space inside the span, so the
+       link reads "AboutMe". Block keeps it one run of text; 24px of leading
+       plus the padding below lands on exactly 44px. */
+    display: block;
+    line-height: 24px;
+    min-height: 44px;                  /* WCAG 2.5.8, with room to spare */
+    padding: 10px 14px;
+    font-size: 15.5px; font-weight: 500;
+    color: var(--ink);
+    border-bottom: 0; border-radius: 14px;
+    transition: background .18s, color .18s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible { background: var(--lilac); color: var(--iris-deep); }
+  .nav-links a[aria-current] { background: var(--lilac); color: var(--iris-deep); }
+
+  /* Contact closes the list, so it gets a hairline above it rather than a
+     colour of its own. */
+  .nav-links a[href="#contact"] {
+    margin-top: 5px; padding-top: 14px;
+    border-top: 1.5px solid var(--lilac-edge);
+    border-radius: 0 0 14px 14px;
+  }
+}
+
+/* the footer is the Contact target. It is the last thing on every page, so a
+   jump there usually lands against the document bottom and the pill never
+   covers it, but on a short page it can land mid-screen. */
+.footer { scroll-margin-top: 96px; }
