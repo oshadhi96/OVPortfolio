@@ -721,10 +721,58 @@
     loading: "tuning in\u2026",
     blocked: "can\u2019t embed this track",
     offline: "music unavailable offline",
-    error: "music unavailable \u00b7 tap to retry"
+    error: "music unavailable \u00b7 tap to retry",
+    /* a resumed track that the browser refused to autoplay: the music was on
+       when they left the last page, so "play" would misread the situation */
+    resume: "resume the soundtrack"
   };
 
   let player = null, ready = false, wanted = false, blocked = false, timer = 0;
+  /* declared up here because save() reads it, and save() is defined below but
+     can be called by a player event before the duck section is reached */
+  let ducked = false;
+
+  /* ── carrying the track across a page load ──
+     Every link here is a full navigation, so the player is destroyed and
+     rebuilt. Position and intent go in sessionStorage: per tab, and gone when
+     the tab closes, so music never starts by itself on a fresh visit.
+
+     The saved position is stamped with the time it was saved, and the gap is
+     added back on the next page. Picking up at the exact second we left would
+     replay whatever played during the navigation. */
+  const STORE = "oshi:soundtrack";
+  let resumeAt = 0;          /* seconds to start from, 0 = from the top */
+  let resuming = false;      /* this load is a continuation, not a fresh press */
+
+  const save = () => {
+    /* A page where nobody touched the music has nothing to say about it.
+       Writing "not playing" from here would erase the state an earlier page
+       set, and every navigation fires pagehide — so the silence matters. */
+    if (!player && !wanted) return;
+    try {
+      let playing, t;
+      if (player && ready) {
+        /* ducked counts as playing: the music was theirs, a film took
+           priority, and leaving that page should give it back */
+        playing = player.getPlayerState() === YT.PlayerState.PLAYING || ducked;
+        t = playing ? player.getCurrentTime() : 0;
+      } else {
+        /* still fetching the API or still seeking. The intent is to play, and
+           navigating mid-load should not drop it. */
+        playing = true;
+        t = resumeAt;
+      }
+      sessionStorage.setItem(STORE, JSON.stringify({ playing, t, at: Date.now() }));
+    } catch (_) { /* private mode, storage full: continuity is optional */ }
+  };
+
+  const restore = () => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(STORE) || "null");
+      if (!s || !s.playing) return 0;
+      return Math.max(0, (s.t || 0) + (Date.now() - s.at) / 1000);
+    } catch (_) { return 0; }
+  };
 
   const setState = (playing) => {
     btn.classList.toggle("playing", playing);
@@ -754,17 +802,42 @@
 
     player = new YT.Player("yt-player", {
       videoId: TRACK,
-      playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: TRACK },
+      playerVars: {
+        autoplay: 0, controls: 0, loop: 1, playlist: TRACK,
+        /* `start` is honoured before the first frame, so a resumed track opens
+           at the right place instead of starting over and jumping */
+        start: Math.floor(resumeAt) || 0,
+      },
       events: {
         onReady: () => {
           clearTimeout(timer);
           ready = true;
           player.setVolume(45);
-          if (wanted) player.playVideo();
+          if (resumeAt) {
+            /* the gap added for navigation can run past the end of a short
+               track; the player loops, so wrap rather than clamp */
+            const dur = player.getDuration();
+            if (dur > 0) player.seekTo(resumeAt % dur, true);
+          }
+          if (wanted) {
+            player.playVideo();
+            /* A resumed track has no click behind it. Browsers may refuse,
+               and refuse silently: nothing throws, the state simply never
+               reaches PLAYING. Check, and if it did not start, say so rather
+               than leaving a button that claims to be playing. */
+            if (resuming) {
+              setTimeout(() => {
+                if (!player || player.getPlayerState() === YT.PlayerState.PLAYING) return;
+                wanted = false;
+                label.textContent = SAY.resume;
+              }, 2500);
+            }
+          }
         },
         onStateChange: (e) => {
-          if (e.data === YT.PlayerState.PLAYING) setState(true);
+          if (e.data === YT.PlayerState.PLAYING) { resuming = false; setState(true); }
           if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setState(false);
+          save();                       /* so the next page knows the intent */
         },
         onError: (e) => {
           /* 101 and 150 are the same thing: the owner does not allow the video
@@ -805,10 +878,15 @@
   btn.addEventListener("click", () => {
     if (blocked) return;                             /* nothing a click can fix */
 
+    /* pressing the button is a decision: it outranks whatever a film on the
+       page wanted, and stops the duck from undoing it a moment later */
+    ducked = false;
+    resuming = false;
+
     if (!ready) {
       wanted = !wanted;
       label.textContent = wanted ? SAY.loading : SAY.idle;
-      if (wanted) loadAPI();
+      if (wanted) loadAPI(); else save();
       return;
     }
 
@@ -816,6 +894,54 @@
     if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
     else player.playVideo();
   });
+
+  /* ── stepping aside for anything else with sound ──
+     The case studies carry clips with native controls, so a reader can unmute
+     any of them, not only the one film that ships unmuted. Rather than name
+     that film, ask the page directly: is any media element actually making
+     noise right now? Two things playing at once is the failure to avoid, and
+     that question catches every way of reaching it.
+
+     Media events do not bubble, so these listen in the capture phase, where
+     an ancestor still sees them. */
+  const somethingElseIsAudible = () =>
+    [...document.querySelectorAll("video, audio")].some(
+      (m) => !m.paused && !m.ended && !m.muted && m.volume > 0);
+
+  const duck = () => {
+    if (!player || !ready) return;
+    const other = somethingElseIsAudible();
+    const playing = player.getPlayerState() === YT.PlayerState.PLAYING;
+
+    if (other && playing) {
+      ducked = true;                  /* remember it was ours to give back */
+      player.pauseVideo();
+    } else if (!other && ducked) {
+      ducked = false;
+      player.playVideo();             /* the film finished: music returns */
+    }
+  };
+
+  ["play", "playing", "pause", "ended", "volumechange"].forEach((ev) =>
+    document.addEventListener(ev, duck, true));
+
+  /* ── keep the saved position fresh ──
+     pagehide covers ordinary navigation and the back/forward cache, where
+     unload is unreliable. The interval is for everything else: a crash, a
+     force quit, a tab the OS discards. */
+  addEventListener("pagehide", save);
+  setInterval(() => { if (player && ready) save(); }, 5000);
+
+  /* ── pick the track back up ──
+     Only ever after a press on an earlier page in this tab: restore() returns
+     0 unless the stored state says the music was playing. */
+  resumeAt = restore();
+  if (resumeAt > 0) {
+    wanted = true;
+    resuming = true;
+    label.textContent = SAY.loading;
+    loadAPI();
+  }
 })();
 
 
