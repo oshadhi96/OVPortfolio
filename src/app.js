@@ -1048,7 +1048,25 @@
   /* keys are matched against the question, first hit wins */
   const ANSWERS = [
     {
-      /* first, so a services question is never swallowed by a later key —
+      /* whole message only, so "who are you working with?" and "are you
+         AI-focused?" still reach the answers further down */
+      match: /\bwho (are|r) (you|u)[\s?!.]*$|\bare you (a |an )?(real|human|person|bot|robot|ai|chatgpt)( person| human)?[\s?!.]*$/i,
+      text: "I'm Oshi's bot. Same photo, far fewer opinions about spacing. The real "
+          + "Oshi is a lead product design consultant with 8 years of work behind "
+          + "products used by 3.5M+ people. Ask me about services, industries or "
+          + "availability and I'll do my best impression.",
+    },
+    {
+      /* ahead of services, so "which industries do you offer services in"
+         gets the list. Industry names count too, so "do you do fintech?"
+         lands here. AI is left out because it has its own answer below. */
+      match: /industr|\bsectors?\b|\bverticals?\b|virtual consult|sustainab|fitness|\bhealth|gamif|construction|insurance|e-?commerce|fintech|banking/i,
+      text: "I've worked across Virtual Consultations, AI, Sustainability, Fitness, "
+          + "Health, Gamification, Construction, Education, Insurance, E-commerce, "
+          + "Fintech and Open Banking.",
+    },
+    {
+      /* before the rest, so a services question is never swallowed by a later key —
          none of the patterns below can match these words anyway, but the
          order is what guarantees it */
       match: /service|offer|help with|what do you help|capabilit|what can you do/i,
@@ -1096,11 +1114,58 @@
           + "something people can read and trust. I gave my first talk abroad on it in "
           + "Melbourne in 2024.",
     },
+
+    /* ── small talk ── last on purpose: "hi, what services do you offer?" and
+       "stupid question, but where are you based?" should get the real answer */
+    {
+      match: /^\W*(hi+|hello+|hey+|hiya|howdy|yo|hola|ayubowan|g'?day|good (morning|afternoon|evening))( there| oshi| bot| again| everyone)?\W*$/i,
+      text: "Hello! Good to have you here. Looking for a designer, checking out my work, "
+          + "or just being polite to a bot? All three are welcome. Pick a question below "
+          + "or type your own.",
+    },
+    {
+      match: /\bhow (are|r) (you|u)\b|how'?s it going|what'?s up\b|\bwassup\b/i,
+      text: "Doing well, thanks. I live in a text box and nobody has asked me to make the "
+          + "logo bigger today. What can I help you with?",
+    },
+    {
+      match: /\bstupid\b|\bdumb\b|\bidiot|\bmoron|\buseless\b|\brubbish\b|\bsucks?\b|\bhate you\b/i,
+      text: "Fair. I'm a very small bot with a very short script. The real Oshi is much "
+          + "sharper and takes feedback well, so send it to oshadhi.ux@gmail.com. Or give "
+          + "me one more chance with a question below.",
+    },
+    {
+      match: /\bcrazy\b|\binsane\b|\bmad\b|\bnuts\b|\bbonkers\b/i,
+      text: "A little, yes. You have to be, to design a thing and then build it too. If you "
+          + "have a crazy idea of your own, those are the fun ones. Tell me about it at "
+          + "oshadhi.ux@gmail.com.",
+    },
+    {
+      match: /\bthanks?\b|\bthank you\b|\bthx\b|\bcheers\b/i,
+      text: "Anytime. If you think of something else, I'll be right here. I don't get out much.",
+    },
+    {
+      match: /^\W*(good ?)?(bye+|night|see (you|ya)|later)( bye| oshi| bot| later)?\W*$/i,
+      text: "Bye! Thanks for stopping by. If you want to talk to the human next time, "
+          + "it's oshadhi.ux@gmail.com.",
+    },
   ];
 
-  const FALLBACK =
-    "That one's better answered by the actual human. Email oshadhi.ux@gmail.com and "
-    + "Oshi will get back to you, or try one of the chips below.";
+  /* No match. Taken in turn, so two misses in a row never get the same joke.
+     Each one still says plainly that the bot doesn't know, and where to go. */
+  const FALLBACKS = [
+    "I don't know that one. I checked all my notes, which took no time because there "
+    + "aren't many. Email oshadhi.ux@gmail.com and the real Oshi will answer, or try a "
+    + "question below.",
+    "You've found the edge of my brain. It was closer than either of us hoped. Oshi will "
+    + "know, so ask at oshadhi.ux@gmail.com, or pick a question below.",
+    "Good question, wrong bot. I could make something up, but that's how bots get a bad "
+    + "name. Try oshadhi.ux@gmail.com for a proper answer.",
+    "That one isn't in my script, and I'm terrible at improv. Send it to "
+    + "oshadhi.ux@gmail.com, or try a question below where I know all my lines.",
+  ];
+  let misses = 0;
+  const nextFallback = () => FALLBACKS[misses++ % FALLBACKS.length];
 
   /* typewriter cadence: a strike per character, with the pause a typist takes
      at punctuation — a beat at a comma, a longer one at the end of a sentence */
@@ -1289,7 +1354,7 @@
 
     const hit = ANSWERS.find((a) => a.match.test(question));
     logQuestion(question, !!hit);          /* fire and forget; never blocks */
-    await typeOut(row("bot"), hit ? hit.text : FALLBACK);
+    await typeOut(row("bot"), hit ? hit.text : nextFallback());
 
     busy = false;
     lockChips(false);
@@ -1298,7 +1363,7 @@
   /* ── question log ──────────────────────────
      Every question a visitor types goes to a Supabase KV table so Oshi can
      see what people actually want to know — especially the ones that fall
-     through to FALLBACK, which are the gaps in ANSWERS.
+     through to FALLBACKS, which are the gaps in ANSWERS.
 
      Written with a plain fetch rather than supabase-js: this is one INSERT,
      and the library is ~40KB for something that is four lines of REST.

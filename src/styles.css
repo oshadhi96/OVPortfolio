@@ -1122,21 +1122,30 @@ a { color: inherit; }
 }
 
 /* ── the call to action ── */
+/* The anchor is deliberately a bare box with no paint and, above all, no
+   transform. Its ::after is stretched over the whole card, and `inset: 0`
+   resolves against the nearest positioned ancestor — but a transform makes an
+   element a containing block for absolutely positioned descendants, so a
+   transform here silently shrinks that overlay to the size of the button.
+   The lift lives on .case-cta-pill below for exactly that reason. */
 .case-cta {
   grid-area: cta;
   justify-self: start; align-self: end;
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+}
+.case-cta-pill {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 16px 14px 26px;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
   font-size: 15px; font-weight: 600; letter-spacing: -.005em;
-  text-decoration: none;
   transition: background .2s, transform .2s, box-shadow .2s;
 }
 /* the pill stays ink on hover — it sits on four different tints, and a purple
    that reads well on the peach card fights the blue one */
-.case-cta:hover {
+.case-cta:hover .case-cta-pill {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -12px rgba(51, 45, 69, .55);
 }
@@ -1167,7 +1176,7 @@ a { color: inherit; }
 }
 /* the pointer is over the anchor anywhere on the card, so the button lights up
    with the media — the card reads as one target rather than two */
-.case-inner:hover .case-cta {
+.case-inner:hover .case-cta-pill {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -12px rgba(51, 45, 69, .55);
 }
