@@ -1070,13 +1070,13 @@
       match: /designer|what kind|about you\b|who are you|background/i,
       text: "Lead product design consultant, 8 years, AI-forward enterprise and consumer "
           + "products used by 3.5M+ people. Born in Sri Lanka. Now studying with RMIT and "
-          + "consulting from Perth.",
+          + "consulting for Australia, Europe, APAC, Sri Lanka.",
     },
     {
       match: /availab|hiring|\bhire\b|open to|freelance|consult|contract/i,
       text: "Open to consulting and full time roles across Australia, Europe and APAC, "
           + "including Product Designer and Forward Deployed Design Engineer roles. I'm in "
-          + "Perth (AWST) and study with RMIT alongside client work. Email "
+          + "Colombo (IST) and study with RMIT alongside client work. Email "
           + "oshadhi.ux@gmail.com and I'll usually reply before the kettle boils.",
     },
     {

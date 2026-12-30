@@ -1510,7 +1510,12 @@ a { color: inherit; }
   .bubble { max-width: 88%; font-size: 15px; padding: 12px 16px; }
   .msg { gap: 8px; }
   .msg-avatar { width: 32px; height: 32px; }
-  .chip { font-size: 13px; padding: 7px 12px; }
+  /* These were shrinking as the screen got smaller, which is backwards: the
+     phone is where they are tapped rather than clicked. 20px of line plus
+     12px top and bottom clears the 44px touch target (WCAG 2.5.8), and the
+     type goes back up to full size because it is also being read. */
+  .chip { font-size: 14px; line-height: 20px; padding: 12px 16px; min-height: 44px; }
+  .chip-row { gap: 10px; }
   /* No extra margin here. .work already pays --section-pad top and bottom
      like every other section; this margin stacked on top of both the hero's
      bottom padding and work's own, making the gap after the logo strip 214px
@@ -2364,7 +2369,9 @@ a { color: inherit; }
   .hero h1 { font-size: clamp(46px, 13vw, 52px); }
 
   /* the chat column and its chips */
-  .chip { font-size: 12.5px; padding: 6px 11px; }
+  /* narrower, but not shorter: padding comes off the sides only, so the
+     target keeps its 44px height on the smallest handsets */
+  .chip { font-size: 13.5px; line-height: 20px; padding: 12px 13px; min-height: 44px; }
   .bubble { max-width: 92%; font-size: 14.5px; }
 
   /* case studies: the stat row is the piece that crowds first */
